@@ -16,6 +16,20 @@ export interface EducationItem {
 
 export const education: EducationItem[] = [
   {
+    id: 'gcp-engineering',
+    title: {
+      es: 'Google Cloud Engineering Certificate',
+      en: 'Google Cloud Engineering Certificate'
+    },
+    institution: 'Google Skills / Talento Tech',
+    duration: 'Oct-Nov 2026',
+    status: 'Completado',
+    description: {
+      es: 'Ruta de aprendizaje de infraestructura en Google Cloud: redes (VPC, VPN con alta disponibilidad, Cloud NAT), balanceo de cargas y escalado automático, IAM, Cloud SQL, GKE y Terraform. Incluye las insignias de habilidad de redes y de Terraform.',
+      en: 'Google Cloud infrastructure learning path: networking (VPC, HA VPN, Cloud NAT), load balancing and autoscaling, IAM, Cloud SQL, GKE and Terraform. Includes the networking and Terraform skill badges.'
+    }
+  },
+  {
     id: 'gcp-foundations',
     title: {
       es: 'Google Cloud Computing Foundations',
@@ -25,8 +39,8 @@ export const education: EducationItem[] = [
     duration: 'Sep-Oct 2026',
     status: 'Completado',
     description: {
-      es: 'Ruta de fundamentos de Google Cloud. Ahora curso la ruta Google Cloud Engineering.',
-      en: 'Google Cloud foundations track. Now taking the Google Cloud Engineering track.'
+      es: 'Ruta de fundamentos de Google Cloud.',
+      en: 'Google Cloud foundations track.'
     }
   },
   {
