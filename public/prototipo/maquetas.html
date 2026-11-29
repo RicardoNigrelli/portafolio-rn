@@ -192,6 +192,14 @@ const PROJECTS = [
     who: 'Estudié los servicios de AFIP, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
     stack: 'NestJS, BullMQ, Redis, PostgreSQL',
     links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
+  { key: 'aldaba', fig: ['22', 'herramientas que corren en el celular'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
+    h: 'Anotar una tarea o poner una alarma obliga a dejar lo que estás haciendo.',
+    result: 'Pensado para un Moto G4 de 2016. En el emulador: APK de 1,6 MB, 0 % de CPU en reposo y la charla se reanuda en unos 30 ms cuando Google avisa un corte.',
+    p: 'Tareas, recordatorios, alarmas y hábitos pedían desbloquear el teléfono, buscar la app y escribir, aunque tuvieras las manos ocupadas.',
+    s: 'Un celular viejo quedó como asistente fijo en el escritorio. Le hablás y responde con voz y subtítulos: crea avisos, anota tareas, marca hábitos y recuerda datos. Las acciones corren en el aparato y los datos quedan cifrados ahí.',
+    trail: [['Investigación', 'Medí latencias, reconexión y límites de cupo de la Gemini Live API.'], ['Diseño', 'Una cara con seis estados y ocho gestos, y subtítulos que aparecen cuando suena cada palabra.'], ['Desarrollo', 'Kotlin y Android; WebSocket con Gemini Live, 22 herramientas propias y activación por voz sin internet (Vosk).'], ['Calidad', 'Pruebas de la lógica en la PC y guiones de punta a punta contra un Gemini simulado: silencio, caídas, cupo y avisos.'], ['Despliegue', 'Versión firmada para Android 7, actualizaciones desde la PC y clave guardada en el Keystore.']],
+    stack: 'Kotlin, Android, Gemini Live API, WebSocket',
+    links: [['Ver la página del proyecto', '/aldaba', 1]] },
   { key: 'tribux', fig: ['5', 'personas en la prueba de usabilidad'],
     trail: [['Investigación', 'Reporte UX, persona y definición del MVP.'], ['Diseño', 'Bocetos a mano, wireframes sobre grilla y pantallas finales en Figma.'], ['Validación', 'Prueba de usabilidad con 5 personas sobre tres tareas, con métricas de eficacia, eficiencia y satisfacción.']], d: 4, name: 'TribuXmusic', kind: 'Diseño UI', year: 2025,
     h: 'Los jóvenes se pierden recitales porque la agenda está dispersa.',
@@ -497,7 +505,7 @@ const PANEL_TEX = imgTex('/prototipo/img/proyecta.jpg');
 /* ---------- 1 · Urban Proyecta ---------- */
 D.push((() => {
   const I = 0, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
-  G.add(plinth(16, 8.4, 'Urban Proyecta · proyección para servicios en vivo', RM.carpetGrey));
+  G.add(plinth(16, 8.4, 'Urban Proyecta: proyección para servicios en vivo', RM.carpetGrey));
   const wall = rbox(0.22, 1.5, 7.2); wall.position.set(1.4, Y0 + 0.75, 0); G.add(wall);
   const slides = [['Bienvenidos', 'Servicio de las 11 h'], ['Canción', 'Estrofa 1'], ['Canción', 'Coro'], ['Lectura', 'Texto del día'], ['Anuncios', 'Agenda de la semana'], ['Canción', 'Estrofa 2']];
   const cache = new Map(); const slideTex = i => { if (!cache.has(i)) cache.set(i, i < 0 ? screenTex(['Sin señal'], { dark: false, size: 40 }) : screenTex(slides[i])); return cache.get(i); };
@@ -571,7 +579,7 @@ const ATRIL_TEX = imgTex('/prototipo/img/songbook-atril.jpg');
 /* ---------- 2 · Urban Songbook ---------- */
 D.push((() => {
   const I = 1, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
-  G.add(plinth(16, 8.4, 'Urban Songbook · el cancionero del equipo', RM.parquet));
+  G.add(plinth(16, 8.4, 'Urban Songbook: el cancionero del equipo', RM.parquet));
   // sala de ensayo: dos paredes con paneles acústicos y alfombra
   const back = rbox(15.4, 2.6, 0.2, RM.plaster, 0.04); back.position.set(0, Y0 + 1.3, -3.9); G.add(back);
   const side = rbox(0.2, 2.6, 7.6, RM.plaster, 0.04); side.position.set(-7.6, Y0 + 1.3, 0); G.add(side);
@@ -662,7 +670,7 @@ D.push((() => {
 /* ---------- 3 · Facturación ARCA ---------- */
 D.push((() => {
   const I = 2, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
-  G.add(plinth(16, 7.4, 'Facturación electrónica ARCA · un pedido, una factura', RM.concrete));
+  G.add(plinth(16, 7.4, 'Facturación electrónica ARCA: un pedido, una factura', RM.concrete));
   for (const z of [-1.0, 1.0]) { const line = rbox(13.6, 0.012, 0.08, RM.safety, 0.004); line.position.set(0, Y0 + 0.012, z); G.add(line); }
   const bf = rbox(13.4, 0.22, 1.5, M.steel, 0.05); bf.position.set(0, Y0 + 0.78, 0); G.add(bf);
   const stripe = canvasTex(256, 64, (x, W, H) => { x.fillStyle = '#34383D'; x.fillRect(0, 0, W, H); x.fillStyle = '#3E4348'; for (let i = 0; i < W; i += 32) x.fillRect(i, 0, 12, H); });
@@ -759,7 +767,7 @@ const SUBS_TEX = imgTex('/prototipo/img/subs-pantalla.jpg');
 /* ---------- 4 · Subtítulos en vivo ---------- */
 D.push((() => {
   const I = 3, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
-  G.add(plinth(16, 8.4, 'Subtítulos en vivo · una conferencia con varias salas', RM.carpetBlue));
+  G.add(plinth(16, 8.4, 'Subtítulos en vivo: una conferencia con varias salas', RM.carpetBlue));
   const wall = rbox(0.22, 1.5, 6.2, RM.plaster); wall.position.set(0, Y0 + 0.75, -0.5); G.add(wall);
   const subsLines = [[['Each room has its own worker', 'Cada sala tiene su propio proceso'], ['Latency stays under a second', 'La demora queda por debajo del segundo']], [['La arquitectura usa un hub central', 'The architecture uses a central hub'], ['Cada asistente elige su idioma', 'Each attendee picks a language']]];
   const subTex = (r, i) => canvasTex(512, 300, (x, W, H) => {
@@ -848,7 +856,7 @@ const glowPhone = () => new THREE.MeshStandardMaterial({ color: '#2D3136', emiss
 // 5 · TribuXmusic: un recital
 D.push((() => {
   const I = 4, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
-  G.add(plinth(16, 8.4, 'TribuXmusic · la agenda de recitales en un solo lugar', RM.concreteDark));
+  G.add(plinth(16, 8.4, 'TribuXmusic: la agenda de recitales en un solo lugar', RM.concreteDark));
   // escenario con estructura de luces
   const st = rbox(9, 0.6, 3.0, M.dark, 0.05); st.position.set(-0.5, Y0 + 0.3, -2.4); G.add(st);
   for (const x of [-4.8, 3.8]) { const c = rbox(0.18, 3.4, 0.18, M.steel, 0.03); c.position.set(x, Y0 + 1.7, -3.6); G.add(c); }
@@ -884,7 +892,7 @@ D.push((() => {
 // 6 · UX Citas Seguras: una cita en un bar
 D.push((() => {
   const I = 5, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
-  G.add(plinth(16, 8.4, 'UX Citas Seguras · investigación con usuarias', RM.checker));
+  G.add(plinth(16, 8.4, 'UX Citas Seguras: investigación con usuarias', RM.checker));
   // vereda y calle hasta la casa de la amiga
   const walk = rbox(3.6, 0.03, 8.0, RM.concrete, 0.01); walk.position.set(5.6, Y0 + 0.02, 0); G.add(walk);
   // bar: barra, banquetas, mesas
@@ -942,7 +950,7 @@ D.push((() => {
 // 7 · Falsa Boda: el salón del evento
 D.push((() => {
   const I = 6, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
-  G.add(plinth(16, 8.4, 'Falsa Boda · el sitio del evento', RM.herring));
+  G.add(plinth(16, 8.4, 'Falsa Boda: el sitio del evento', RM.herring));
   // guirnalda de luces sobre la pista
   for (const [ax, az, bx, bz] of [[-2.6, -3.4, 1.4, -3.4], [-2.6, -1.0, 1.4, -1.0]]) {
     for (const [px, pz] of [[ax, az], [bx, bz]]) { const post = cyl(0.03, 2.4, M.dark, 8); post.position.set(px, Y0 + 1.2, pz); G.add(post); }
@@ -984,6 +992,52 @@ D.push((() => {
       t += dt; if (t > 0.9) { t = 0; const a = sources[n++ % sources.length], curve = new THREE.QuadraticBezierCurve3(a.clone(), a.clone().lerp(target, 0.5).setY(Y0 + 2.8), target.clone()); const p = new THREE.Mesh(pulseGeo, pulseMat); G.add(p); pulses.push({ p, curve, t: 0 }); }
       for (let i = pulses.length - 1; i >= 0; i--) { const q = pulses[i]; q.t += dt / 1.0; const k = Math.min(q.t, 1); q.p.position.copy(q.curve.getPoint(k)); if (k >= 1) { G.remove(q.p); pulses.splice(i, 1); ckMat.emissiveIntensity = 1.6; } }
       ckMat.emissiveIntensity += (0.6 - ckMat.emissiveIntensity) * Math.min(1, dt * 3);
+    } };
+})());
+
+/* ---------- 8 · Aldaba: un escritorio con el celular viejo como asistente ---------- */
+D.push((() => {
+  const I = 7, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
+  G.add(plinth(16, 8.4, 'Aldaba: un asistente de voz en un celular viejo', RM.parquet));
+  const wallBack = rbox(15.4, 4.2, 0.2, RM.plaster, 0.04); wallBack.position.set(0, Y0 + 2.1, -3.9); G.add(wallBack);
+  const rugA = rbox(7.5, 0.03, 4.2, RM.rug, 0.02); rugA.position.set(-0.6, Y0 + 0.02, -0.4); G.add(rugA);
+  // escritorio
+  const desk = rbox(5.2, 0.14, 2.2, M.wood, 0.05); desk.position.set(-0.6, Y0 + 1.5, -2.2); G.add(desk);
+  for (const [x, z] of [[-3.0, -3.1], [1.8, -3.1], [-3.0, -1.3], [1.8, -1.3]]) { const l = cyl(0.06, 1.44, M.dark, 10); l.position.set(x, Y0 + 0.72, z); G.add(l); }
+  const lampPole = cyl(0.025, 1.1, M.dark, 8); lampPole.position.set(1.4, Y0 + 2.1, -2.9); G.add(lampPole);
+  const lampHead = new THREE.Mesh(geo('lampHead', () => new THREE.ConeGeometry(0.22, 0.26, 18, 1, true)), M.dark); lampHead.position.set(1.4, Y0 + 2.62, -2.65); lampHead.rotation.x = 0.7; lampHead.castShadow = true; G.add(lampHead);
+  const mug = cyl(0.11, 0.2, RM.plaster, 14); mug.position.set(0.9, Y0 + 1.67, -1.7); G.add(mug);
+  // silla y persona
+  const chair = rbox(0.8, 0.12, 0.8, M.dark, 0.05); chair.position.set(-0.4, Y0 + 0.9, -0.5); G.add(chair);
+  const chairBack = rbox(0.8, 0.45, 0.08, M.dark, 0.05); chairBack.position.set(-0.4, Y0 + 1.2, -0.08); G.add(chairBack);
+  const chairPole = cyl(0.05, 0.8, M.steel, 8); chairPole.position.set(-0.4, Y0 + 0.45, -0.5); G.add(chairPole);
+  const user = person(true); user.position.set(-0.4, Y0 + 0.36, -0.55); user.scale.setScalar(1.25); user.rotation.y = Math.PI; G.add(user);
+  // estante con plantas
+  const shelf = rbox(2.6, 0.08, 0.6, M.wood, 0.03); shelf.position.set(4.4, Y0 + 1.9, -3.5); G.add(shelf);
+  for (const x of [3.6, 4.4, 5.2]) { const pot = cyl(0.16, 0.26, RM.plaster, 12, 0.12); pot.position.set(x, Y0 + 2.07, -3.5); G.add(pot); const lf = new THREE.Mesh(geo('leaf', () => new THREE.SphereGeometry(0.2, 10, 8)), RM.plant); lf.scale.set(1, 1.2, 1); lf.position.set(x, Y0 + 2.35, -3.5); G.add(lf); }
+  const sol = new THREE.Group(), prob = new THREE.Group(); G.add(sol, prob);
+  // ahora: el celular parado en su base, con la pantalla real de la app
+  const stand = rbox(0.5, 0.06, 0.4, M.dark, 0.02); stand.position.set(0.1, Y0 + 1.6, -1.9); sol.add(stand);
+  const phone = new THREE.Group(); phone.position.set(0.1, Y0 + 1.63, -1.95); phone.rotation.x = -0.18; sol.add(phone);
+  const body = rbox(0.72, 1.28, 0.06, M.dark, 0.07); body.position.y = 0.64; phone.add(body);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 1.17), new THREE.MeshBasicMaterial({ map: imgTex('/prototipo/img/aldaba-pantalla.jpg'), toneMapped: false })); scr.position.set(0, 0.64, 0.032); phone.add(scr);
+  const ls = label('Le hablás: responde con voz y subtítulos', I, 's', 'good'); ls.position.set(0.6, Y0 + 3.05, -1.95); G.add(ls);
+  const ls2 = label('Los datos quedan en el aparato', I, 's'); ls2.position.set(1.9, Y0 + 1.95, -1.3); G.add(ls2);
+  // antes: el celular apagado sobre la mesa y notas sueltas
+  const flat = rbox(0.6, 0.06, 1.08, M.dark, 0.06); flat.position.set(0.3, Y0 + 1.6, -1.8); flat.rotation.y = 0.4; prob.add(flat);
+  const noteMats = [mat('#F6E58D'), mat('#F8C291'), mat('#FFFFFF')];
+  for (let i = 0; i < 7; i++) { const n = rbox(0.36, 0.01, 0.36, noteMats[i % 3], 0.005); n.position.set(-1.0 + (i % 4) * 0.42, Y0 + 1.58 + i * 0.002, -1.5 - Math.floor(i / 4) * 0.35); n.rotation.y = (i * 0.7) % 1 - 0.5; prob.add(n); }
+  const lp = label('Desbloquear, buscar la app y escribir', I, 'p', 'warn'); lp.position.set(0.1, Y0 + 2.6, -1.8); G.add(lp);
+  const voiceMat = new THREE.MeshStandardMaterial({ color: ACCENT, emissive: ACCENT, emissiveIntensity: 0.8, roughness: 0.5 });
+  const from = new THREE.Vector3(-0.4, Y0 + 1.5, -0.6), to = new THREE.Vector3(0.1, Y0 + 2.2, -1.95);
+  let mode = '', t = 0, pulses = [];
+  return { G, center: new THREE.Vector3(0, 1.5, 0), width: 16.5,
+    shots: { p: { look: [-0.2, 1.9, -1.6], dir: [0.3, 0.55, 0.78], zoom: 0.46 }, s: { look: [-0.1, 2.0, -1.7], dir: [0.38, 0.5, 0.78], zoom: 0.42 } },
+    setMode(m) { if (m === mode) return; mode = m; sol.visible = m === 's'; prob.visible = m === 'p'; pulses.forEach(q => G.remove(q.p)); pulses = []; t = 0; },
+    update(dt) {
+      if (mode !== 's') return;
+      t += dt; if (t > 1.6) { t = 0; const curve = new THREE.QuadraticBezierCurve3(from.clone(), from.clone().lerp(to, 0.5).setY(Y0 + 2.6), to.clone()); const p = new THREE.Mesh(pulseGeo, voiceMat); G.add(p); pulses.push({ p, curve, t: 0 }); }
+      for (let i = pulses.length - 1; i >= 0; i--) { const q = pulses[i]; q.t += dt / 0.9; const k = Math.min(q.t, 1); q.p.position.copy(q.curve.getPoint(k)); if (k >= 1) { G.remove(q.p); pulses.splice(i, 1); } }
     } };
 })());
 
