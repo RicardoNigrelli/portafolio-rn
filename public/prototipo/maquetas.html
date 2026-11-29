@@ -34,8 +34,8 @@
   #panel{position:fixed;z-index:10;top:0;left:0;bottom:0;width:var(--panel-w);display:flex;flex-direction:column;
     padding:calc(1.3rem + env(safe-area-inset-top,0px)) var(--pad) 1.2rem;background:var(--panel);container-type:inline-size;box-shadow:1px 0 0 var(--line), 12px 0 40px -24px rgb(40 28 18 / .35)}
   .top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-  .top strong{font-weight:600;font-size:1rem}
-  .top nav{display:flex;align-items:center;gap:1.1rem;font-size:.9rem}
+  .top strong{font-weight:600;font-size:1.08rem}
+  .top nav{display:flex;align-items:center;gap:1.2rem;font-size:.98rem}
   .top a{color:var(--ink);text-decoration:none}
   .top a:hover{text-decoration:underline;text-underline-offset:4px}
   .stage{position:relative;flex:1;min-height:0}
@@ -44,15 +44,17 @@
   .view.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease, transform .35s ease}
   @media (prefers-reduced-motion:reduce){ .view{transition:none;transform:none} }
 
-  .avail{font-size:.85rem;font-weight:500;margin:0 0 1rem}
-  h1{font-size:clamp(1.9rem, 7.4cqi, 3.6rem);line-height:1.03;letter-spacing:-.03em;font-weight:600;margin:0 0 1rem;text-wrap:balance}
-  .lead{font-size:1.05rem;color:var(--muted);margin:0;max-width:36ch}
-  .listhead{font-size:.8rem;color:var(--muted);margin:1.8rem 0 .4rem}
+  .avail{font-size:.92rem;font-weight:500;margin:0 0 1rem}
+  h1{font-size:clamp(2rem, 8.4cqi, 3.9rem);line-height:1.03;letter-spacing:-.03em;font-weight:600;margin:0 0 1rem;text-wrap:balance}
+  .lead{font-size:1.12rem;color:var(--muted);margin:0;max-width:38ch}
+  .exp{font-size:.98rem;line-height:1.5;margin:1.3rem 0 0;max-width:42ch;padding-top:1rem;border-top:1px solid var(--line)}
+  .exp b{font-weight:600} .exp a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+  .listhead{font-size:.86rem;color:var(--muted);margin:1.5rem 0 .3rem}
   .featured{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);max-width:32rem}
   .featured a{display:block;text-decoration:none;color:var(--ink);padding:.6rem 0;border-bottom:1px solid var(--line)}
   .featured a:hover b{text-decoration:underline;text-underline-offset:3px}
-  .featured b{display:block;font-weight:600}
-  .featured span{display:block;font-size:.86rem;color:var(--muted)}
+  .featured b{display:block;font-weight:600;font-size:1.08rem}
+  .featured span{display:block;font-size:.92rem;color:var(--muted)}
   .cap{font-size:.8rem;color:var(--muted);margin:1.6rem 0 0}
 
   .meta{font-size:.82rem;color:var(--muted);margin:0 0 .8rem;display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
@@ -102,7 +104,7 @@
     .top{position:fixed;top:0;left:0;right:0;padding:calc(.8rem + env(safe-area-inset-top,0px)) 1.1rem .8rem;background:linear-gradient(var(--bg) 55%, transparent)}
     .stage{min-height:min(48svh, 27rem)}
     .view{justify-content:flex-start}
-    h1{font-size:1.7rem} #v-hero .lead{display:none} .avail{margin-bottom:.6rem}
+    h1{font-size:1.7rem} #v-hero .lead{display:none} .avail{margin-bottom:.6rem} .exp{font-size:.88rem;margin-top:.7rem;padding-top:.6rem}
     .featured{margin-top:.9rem;gap:.4rem} .featured a{padding:.5rem .75rem} .featured span{display:none} .cap{display:none}
     .proj h2{font-size:1.4rem;margin-bottom:.7rem}
     .result{font-size:.92rem;margin-bottom:.7rem}
@@ -136,7 +138,8 @@
       <p class="avail">Disponible para trabajo remoto o en Buenos Aires.</p>
       <h1>Desarrollador full stack con formación en UX/UI.</h1>
       <p class="lead">Diseño y programo productos de punta a punta: interfaz, servidor, datos e infraestructura en la nube. Dos de ellos los usan equipos reales todas las semanas.</p>
-      <p class="listhead">Proyectos destacados</p>
+      <p class="exp"><b>Hoy:</b> desarrollador web semi senior en Lisicki Litvin &amp; Asociados. Más de dos años con software en producción: aplicaciones internas para una organización de 600 personas y automatización de datos en Azure y Google Cloud. <a href="/cv/CV-Ricardo-Nigrelli-ES.pdf">Ver el CV completo</a></p>
+      <p class="listhead">Proyectos propios destacados</p>
       <ul class="featured" aria-label="Proyectos destacados">
         <li><a href="#p0"><b>Urban Proyecta</b><span>En producción desde mayo de 2026, lo operan tres personas</span></a></li>
         <li><a href="#p2"><b>Urban Songbook</b><span>El cancionero que usa un equipo de cinco músicos</span></a></li>
@@ -489,6 +492,7 @@ const cableMat = mat('#B8BEC5', 0.8), oldCableMat = mat('#2D3136', 0.7);
 const SPACING = 22;
 const D = [];   // maquetas, en el mismo orden que PROJECTS
 
+const PANEL_TEX = imgTex('/prototipo/img/proyecta.jpg');
 /* ---------- 1 · Urban Proyecta ---------- */
 D.push((() => {
   const I = 0, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
@@ -501,10 +505,13 @@ D.push((() => {
     const R = { screens: [], slide: start, period, t: period * 0.55, pulses: [], cls, panelId };
     const desk = rbox(1.5, 0.08, 0.8); desk.position.set(cx, Y0 + 0.78, 2.7); G.add(desk);
     for (const dx of [-0.65, 0.65]) { const l = cyl(0.035, 0.76, M.steel, 8); l.position.set(cx + dx, Y0 + 0.38, 2.7); G.add(l); }
-    const tablet = rbox(0.62, 0.04, 0.44, M.dark, 0.02); tablet.position.set(cx, Y0 + 0.9, 2.62); tablet.rotation.x = -0.35; G.add(tablet); solOnly.push(tablet);
+    const tablet = new THREE.Group(); tablet.position.set(cx, Y0 + 0.82, 2.5); G.add(tablet); solOnly.push(tablet);
+    const tStand = rbox(0.06, 0.32, 0.06, M.steel, 0.02); tStand.position.y = 0.18; tablet.add(tStand);
+    const tBez = rbox(1.24, 0.72, 0.05, M.dark, 0.03); tBez.position.y = 0.66; tBez.rotation.x = -0.12; tablet.add(tBez);
+    const tScr = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 0.61), new THREE.MeshBasicMaterial({ map: PANEL_TEX, toneMapped: false })); tScr.position.set(0, 0.66, 0.028); tScr.rotation.x = -0.12; tablet.add(tScr);
     const op = person(); op.position.set(cx, Y0, 3.45); op.rotation.y = Math.PI; G.add(op);
     R.from = new THREE.Vector3(cx, Y0 + 0.95, 2.62);
-    const pl = label(name + ': el operador, desde su tablet', I, 's'); pl.position.set(cx, Y0 + 2.0, 3.4); G.add(pl);
+    const pl = label(name + ': el operador, desde su panel', I, 's'); pl.position.set(cx, Y0 + 2.45, 2.5); G.add(pl);
     for (let row = 0; row < 2; row++) for (let s = 0; s < (xs.length > 2 ? 5 : 4); s++) {
       const sx = cx - (xs.length > 2 ? 2.2 : 1.6) + s * 1.1, sz = 0.55 + row * 1.0;
       const seat = rbox(0.5, 0.42, 0.5, M.seat, 0.05); seat.position.set(sx, Y0 + 0.21, sz); G.add(seat);
@@ -559,6 +566,7 @@ D.push((() => {
     } };
 })());
 
+const ATRIL_TEX = imgTex('/prototipo/img/songbook-atril.jpg');
 /* ---------- 2 · Urban Songbook ---------- */
 D.push((() => {
   const I = 1, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
@@ -639,14 +647,14 @@ D.push((() => {
   return { G, center: new THREE.Vector3(0, 1.5, 0), width: 16.5,
     shots: { p: { look: [0.2, 1.4, -0.4], dir: [0.18, 0.46, 0.87], zoom: 0.72 }, s: { look: [0.4, 1.4, 0.4], dir: [-0.2, 0.48, 0.85], zoom: 0.8 } },
     setMode(m) { if (m === mode) return; mode = m; sol.forEach(o => o.visible = m === 's'); prob.forEach(o => o.visible = m === 'p'); pulses.forEach(q => G.remove(q.p)); pulses = []; t = 0;
-      stands.forEach((s, i) => s.screen.material.map = m === 'p' ? chaosTex[i] : chartTex(keys[ki])); },
+      stands.forEach((s, i) => s.screen.material.map = m === 'p' ? chaosTex[i] : ATRIL_TEX); },
     update(dt) {
       if (mode !== 's') { phoneMat.emissiveIntensity = 0.4 + Math.abs(Math.sin(performance.now() / 400)) * 0.6; return; }
       t += dt;
       if (t > 3.2) { t = 0; ki = (ki + 1) % keys.length;
         stands.forEach(s => { const curve = new THREE.QuadraticBezierCurve3(from.clone(), from.clone().lerp(s.pos, 0.5).setY(SY + 2.6), s.pos.clone()); const p = new THREE.Mesh(pulseGeo, pulseMat); G.add(p); pulses.push({ p, curve, s, t: 0 }); }); }
       for (let i = pulses.length - 1; i >= 0; i--) { const q = pulses[i]; q.t += dt / 0.8; const k = Math.min(q.t, 1); q.p.position.copy(q.curve.getPoint(k));
-        if (k >= 1) { G.remove(q.p); pulses.splice(i, 1); q.s.screen.material.map.dispose(); q.s.screen.material.map = chartTex(keys[ki]); } }
+        if (k >= 1) { G.remove(q.p); pulses.splice(i, 1); q.s.screen.material.color.set('#FFE0C8'); setTimeout(() => q.s.screen.material.color.set('#ffffff'), 350); } }
     } };
 })());
 
@@ -690,7 +698,14 @@ D.push((() => {
   const binBase = rbox(1.7, 0.08, 1.3, M.white, 0.03); binBase.position.y = 0.05; bin.add(binBase);
   for (const [x, z, w, d] of [[-0.81, 0, 0.08, 1.3], [0.81, 0, 0.08, 1.3], [0, -0.61, 1.7, 0.08], [0, 0.61, 1.7, 0.08]]) { const s = rbox(w, 0.7, d, M.white, 0.03); s.position.set(x, 0.35, z); bin.add(s); }
   const lb = label('Reintento frenado: no se factura dos veces', I, 's', 'warn'); lb.position.set(0.9, Y0 + 1.6, 2.9); G.add(lb); lb.element.style.opacity = '0';
-  const dev = person(); dev.position.set(-6.4, Y0, 2.2); dev.rotation.y = 0.5; G.add(dev);
+  const dev = person(); dev.position.set(4.3, Y0, 3.1); dev.rotation.y = Math.PI - 0.3; G.add(dev);
+  const apiDesk = rbox(1.6, 0.08, 0.7, M.wood, 0.03); apiDesk.position.set(4.6, Y0 + 0.78, 2.5); apiDesk.rotation.y = -0.3; G.add(apiDesk);
+  for (const dx of [-0.7, 0.7]) { const l = cyl(0.035, 0.76, M.steel, 8); l.position.set(4.6 + dx * Math.cos(-0.3), Y0 + 0.38, 2.5 - dx * Math.sin(-0.3)); G.add(l); }
+  const apiMon = new THREE.Group(); apiMon.position.set(4.6, Y0 + 0.82, 2.35); apiMon.rotation.y = -0.3; G.add(apiMon);
+  const amB = rbox(1.36, 0.8, 0.05, M.dark, 0.03); amB.position.y = 0.62; apiMon.add(amB);
+  const amS = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.72), new THREE.MeshBasicMaterial({ map: imgTex('/prototipo/img/arca-swagger.jpg'), toneMapped: false })); amS.position.set(0, 0.62, 0.028); apiMon.add(amS);
+  const amF = rbox(0.06, 0.24, 0.06, M.steel, 0.02); amF.position.y = 0.14; apiMon.add(amF);
+  const lApi = label('La API real, documentada en Swagger', I); lApi.position.set(4.6, Y0 + 1.95, 2.35); G.add(lApi);
   const ui = () => ({ pOk: document.getElementById('cp-ok'), pDup: document.getElementById('cp-dup'), ok: document.getElementById('c-ok'), dup: document.getElementById('c-dup') });
   const counts = { ok: 0, dup: 0 }, paperGeo = new RoundedBoxGeometry(0.92, 0.05, 0.66, 2, 0.02);
   let inv = [], seen = new Set(), nextId = 1200, spawned = 0, spawnT = 0, stacked = 0, stampT = -1, mode = '';
@@ -739,6 +754,7 @@ D.push((() => {
     } };
 })());
 
+const SUBS_TEX = imgTex('/prototipo/img/subs-pantalla.jpg');
 /* ---------- 4 · Subtítulos en vivo ---------- */
 D.push((() => {
   const I = 3, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
@@ -781,7 +797,7 @@ D.push((() => {
   return { G, center: new THREE.Vector3(0, 1.5, 0), width: 16.5,
     shots: { p: { look: [-1.5, 1.6, -0.4], dir: [0.2, 0.52, 0.83], zoom: 0.8 }, s: { look: [0, 1.6, 0], dir: [-0.3, 0.55, 0.78], zoom: 0.95 } },
     setMode(m) { if (m === mode) return; mode = m; hub.visible = m === 's'; pulses.forEach(q => G.remove(q.p)); pulses = [];
-      rooms.forEach((R, r) => { R.scr.material.map = m === 'p' ? blankTex(r) : subTex(r, 0); R.phones.forEach(p => p.material.emissiveIntensity = 0); }); },
+      rooms.forEach((R, r) => { R.scr.material.map = m === 'p' ? blankTex(r) : SUBS_TEX; R.phones.forEach(p => p.material.emissiveIntensity = 0); }); },
     update(dt) {
       if (mode !== 's') return;
       rooms.forEach((R, r) => {
@@ -792,7 +808,7 @@ D.push((() => {
         const q = pulses[i]; q.t += dt / 0.8; const k = Math.min(q.t, 1); q.p.position.copy(q.curve.getPoint(k));
         if (k >= 1) {
           if (q.leg === 1) { q.leg = 2; q.t = 0; q.curve = arc(hubPos, q.R.scrPos, 1.4); }
-          else { G.remove(q.p); pulses.splice(i, 1); q.R.i++; q.R.scr.material.map.dispose(); q.R.scr.material.map = subTex(q.r, q.R.i); q.R.phones.forEach(ph => ph.material.emissiveIntensity = 0.9); setTimeout(() => q.R.phones.forEach(ph => ph.material.emissiveIntensity = 0.25), 500); }
+          else { G.remove(q.p); pulses.splice(i, 1); q.R.i++; q.R.phones.forEach(ph => ph.material.emissiveIntensity = 0.9); setTimeout(() => q.R.phones.forEach(ph => ph.material.emissiveIntensity = 0.25), 500); }
         }
       }
     } };
@@ -1014,14 +1030,14 @@ function fitDist(width) {
   return Math.max(width / (2 * tanV * (regionW / innerHeight)), (width * 0.62) / (2 * tanV * (regionH / innerHeight))) * 1.06;
 }
 function shotOf(stop, mode) {
-  if (stop <= 0) return { look: V3(SPACING * 0.42, 1.2, 0), dir: V3(-0.45, 0.56, 0.69), zoom: 1.7 };          // portada: los primeros casos, en fila
+  if (stop <= 0) { const d = D[dIndex(0)], sh = d.shots.s; return { look: V3(...sh.look).add(d.G.position), dir: V3(...sh.dir), zoom: sh.zoom * 1.02 }; }   // portada: Urban Proyecta funcionando
   if (stop >= PF.N + 1) return { look: V3((PF.N - 2.1) * SPACING, 1.2, 0), dir: V3(0.55, 0.52, 0.65), zoom: 2.0 };  // cierre: desde el otro extremo
   const d = D[dIndex(stop - 1)], sh = d.shots[mode];
   return { look: V3(...sh.look).add(d.G.position), dir: V3(...sh.dir), zoom: sh.zoom };
 }
 function cameraTarget() {
   const s = PF.frac, i = Math.min(Math.floor(s), PF.N), f = s - i, e = f * f * (3 - 2 * f);
-  const A = shotOf(i, i === PF.stop ? PF.mode : 's'), B = shotOf(i + 1, i + 1 === PF.stop ? PF.mode : 'p');
+  const A = shotOf(i, i === PF.stop ? PF.mode : 's'), B = shotOf(i + 1, i + 1 === PF.stop ? PF.mode : (i === 0 ? 's' : 'p'));
   A.dir.normalize(); B.dir.normalize();
   return { look: A.look.lerp(B.look, e), dir: A.dir.lerp(B.dir, e).normalize(), dist: fitDist(16.5) * THREE.MathUtils.lerp(A.zoom, B.zoom, e) };
 }
@@ -1056,16 +1072,16 @@ function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05); time += dt;
   if (!LOW && !new URLSearchParams(location.search).has('alta') && probe.n < 45) { probe.n++; probe.t += clock.elapsedTime ? dt : 0; if (probe.n === 45 && probe.t / 45 > 0.045) { LOW = true; renderer.shadowMap.enabled = false; renderer.setPixelRatio(1); buildComposer(); } }
-  const k = PF.k, dk = k >= 0 ? dIndex(k) : -1;
-  D.forEach((d, i) => d.setMode(i === dk ? PF.mode : (k >= 0 && PF.PROJECTS.findIndex(p => p.d === i) < k) || PF.stop > PF.N ? 's' : 'p'));
+  const k = PF.k, dk = k >= 0 ? dIndex(k) : PF.stop === 0 ? dIndex(0) : -1, mode = k >= 0 ? PF.mode : 's';
+  D.forEach((d, i) => d.setMode(i === dk ? mode : (k >= 0 && PF.PROJECTS.findIndex(p => p.d === i) < k) || PF.stop > PF.N ? 's' : 'p'));
   if (!reduce && dk >= 0) D[dk].update(dt);
-  for (const o of labels) o.visible = o.userData.proj === dk && (!o.userData.mode || o.userData.mode === PF.mode);
+  for (const o of labels) o.visible = o.userData.proj === dk && (!o.userData.mode || o.userData.mode === mode);
   const t = cameraTarget(), kk = reduce ? 1 : 1 - Math.pow(0.002, dt), drift = reduce || LOW ? 0 : 1;
   const dir = t.dir.clone().applyAxisAngle(V3(0, 1, 0), drift * (Math.sin(time * 0.15) * 0.025 + pointer.x * 0.06)); dir.y += drift * pointer.y * -0.035;
   cur.pos.lerp(t.look.clone().addScaledVector(dir.normalize(), t.dist), kk); cur.look.lerp(t.look, kk);
   cur.sx += (-panelFrac() / 2 - cur.sx) * kk; cur.sy += ((isStacked() ? 0.27 : 0) - cur.sy) * kk;
   // solo se dibujan las maquetas cercanas a la cámara
-  D.forEach(d => d.G.visible = Math.abs(d.G.position.x - cur.look.x) < 30 || PF.stop === 0 || PF.stop > PF.N);
+  D.forEach(d => d.G.visible = Math.abs(d.G.position.x - cur.look.x) < 30 || PF.stop > PF.N);
   const camDist = cur.pos.distanceTo(cur.look); scene.fog.near = camDist * 2.2; scene.fog.far = camDist * 4.5;
   const moved = cur.pos.distanceToSquared(lastCamPos) > 1e-5; lastCamPos.copy(cur.pos);
   // en reposo con movimiento reducido no hace falta redibujar
