@@ -153,9 +153,14 @@
   html.gal-mode #panel.at-end .start>span{display:none}
   .g-head{position:absolute;top:1.4rem;left:2.2rem;display:flex;align-items:baseline;gap:.6rem;margin:0;font-size:.95rem;font-weight:600;color:var(--ink)} .g-head span{color:var(--muted);font-weight:500}
   .gcard{scroll-snap-align:start;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;align-content:start}   /* los renglones se alinean entre las tarjetas de una fila */
-  .gcard h3{margin:.9rem 0 0;font-size:1.4rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+  .gcard h3{margin:1rem 0 0;font-size:1.55rem;letter-spacing:-.02em;font-weight:700;letter-spacing:-.015em;line-height:1.15}
   .g-what{margin:.15rem 0 0;font-size:.88rem;color:var(--muted)}
   .g-ps{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:5.2rem 1fr;gap:.35rem .9rem;margin:.9rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);font-size:.9rem;line-height:1.4}
+  .g-ps dt,.g-ps dd{transition:opacity .35s ease,color .35s ease}
+  .g-ps[data-focus] dt,.g-ps[data-focus] dd{opacity:.35}
+  .g-ps[data-focus="p"] dt:nth-of-type(1),.g-ps[data-focus="p"] dd:nth-of-type(1),.g-ps[data-focus="s"] dt:nth-of-type(2),.g-ps[data-focus="s"] dd:nth-of-type(2){opacity:1}
+  .g-ps[data-focus="p"] dt:nth-of-type(1){color:var(--accent);font-weight:700}
+  .g-ps[data-focus="s"] dt:nth-of-type(2){color:#2F6F4E;font-weight:700}
   .g-ps dt{font-weight:500;font-size:.82rem;color:var(--muted);padding-top:.1rem} .g-ps dd{margin:0;color:var(--ink)}
   .g-act{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.4rem 1.3rem;margin:.9rem 0 0;padding-bottom:2.6rem;font-size:.92rem;font-weight:600}
   .g-act a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -163,23 +168,34 @@
   .g-act a:hover{text-decoration-thickness:2px}
   .g-stage{position:relative;height:auto;min-height:0;overflow:hidden;transition:background-color .35s ease;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem 1.2rem}
   .g-logo{display:block;height:1.35rem;width:auto;align-self:flex-start}
+  .g-stage{perspective:1100px}
+  .g-id{position:relative;z-index:1;display:flex;flex-direction:column;gap:.35rem;max-width:38%}
+  .g-word{font:700 1.5rem/1 'Oswald', sans-serif;letter-spacing:.01em}
+  .g-shot{position:absolute;right:-3%;bottom:-22%;width:64%;height:auto;border-radius:6px;transform:rotateY(-16deg) rotateX(7deg) rotateZ(1deg);transform-origin:right bottom;box-shadow:0 22px 40px -12px rgb(0 0 0 / .55), 0 0 0 1px rgb(255 255 255 / .06);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .gcard:hover .g-shot{transform:rotateY(-10deg) rotateX(4deg) rotateZ(0deg) translateY(-6px)}
+  .g-phone{position:absolute;right:12%;top:12%;width:22%;aspect-ratio:9/17;border-radius:1.1rem;background:#0b0b0b;border:6px solid #1d1d1d;overflow:hidden;transform:rotateY(-18deg) rotateX(6deg) rotateZ(4deg);box-shadow:0 26px 40px -12px rgb(0 0 0 / .7)}
+  .g-phone img{width:100%;height:100%;object-fit:cover;display:block}
+  .g-proyecta .g-stage{background:#121212;color:#fff} .g-proyecta .g-tag{color:#3FB8AF}
+  .g-songbook .g-stage{background:#0E1416;color:#fff} .g-songbook .g-tag{color:#5FD3E0}
+  .g-aldaba .g-stage{background:#1A1712;color:#fff} .g-aldaba .g-tag{color:#C9B79C}
+  .g-tribux .g-stage{background:#E9E6E1;color:#0A0A0A} .g-tribux .g-word{font-size:1.9rem;line-height:.92}
+  .g-tribux .g-shot{filter:grayscale(1) contrast(1.1);box-shadow:0 22px 40px -14px rgb(0 0 0 / .4)}
+  .g-citas .g-stage{background:#5B0B16;color:#fff} .g-citas .g-tag{color:#F2B8C0}
+  .g-boda .g-stage{background:#12302F} .g-boda .g-logo{height:4.2rem}
+  .g-subs .g-stage{background:#0E0E10;color:#fff}
+  .g-tag{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
   .g-tag{margin:.3rem 0 auto;line-height:1;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
   .g-word{font-weight:700;letter-spacing:-.01em}
   .g-stage>*{transition:opacity .3s ease}
   .g-stage.live{background:transparent !important;filter:none !important;outline:1px solid var(--line);outline-offset:-1px}
   .g-stage.live>*{opacity:0}
   .g-stage.live>.g-story{opacity:1}
-  .g-story{position:absolute;left:.8rem;bottom:.8rem;max-width:calc(100% - 1.6rem);display:flex;gap:.55rem;align-items:baseline;background:var(--panel);color:var(--ink);font:500 .84rem/1.35 var(--sans);padding:.4rem .65rem;animation:gstory .35s ease both}
+  .g-story{position:absolute;left:.8rem;top:.8rem;max-width:calc(100% - 1.6rem);display:flex;gap:.55rem;align-items:baseline;background:var(--panel);color:var(--ink);font:500 .84rem/1.35 var(--sans);padding:.4rem .65rem;animation:gstory .35s ease both}
   .g-story b{font-weight:700;color:var(--accent);flex:none}
   .g-story[data-phase="s"] b{color:#2F6F4E}
   @keyframes gstory{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .g-proyecta .g-stage{background:#121212;color:#fff} .g-proyecta .g-tag{color:#3FB8AF}
-  .g-screens{display:flex;gap:.5rem;align-self:flex-end;width:100%}
-  .g-screens i{flex:1;font:600 .62rem var(--sans);font-style:normal;color:#fff;background:#000;border:1px solid #2C2C2C;border-bottom:3px solid #1F8A82;padding:1.1rem .4rem;text-align:center;text-transform:uppercase;letter-spacing:.06em}
-  .g-songbook .g-stage{background:#0B0B0B;color:#fff} .g-songbook .g-tag{color:#5FD3E0}
-  .g-chart{display:flex;flex-direction:column;font:500 1.15rem/1.2 var(--sans);color:#F2F2F2;align-self:flex-end;width:100%}
-  .g-chart b{font:700 .78rem 'JetBrains Mono', monospace;color:#5FD3E0;white-space:pre}
   .g-factura .g-stage{background:#DCE3EA;color:#14202B}
+  .g-factura .g-inv{box-shadow:0 18px 30px -12px rgb(20 32 43 / .35)}
   .g-factura .g-word{position:absolute;left:1.2rem;top:1rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#4A5A6A}
   .g-inv{position:absolute;top:2.6rem;left:28%;width:10.5rem;height:6.6rem;transform:rotate(-3deg);background:#fff;box-shadow:0 1px 2px rgb(20 32 43 / .18);padding:.7rem .8rem;display:flex;flex-direction:column;gap:.32rem;font-size:.7rem}
   .g-inv b{font-size:.82rem} .g-inv>span{font:500 .66rem 'JetBrains Mono', monospace;color:#4A5A6A}
@@ -187,27 +203,8 @@
   .g-cae{margin-top:auto;font:600 .64rem var(--sans) !important;color:#0B6B47 !important;letter-spacing:.04em;text-transform:uppercase}
   .g-inv-dup{left:auto;right:16%;top:2.2rem;transform:rotate(4deg)} .g-inv-dup i{background:#EEF1F4}
   .g-inv-dup em{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%) rotate(-12deg);white-space:nowrap;font:700 .7rem var(--sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#B42318;border:2px solid #B42318;padding:.2rem .4rem;background:rgb(255 255 255 / .85)}
-  .g-aldaba .g-stage{background:#050505;color:#fff;align-items:center;justify-content:center;gap:.6rem}
-  .g-face{display:flex;gap:1.1rem} .g-face i{width:1.5rem;height:1rem;background:#fff;border-radius:.5rem;animation:gblink 5s infinite}
-  @keyframes gblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
-  .g-time{font:300 2.2rem/1 var(--sans);letter-spacing:.02em}
-  .g-aldaba .g-word{position:absolute;bottom:1rem;left:1.2rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#9A9A9A}
-  .g-tribux .g-stage{background:#E9E6E1 url('/prototipo/img/tribux.jpg') right center/auto 160% no-repeat;color:#0A0A0A;filter:grayscale(1) contrast(1.15)}
-  .g-tribux .g-word{font:700 2.1rem/0.92 'Oswald', sans-serif;letter-spacing:.01em;background:#E9E6E1;padding:.2rem .4rem .1rem;align-self:flex-start}
-  .g-gig{font:600 .85rem var(--sans);background:#0A0A0A;color:#fff;padding:.4rem .6rem;align-self:flex-start} .g-gig small{display:block;font-weight:400;opacity:.75}
-  .g-citas .g-stage{background:#7A0F1E;color:#fff}
-  .g-citas .g-word{font:700 1.6rem 'Oswald', sans-serif;letter-spacing:.01em}
-  .g-table{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-  .g-table b{background:#5B0B16;border:1px solid rgb(255 255 255 / .35);font:600 .74rem var(--sans);padding:.35rem .5rem}
-  .g-table em{grid-column:1/-1;font:500 .76rem var(--sans);font-style:normal;background:#fff;color:#5B0B16;padding:.4rem .5rem}
-  .g-boda .g-stage{background:#12302F;justify-content:center;align-items:center}
-  .g-boda .g-logo{height:6.2rem;align-self:center}
-  .g-subs .g-stage{background:#0E0E10;color:#fff}
   .g-live{font:700 .72rem var(--sans);letter-spacing:.1em;display:flex;align-items:center;gap:.45rem} .g-live::before{content:'';width:.55rem;height:.55rem;border-radius:50%;background:#E5322D;animation:gblink2 1.6s infinite}
   @keyframes gblink2{50%{opacity:.25}}
-  .g-sub{display:flex;flex-direction:column;gap:.3rem;align-self:flex-end;max-width:70%}
-  .g-sub span{font-size:.86rem;background:#1E1E22;padding:.35rem .55rem} .g-sub span+span{color:#B9B9C0}
-  .g-subs .g-word{position:absolute;top:1.1rem;right:1.2rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8A8A92}
   @media (prefers-reduced-motion:reduce){ .g-face i,.g-live::before{animation:none} }
   .caps .tile-shot{position:relative;overflow:hidden;background:#EDE7DD;outline:1px solid var(--line);outline-offset:-1px}
   .caps .tile-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.7,.2,1), object-position 2.4s ease}
@@ -331,7 +328,7 @@ const PROJECTS = [
     s: 'Le hablás y responde con voz y subtítulos: crea avisos, anota tareas y hábitos, busca en internet y, con la PC prendida, le encarga trabajos a Claude Code. Lo personal queda cifrado en el celular.',
     trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
     stack: 'Kotlin, Android, Gemini Live API, Docker',
-    links: [['Ver la página del proyecto', '/aldaba', 1]] },
+    links: [['Política de privacidad', '/aldaba']] },
   { key: 'tribux', pc: 'La agenda de recitales estaba dispersa.', sc: 'Reúne la agenda, la filtra por gustos y conecta a quienes van al mismo recital.', thumb: '/prototipo/img/tribux.jpg', what: 'Diseño de una app para descubrir recitales', fig: ['5', 'personas en la prueba de usabilidad'],
     trail: [['Investigación', 'Reporte UX, persona y definición del MVP.'], ['Diseño', 'Bocetos a mano, wireframes sobre grilla y pantallas finales en Figma.'], ['Validación', 'Prueba de usabilidad con 5 personas sobre tres tareas, con métricas de eficacia, eficiencia y satisfacción.']], d: 4, name: 'TribuXmusic', kind: 'Diseño UI', year: 2025,
     h: 'Los jóvenes se pierden recitales porque la agenda está dispersa.',
@@ -1277,14 +1274,14 @@ PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.set(i * SPACING, 0, 0); });
 const CAPS = new URLSearchParams(location.search).get('grilla') === 'capturas';
 const GAL = new URLSearchParams(location.search).get('portada') === 'galeria';
 const STAGE = {
-  proyecta: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Proyecta</span><span class="g-screens"><i>Glorioso día</i><i>Glorioso día</i><i>Glorioso día</i></span>',
-  songbook: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Songbook</span><span class="g-chart"><b>E        A</b>Grande es tu nombre</span>',
+  proyecta: '<span class="g-id"><img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Proyecta</span></span><img class="g-shot" src="/images/projects/urban-proyecta.png" alt="">',
+  songbook: '<span class="g-id"><img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Songbook</span></span><img class="g-shot" src="/images/projects/urban-songbook.png" alt="">',
   factura: '<span class="g-word">Facturación ARCA</span><span class="g-inv"><b>Factura B</b><span>0001-00000042</span><i></i><i></i><i class="s"></i><span class="g-cae">CAE aprobado</span></span><span class="g-inv g-inv-dup"><b>Factura B</b><span>0001-00000042</span><i></i><i></i><i class="s"></i><em>Duplicado rechazado</em></span>',
-  aldaba: '<span class="g-face"><i></i><i></i></span><span class="g-time">2:21</span><span class="g-word">Aldaba</span>',
-  tribux: '<span class="g-word">TRIBUX<br>MUSIC</span><span class="g-gig">Festival de Rock<small>Sábado 21 h</small></span>',
-  citas: '<span class="g-word">Citas Seguras</span><span class="g-table"><b>Tinder</b><b>Bumble</b><b>Badoo</b><em>Vocabulario y errores, app por app</em></span>',
-  boda: '<img class="g-logo" src="/prototipo/img/falsaboda-logo.png" alt="">',
-  subs: '<span class="g-live">EN VIVO</span><span class="g-sub"><span>proyecto que empezó ayer</span><span>project that started yesterday</span></span>'
+  aldaba: '<span class="g-id"><span class="g-word">Aldaba</span><span class="g-tag">Asistente de voz</span></span><span class="g-phone"><img src="/prototipo/img/aldaba-pantalla.jpg" alt=""></span>',
+  tribux: '<span class="g-id"><span class="g-word">TRIBUX<br>MUSIC</span></span><img class="g-shot" src="/prototipo/img/tribux.jpg" alt="">',
+  citas: '<span class="g-id"><span class="g-word">Citas<br>Seguras</span><span class="g-tag">Investigación UX</span></span><img class="g-shot" src="/images/projects/ux-citas-seguras.jpg" alt="">',
+  boda: '<span class="g-id"><img class="g-logo" src="/prototipo/img/falsaboda-logo.png" alt=""></span><img class="g-shot" src="/images/falsaboda.png" alt="">',
+  subs: '<span class="g-id"><span class="g-live">EN VIVO</span><span class="g-word">Subtítulos<br>en vivo</span></span><img class="g-shot" src="/prototipo/img/subs-pantalla.jpg" alt="">'
 };
 const tilesEl = document.getElementById('tiles'), vignetteEl = document.getElementById('vignette') || document.createElement('div');
 if (CAPS || GAL) { tilesEl.classList.add(GAL ? 'gal' : 'caps'); document.body.classList.add('caps-mode'); }
@@ -1329,7 +1326,7 @@ function layoutGal() {   // dos filas exactas por pantalla: el escenario toma lo
 if (GAL) {
   tilesEl.querySelectorAll('.gcard').forEach((c, i) => {
     const on = () => { if (isStacked() || reduce) return; galHover = i; galT = performance.now(); galStages.forEach((s, j) => s.classList.toggle('live', j === i)); };
-    const off = () => { if (galHover === i) { galHover = -1; galStages[i].classList.remove('live'); const cp = galStages[i].querySelector('.g-story'); if (cp) cp.remove(); D[dIndex(i)].setMode('s'); } };
+    const off = () => { if (galHover === i) { galHover = -1; galStages[i].classList.remove('live'); const cp = galStages[i].querySelector('.g-story'); if (cp) cp.remove(); const ps = galStages[i].closest('.gcard').querySelector('.g-ps'); if (ps) delete ps.dataset.focus; D[dIndex(i)].setMode('s'); } };
     c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off);
     c.addEventListener('focusin', on); c.addEventListener('focusout', off);
   });
@@ -1351,16 +1348,35 @@ function storyStep(i, t, dt) {
   if (!cap) { cap = document.createElement('span'); cap.className = 'g-story'; st.appendChild(cap); }
   if (cap.dataset.phase !== phase) {
     cap.dataset.phase = phase;
+    const ps = st.closest('.gcard').querySelector('.g-ps'); if (ps) ps.dataset.focus = phase;   // la tarjeta acompaña el relato
     cap.innerHTML = '<b>' + (phase === 'p' ? 'Antes' : 'Ahora') + '</b>' + (storyLabel(di, phase) || (phase === 'p' ? P.pc : P.sc));
   }
-  const e0 = Math.min(1, Math.max(0, (t - STORY_P) / STORY_T)), e = e0 * e0 * (3 - 2 * e0);
-  const A = d.shots.p, B = d.shots.s;
-  const look = V3(...A.look).lerp(V3(...B.look), e).add(d.G.position);
+  // foco: la cámara se acerca al punto exacto del problema y, después, al de la solución
+  const sm = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+  const A = d.shots.p, B = d.shots.s, aLook = V3(...A.look).add(d.G.position), bLook = V3(...B.look).add(d.G.position);
+  const fp = storyFocus(di, 'p') || aLook, fs = storyFocus(di, 's') || bLook, CLOSE = 0.5;
+  let look, zoom, e = 0;
+  if (t < STORY_P) {                                  // antes: plano general y acercamiento al problema
+    const f = sm((t - 0.4) / 1.7);
+    look = aLook.clone().lerp(fp, f); zoom = A.zoom * (1 - CLOSE * f);
+  } else if (t < STORY_P + STORY_T) {                 // viaje hacia la toma de la solución
+    e = sm((t - STORY_P) / STORY_T);
+    look = fp.clone().lerp(bLook, e); zoom = THREE.MathUtils.lerp(A.zoom * (1 - CLOSE), B.zoom, e);
+  } else {                                            // ahora: acercamiento a la solución
+    e = 1; const g = sm((t - STORY_P - STORY_T - 0.2) / 1.5);
+    look = bLook.clone().lerp(fs, g); zoom = B.zoom * (1 - CLOSE * g);
+  }
   const dir = V3(...A.dir).normalize().lerp(V3(...B.dir).normalize(), e).normalize();
-  const push = t < STORY_P ? 1.12 - 0.12 * (t / STORY_P) : 1;              // acercamiento lento en el problema
-  const orbit = t > STORY_P + STORY_T ? Math.sin((t - STORY_P - STORY_T) * 0.5) * 0.28 : 0;   // giro suave en la solución
+  const orbit = t > STORY_P + STORY_T + 1.8 ? Math.sin((t - STORY_P - STORY_T - 1.8) * 0.45) * 0.22 : 0;   // giro suave al final
   dir.applyAxisAngle(V3(0, 1, 0), orbit);
-  renderGal(i, 0, { look, dir, zoom: THREE.MathUtils.lerp(A.zoom, B.zoom, e) * push });
+  renderGal(i, 0, { look, dir, zoom });
+}
+// el punto que muestra cada etapa: el elemento que señala su etiqueta (un poco por debajo de ella)
+function storyFocus(di, m) {
+  const o = labels.find(l => l.userData.proj === di && l.userData.mode === m && /warn|good/.test(l.element.className)) || labels.find(l => l.userData.proj === di && l.userData.mode === m);
+  if (!o) return null;
+  o.updateWorldMatrix(true, false);
+  return o.getWorldPosition(new THREE.Vector3()).add(V3(0, -0.8, 0));
 }
 function renderGal(i, spin, cam) {   // dibuja la maqueta dentro del escenario de la tarjeta
   const H = innerHeight, r = galStages[i].getBoundingClientRect(), d = D[dIndex(i)];
@@ -1373,7 +1389,7 @@ function renderGal(i, spin, cam) {   // dibuja la maqueta dentro del escenario d
     const look = cam ? cam.look : V3(...sh.look).add(d.G.position);
     const dir = cam ? cam.dir : V3(...sh.dir).normalize().applyAxisAngle(V3(0, 1, 0), spin);
     const dist = (cam ? cam.zoom : sh.zoom) * Math.max(16.5 / (2 * tanV * asp), 16.5 * 0.5 / (2 * tanV)) * 1.1;
-    tileCam.aspect = asp; tileCam.clearViewOffset(); tileCam.updateProjectionMatrix();
+    tileCam.aspect = asp; if (cam) tileCam.setViewOffset(r.width, r.height, 0, -r.height * 0.12, r.width, r.height); else tileCam.clearViewOffset(); tileCam.updateProjectionMatrix();   // en el relato, el foco queda un poco abajo, libre del texto
     tileCam.position.copy(look).addScaledVector(dir, dist); tileCam.lookAt(look);
     scene.fog.near = dist * 2.2; scene.fog.far = dist * 4.5;
     sun.target.position.copy(look); sun.position.copy(look).add(SUN_OFF); sun.target.updateMatrixWorld();
