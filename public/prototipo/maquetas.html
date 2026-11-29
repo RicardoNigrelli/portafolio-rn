@@ -115,6 +115,14 @@
   #tiles.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s, visibility 0s linear .3s}
   .tile{position:relative;display:flex;flex-direction:column;min-height:0;color:var(--ink);text-decoration:none}
   .tile-shot{flex:1;min-height:0}
+  #tiles.caps{background:var(--panel)}
+  .caps .tile-shot{position:relative;overflow:hidden;background:#EDE7DD;outline:1px solid var(--line);outline-offset:-1px}
+  .caps .tile-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.7,.2,1), object-position 2.4s ease}
+  .caps .tile-shot.phone{background:#101010}
+  .caps .tile-shot.phone img{object-fit:contain;object-position:center}
+  .caps .tile:hover .tile-shot img, .caps .tile:focus-visible .tile-shot img{transform:scale(1.035);object-position:bottom center}
+  .caps .tile:hover .tile-shot.phone img, .caps .tile:focus-visible .tile-shot.phone img{object-position:center}
+  @media (prefers-reduced-motion:reduce){ .caps .tile-shot img{transition:none} .caps .tile:hover .tile-shot img{transform:none;object-position:top center} }
   .tile-cap{display:block;padding-top:.5rem}
   .tile-cap b{display:block;font-size:1.18rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
   .tile-cap span{display:block;font-size:.84rem;color:var(--muted);margin-top:.1rem}
@@ -146,6 +154,7 @@
     .stepnav{display:flex;gap:.4rem;margin-left:auto}
     .stepnav button{font:600 .9rem var(--sans);width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
     #panel.at-end .start{display:flex}
+    body.caps-mode #panel.at-hero .top{background:linear-gradient(var(--panel) 70%, transparent)}
     #tiles{left:0;bottom:auto;height:var(--tiles-h,43svh)}
     #tiles{gap:.5rem .6rem;padding:.4rem 1.1rem .7rem} .tile-cap{padding-top:.15rem} .tile-cap b{font-size:.8rem} .tile-cap span{display:none}
     #vignette{display:none} #labels{display:none}
@@ -201,7 +210,7 @@
 <script>
 /* =================== contenido y navegación (no dependen del 3D) =================== */
 const PROJECTS = [
-  { key: 'proyecta', what: 'Proyección para servicios en vivo', fig: ['3', 'operadores en producción'],
+  { key: 'proyecta', thumb: '/images/projects/urban-proyecta.png', what: 'Proyección para servicios en vivo', fig: ['3', 'operadores en producción'],
     trail: [['Investigación', 'Relevé cómo se proyectaba en un servicio real y dónde se trababa.'], ['Diseño', 'Panel de operador con canciones, placas y vista previa de lo que sale en pantalla.'], ['Desarrollo', 'Next.js, Express, Prisma y PostgreSQL; Socket.IO con salas aisladas.'], ['Despliegue', 'Frontend y backend en Vercel; el backend se empaqueta con Docker.'], ['En uso', 'Desde mayo de 2026, con tres operadores.']], d: 0, name: 'Urban Proyecta', kind: 'Producto en uso', year: 2026,
     h: 'Proyectar un servicio en vivo dependía de una sola persona.',
     result: 'En uso desde mayo de 2026. El servicio ya no depende de una sola persona.',
@@ -210,7 +219,7 @@ const PROJECTS = [
     who: 'Relevé cómo se trabajaba en un servicio real, diseñé el panel y programé todo, incluida la sincronización en tiempo real.',
     stack: 'Next.js, Socket.IO, Express, PostgreSQL',
     links: [['Probar la demo', 'https://urban-proyecta-frontend.vercel.app/dashboard', 1], ['Leer el caso', '/projects/urban-proyecta'], ['Código', 'https://github.com/RicardoNigrelli/live-worship-projection']] },
-  { key: 'songbook', what: 'Cancionero y setlists para bandas', fig: ['5', 'músicos lo usan cada semana'],
+  { key: 'songbook', thumb: '/images/projects/urban-songbook.png', what: 'Cancionero y setlists para bandas', fig: ['5', 'músicos lo usan cada semana'],
     trail: [['Investigación', 'Relevé cómo coordinaba el equipo por WhatsApp y qué se perdía en el camino.'], ['Diseño', 'Atril, setlists y convocatoria, con permisos para líder, editor y miembro.'], ['Desarrollo', 'Next.js, Drizzle, PostgreSQL en Neon, Web Push y Zod.'], ['Calidad', '29 pruebas automatizadas y una ronda de QA de punta a punta en producción con los tres roles, por versión.'], ['Despliegue', 'Vercel con base serverless en Neon.']], d: 1, name: 'Urban Songbook', kind: 'Producto en uso', year: 2026,
     h: 'El repertorio de la banda se perdía entre mensajes de WhatsApp.',
     result: 'Con tres roles y permisos distintos: líder, editor y miembro.',
@@ -219,7 +228,7 @@ const PROJECTS = [
     who: 'Diseñé el producto, el modelo de datos y la transposición de acordes. Antes de cada versión hago una ronda de pruebas de punta a punta.',
     stack: 'Next.js, Drizzle, PostgreSQL, Web Push',
     links: [['Leer el caso', '/projects/urban-songbook', 1]] },
-  { key: 'factura', what: 'Facturación electrónica sin duplicados', fig: ['0', 'facturas duplicadas'],
+  { key: 'factura', thumb: '/prototipo/img/arca-swagger.jpg', what: 'Facturación electrónica sin duplicados', fig: ['0', 'facturas duplicadas'],
     trail: [['Investigación', 'Estudié los servicios WSAA y WSFEv1 de AFIP y sus reglas de numeración.'], ['Diseño', 'Flujo pedido, cola, control de duplicados, AFIP y CAE, con registro de cada llamada.'], ['Desarrollo', 'NestJS, BullMQ, Redis y PostgreSQL.'], ['Calidad', 'Pruebas automatizadas de numeración, mapeo e integración con AFIP, más una prueba de seguridad.'], ['Despliegue', 'Docker Compose con AFIP y la empresa simulados; demo pública con Swagger.']], d: 2, name: 'Facturación electrónica ARCA', kind: 'Backend', year: 2026,
     h: 'Un reintento podía facturar dos veces la misma venta.',
     result: 'Un pedido, una factura, siempre. Cada factura se rastrea hasta la autorización de AFIP.',
@@ -228,7 +237,7 @@ const PROJECTS = [
     who: 'Estudié los servicios de AFIP, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
     stack: 'NestJS, BullMQ, Redis, PostgreSQL',
     links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
-  { key: 'aldaba', what: 'Asistente de voz en el celular', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
+  { key: 'aldaba', thumb: '/prototipo/img/aldaba-pantalla.jpg', what: 'Asistente de voz en el celular', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
     h: 'Resolver lo cotidiano en el celular obliga a dejar lo que estás haciendo y teclear.',
     result: 'Instalada en mi celular personal desde noviembre de 2026; sus servicios propios corren en la nube.',
     p: 'Tareas, recordatorios, alarmas o una búsqueda rápida pedían desbloquear el teléfono, buscar la app y escribir, aunque tuvieras las manos ocupadas.',
@@ -236,7 +245,7 @@ const PROJECTS = [
     trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
     stack: 'Kotlin, Android, Gemini Live API, Docker',
     links: [['Ver la página del proyecto', '/aldaba', 1]] },
-  { key: 'tribux', what: 'App para descubrir recitales', fig: ['5', 'personas en la prueba de usabilidad'],
+  { key: 'tribux', thumb: '/prototipo/img/tribux.jpg', what: 'App para descubrir recitales', fig: ['5', 'personas en la prueba de usabilidad'],
     trail: [['Investigación', 'Reporte UX, persona y definición del MVP.'], ['Diseño', 'Bocetos a mano, wireframes sobre grilla y pantallas finales en Figma.'], ['Validación', 'Prueba de usabilidad con 5 personas sobre tres tareas, con métricas de eficacia, eficiencia y satisfacción.']], d: 4, name: 'TribuXmusic', kind: 'Diseño UI', year: 2025,
     h: 'Los jóvenes se pierden recitales porque la agenda está dispersa.',
     result: 'La prueba mostró dos fallas antes de programar: la confirmación de reserva y el detalle del evento.',
@@ -245,7 +254,7 @@ const PROJECTS = [
     who: 'Investigación, definición del MVP, wireframes, pantallas finales y prueba de usabilidad.',
     stack: 'Figma, investigación UX, pruebas de usabilidad',
     links: [['Ver en Figma', 'https://www.figma.com/design/wdTj3Sr9jJchEHiP1HwW69/Proyecto-UI---Ricardo-Nigrelli?node-id=0-1&t=bmpK6egcdPWVxEO6-1', 1], ['Leer el caso', '/projects/ui-design-project']] },
-  { key: 'citas', what: 'Seguridad en apps de citas', fig: ['5', 'problemas de seguridad identificados'],
+  { key: 'citas', thumb: '/images/projects/ux-citas-seguras.jpg', what: 'Seguridad en apps de citas', fig: ['5', 'problemas de seguridad identificados'],
     trail: [['Investigación', 'Entrevistas, análisis de la competencia, personas y recorridos.'], ['Diseño', 'Prototipo de funciones de seguridad en Figma.'], ['Validación', 'Prueba del prototipo con usuarias.']], d: 5, name: 'UX Citas Seguras', kind: 'Investigación UX', year: 2024,
     h: 'Las apps de citas no ayudan a cuidarse antes de un primer encuentro.',
     result: 'Surgieron de entrevistas; para resolverlos prototipé tres funciones nuevas en Figma.',
@@ -254,7 +263,7 @@ const PROJECTS = [
     who: 'Proyecto final del curso de UX/UI de Talento Tech: investigación, diseño y prototipo.',
     stack: 'Figma, entrevistas, prototipado',
     links: [['Ver la presentación', 'https://docs.google.com/presentation/d/1por20vgzmDIxu-0HylNDiSlD3v0UgIRO/edit', 1], ['Leer el caso', '/projects/ux-citas-seguras']] },
-  { key: 'boda', what: 'Web de evento con confirmación', fig: ['2', 'semanas de diseño a publicación'],
+  { key: 'boda', thumb: '/images/falsaboda.png', what: 'Web de evento con confirmación', fig: ['2', 'semanas de diseño a publicación'],
     trail: [['Diseño', 'Sitio pensado primero para el celular.'], ['Desarrollo', 'Next.js, Tailwind CSS y Framer Motion, con confirmación de asistencia.'], ['Despliegue', 'Publicado con dominio propio.']], d: 6, name: 'Falsa Boda', kind: 'Sitio de evento', year: 2024,
     h: 'Los invitados necesitaban confirmar asistencia en un minuto, desde el celular.',
     result: 'Sitio publicado con toda la información del evento y la confirmación integrada.',
@@ -263,7 +272,7 @@ const PROJECTS = [
     who: 'Diseño y desarrollo completos.',
     stack: 'Next.js, Tailwind CSS, Framer Motion',
     links: [['Ver el sitio', 'https://falsaboda.urbanbuenosaires.org/', 1], ['Leer el caso', '/projects/falsa-boda']] },
-  { key: 'subs', what: 'Subtítulos y traducción en vivo', fig: ['24', 'horas, hecho en solitario'],
+  { key: 'subs', thumb: '/prototipo/img/subs-pantalla.jpg', what: 'Subtítulos y traducción en vivo', fig: ['24', 'horas, hecho en solitario'],
     trail: [['Investigación', 'Medí los límites de la Gemini Live API antes de la hackathon.'], ['Diseño', 'Vista del público en el celular y panel de producción para varias salas.'], ['Desarrollo', 'Python, aiohttp y WebSockets: un proceso por sala y un hub central.'], ['Calidad', 'Reportes de QA por etapa y mediciones reproducibles desde el README.'], ['Despliegue', 'Empaquetado con Docker; modo replay sin clave ni costo.']], d: 3, name: 'Subtítulos en vivo', kind: 'Hackathon de 24 horas', year: 2026,
     h: 'En una conferencia con varias salas, no todos entienden el idioma de cada charla.',
     result: 'Dos charlas simultáneas de 11 minutos, transcriptas y traducidas sin huecos.',
@@ -1123,10 +1132,12 @@ if (TEMA === 'plano') {
 /* =================== orden de exhibición: las maquetas se ubican según el orden del panel =================== */
 PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.set(i * SPACING, 0, 0); });
 // portada: una celda por proyecto, cada una con su propia cámara
+const CAPS = new URLSearchParams(location.search).get('grilla') === 'capturas';
 const tilesEl = document.getElementById('tiles'), vignetteEl = document.getElementById('vignette') || document.createElement('div');
+if (CAPS) { tilesEl.classList.add('caps'); document.body.classList.add('caps-mode'); }
 PF.PROJECTS.forEach((P, i) => {
   const a = document.createElement('a'); a.className = 'tile'; a.href = '#p' + i;
-  a.innerHTML = '<span class="tile-shot"></span><span class="tile-cap"><b>' + P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA') + '</b><span>' + P.what + '</span></span>';
+  a.innerHTML = '<span class="tile-shot' + (P.key === 'aldaba' ? ' phone' : '') + '">' + (CAPS ? '<img src="' + P.thumb + '" alt="" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">' : '') + '</span><span class="tile-cap"><b>' + P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA') + '</b><span>' + P.what + '</span></span>';
   tilesEl.appendChild(a);
 });
 const tileCam = new THREE.PerspectiveCamera(camera.fov, 1, 0.3, 400);
@@ -1202,6 +1213,7 @@ function frame() {
   cur.sx += (-panelFrac() / 2 - cur.sx) * kk; cur.sy += ((isStacked() ? 0.27 : 0) - cur.sy) * kk;
   // solo se dibujan las maquetas cercanas a la cámara
   if (gridOn) {
+    if (CAPS) { if (gridDirty) { gridDirty = false; layoutTiles(); } return; }   // con capturas, la portada no dibuja 3D
     if (gridDirty) renderTiles();
     if (settleTile >= 0) { renderTiles(settleTile, 0); settleTile = -1; }   // al salir, vuelve a la toma quieta
     if (hoverTile >= 0 && !reduce) { hoverT += dt; const d = D[dIndex(hoverTile)]; d.update(dt); renderTiles(hoverTile, Math.sin(hoverT * 0.9) * 0.32); }
@@ -1225,10 +1237,13 @@ function frame() {
   labelRenderer.render(scene, camera);
 }
 // la grilla de la portada: cada maqueta en su celda, dibujada una vez (la escena está quieta)
+function layoutTiles() {   // en celular, la grilla ocupa el espacio entre el encabezado y la hoja
+  if (isStacked()) { const top = document.querySelector('#panel .top').getBoundingClientRect().bottom + 4, bot = document.getElementById('panel').getBoundingClientRect().top; tilesEl.style.top = top + 'px'; tilesEl.style.height = Math.max(120, bot - top) + 'px'; }
+  else { tilesEl.style.top = ''; tilesEl.style.height = ''; }
+}
 function renderTiles(only = -1, spin = 0) {
   if (only < 0) gridDirty = false;
-  if (only < 0 && isStacked()) { const top = document.querySelector('#panel .top').getBoundingClientRect().bottom + 4, bot = document.getElementById('panel').getBoundingClientRect().top; tilesEl.style.top = top + 'px'; tilesEl.style.height = Math.max(120, bot - top) + 'px'; }
-  else if (only < 0) { tilesEl.style.top = ''; tilesEl.style.height = ''; }
+  if (only < 0) layoutTiles();
   const H = innerHeight, cells = tilesEl.querySelectorAll('.tile-shot');
   const oc = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha(), oMat = ground.material, oBg = scene.background, oFog = scene.fog.color.clone();
   renderer.setClearColor(PANEL_BG, 1); renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, H); if (only < 0) renderer.clear();
