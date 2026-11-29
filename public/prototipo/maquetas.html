@@ -192,13 +192,13 @@ const PROJECTS = [
     who: 'Estudié los servicios de AFIP, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
     stack: 'NestJS, BullMQ, Redis, PostgreSQL',
     links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
-  { key: 'aldaba', fig: ['22', 'herramientas que corren en el celular'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
-    h: 'Anotar una tarea o poner una alarma obliga a dejar lo que estás haciendo.',
-    result: 'Pensado para un Moto G4 de 2016. En el emulador: APK de 1,6 MB, 0 % de CPU en reposo y la charla se reanuda en unos 30 ms cuando Google avisa un corte.',
-    p: 'Tareas, recordatorios, alarmas y hábitos pedían desbloquear el teléfono, buscar la app y escribir, aunque tuvieras las manos ocupadas.',
-    s: 'Un celular viejo quedó como asistente fijo en el escritorio. Le hablás y responde con voz y subtítulos: crea avisos, anota tareas, marca hábitos y recuerda datos. Las acciones corren en el aparato y los datos quedan cifrados ahí.',
-    trail: [['Investigación', 'Medí latencias, reconexión y límites de cupo de la Gemini Live API.'], ['Diseño', 'Una cara con seis estados y ocho gestos, y subtítulos que aparecen cuando suena cada palabra.'], ['Desarrollo', 'Kotlin y Android; WebSocket con Gemini Live, 22 herramientas propias y activación por voz sin internet (Vosk).'], ['Calidad', 'Pruebas de la lógica en la PC y guiones de punta a punta contra un Gemini simulado: silencio, caídas, cupo y avisos.'], ['Despliegue', 'Versión firmada para Android 7, actualizaciones desde la PC y clave guardada en el Keystore.']],
-    stack: 'Kotlin, Android, Gemini Live API, WebSocket',
+  { key: 'aldaba', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
+    h: 'Resolver lo cotidiano en el celular obliga a dejar lo que estás haciendo y teclear.',
+    result: 'Instalada en mi celular personal desde noviembre de 2026; sus servicios propios corren en la nube.',
+    p: 'Tareas, recordatorios, alarmas, búsquedas o saber cuándo pasa el colectivo pedían desbloquear el teléfono, buscar la app y escribir, aunque tuvieras las manos ocupadas.',
+    s: 'Le hablás y responde con voz y subtítulos: crea avisos, anota tareas y hábitos, busca en internet, dice cuándo llega el transporte y, con la PC prendida, le encarga trabajos a Claude Code. Lo personal queda cifrado en el celular.',
+    trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias, transporte y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
+    stack: 'Kotlin, Android, Gemini Live API, Docker',
     links: [['Ver la página del proyecto', '/aldaba', 1]] },
   { key: 'tribux', fig: ['5', 'personas en la prueba de usabilidad'],
     trail: [['Investigación', 'Reporte UX, persona y definición del MVP.'], ['Diseño', 'Bocetos a mano, wireframes sobre grilla y pantallas finales en Figma.'], ['Validación', 'Prueba de usabilidad con 5 personas sobre tres tareas, con métricas de eficacia, eficiencia y satisfacción.']], d: 4, name: 'TribuXmusic', kind: 'Diseño UI', year: 2025,
@@ -995,10 +995,10 @@ D.push((() => {
     } };
 })());
 
-/* ---------- 8 · Aldaba: un escritorio con el celular viejo como asistente ---------- */
+/* ---------- 8 · Aldaba: el asistente de voz en el celular ---------- */
 D.push((() => {
   const I = 7, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
-  G.add(plinth(16, 8.4, 'Aldaba: un asistente de voz en un celular viejo', RM.parquet));
+  G.add(plinth(16, 8.4, 'Aldaba: un asistente de voz en el celular', RM.parquet));
   const wallBack = rbox(15.4, 4.2, 0.2, RM.plaster, 0.04); wallBack.position.set(0, Y0 + 2.1, -3.9); G.add(wallBack);
   const rugA = rbox(7.5, 0.03, 4.2, RM.rug, 0.02); rugA.position.set(-0.6, Y0 + 0.02, -0.4); G.add(rugA);
   // escritorio
