@@ -43,7 +43,7 @@
   .top nav a.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
   .top a:hover{text-decoration:underline;text-underline-offset:4px}
   .stage{position:relative;flex:1;min-height:0}
-  .view{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:safe center;padding:.6rem 0;overflow-y:auto;scrollbar-width:thin;opacity:0;visibility:hidden;transform:translateY(10px);
+  .view{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding:clamp(.5rem, 4vh, 2.5rem) 0 .6rem;overflow-y:auto;scrollbar-width:thin;opacity:0;visibility:hidden;
     transition:opacity .35s ease, transform .35s ease, visibility 0s linear .35s}
   .view.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease, transform .35s ease}
   @media (prefers-reduced-motion:reduce){ .view{transition:none;transform:none} }
@@ -80,7 +80,7 @@
   .meta{font-size:.8rem;color:var(--muted);margin:0 0 .9rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
   .meta b{color:var(--ink);font-weight:600}
   .meta .count{font-variant-numeric:tabular-nums}
-  .proj h2{font-size:clamp(1.9rem, 6.6cqi, 2.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:0 0 2.25rem;text-wrap:balance;max-width:15ch;margin-bottom:1.5rem}
+  .proj h2{font-size:clamp(1.7rem, 5.8cqi, 2.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:0 0 2.25rem;text-wrap:balance;max-width:15ch;margin-bottom:1rem}
   .fig{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .4rem;color:var(--ink)}
   .fig strong{font-size:2.4rem;line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}
   .fig span{font-size:1rem;font-weight:500}
@@ -97,11 +97,11 @@
   .who{font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 .5rem;max-width:46ch}
   .who b{color:var(--ink);font-weight:600}
   .stack{font-size:.82rem;color:var(--muted);margin:0}
-  .media{display:flex;gap:.6rem;margin:1rem 0 0}
-  .thumb{position:relative;width:6.6rem;height:4.2rem;padding:0;border:1px solid var(--line);background:#EDE7DD;cursor:zoom-in;overflow:hidden;flex:none}
+  .media{display:flex;align-items:flex-start;gap:.6rem;margin:.6rem 0 0}
+  .thumb{position:relative;width:5.8rem;height:3.6rem;padding:0;border:1px solid var(--line);background:#EDE7DD;cursor:zoom-in;overflow:hidden;flex:none}
   .thumb img,.thumb video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
   .thumb:hover{border-color:var(--ink)}
-  .thumb.tall{width:3.4rem;height:6rem;background:#0b0b0b} .thumb.tall img{object-fit:contain;object-position:center}
+  .thumb.tall{width:2rem;height:3.6rem;background:#0b0b0b} .thumb.tall img{object-fit:contain;object-position:center}
   .thumb .play{position:absolute;inset:0;margin:auto;width:1.6rem;height:1.6rem;border-radius:50%;background:rgb(21 18 14 / .78)}
   .thumb .play::after{content:'';position:absolute;left:.6rem;top:.45rem;border-left:.55rem solid #fff;border-top:.35rem solid transparent;border-bottom:.35rem solid transparent}
   .lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,1200px);max-height:92vh}
@@ -111,7 +111,8 @@
   .lightbox figcaption{display:flex;align-items:center;gap:1rem;color:#fff;font-size:.9rem}
   .lightbox figcaption span{margin-right:auto}
   .lightbox button{font:600 .9rem var(--sans);color:#fff;background:transparent;border:1px solid rgb(255 255 255 / .5);padding:.35rem .7rem;cursor:pointer}
-  .links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;font-size:.95rem;font-weight:500;margin-top:1.3rem}
+  .proj>*{order:2} .proj>.meta,.proj>h2,.proj>.fig,.proj>.result{order:0} .proj>.links{order:1;margin:.2rem 0 .9rem}   /* las acciones siempre a la vista */
+  .links{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:.6rem 1.2rem;font-size:.95rem;font-weight:500;margin-top:1.3rem}
   .links a{color:var(--ink);text-underline-offset:3px} .links a.pri{font-weight:600}
   .btn{display:inline-flex;align-items:center;background:var(--ink);color:#fff !important;text-decoration:none;padding:.62rem 1rem;border-radius:6px;font-weight:600;font-size:.92rem}
   .btn:hover{background:#3A332C}
@@ -377,7 +378,7 @@ const PROJECTS = [
     h: 'Resolver lo cotidiano en el celular obliga a interrumpir lo que se está haciendo.',
     result: 'En uso en mi celular personal, con servicios propios que corren en la nube.',
     p: 'Crear un recordatorio, poner una alarma o hacer una búsqueda rápida exigía desbloquear el teléfono, buscar la app y escribir, aun con las manos ocupadas.',
-    s: 'Se le habla y responde con voz y subtítulos: crea avisos, anota tareas y hábitos, busca en internet y, con la computadora encendida, le encarga trabajos a Claude Code. Los datos personales quedan cifrados en el celular.',
+    s: 'Responde con voz y subtítulos: crea avisos, anota tareas y hábitos y busca en internet. Con la computadora encendida, también le encarga trabajos a Claude Code. Los datos personales quedan cifrados en el celular.',
     trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
     stack: 'Kotlin, Android, Gemini Live API, Docker',
     links: [] },
@@ -554,6 +555,27 @@ function onScroll() {
   }
   fitView(document.getElementById(id));
 }
+// layout fijo: cada franja de la vista de proyecto ocupa siempre el alto del caso más largo,
+// así nada se mueve al cambiar de proyecto o entre problema y solución
+const SLOTS = ['.meta', 'h2', '.fig', '.result', '.switch', '.say', '.media', '.links'];
+function lockSlots() {
+  const pv = [...document.querySelectorAll('.view.proj')];
+  pv.forEach(v => SLOTS.forEach(s => { const el = v.querySelector(s); if (el) el.style.minHeight = ''; }));
+  SLOTS.forEach(s => {
+    let max = 0;
+    pv.forEach((v, i) => {
+      const el = v.querySelector(s); if (!el) return;
+      if (s === '.say') {   // mide el problema y la solución
+        const keep = el.textContent;
+        for (const m of ['p', 's']) { el.textContent = PROJECTS[i][m]; max = Math.max(max, el.offsetHeight); }
+        el.textContent = keep;
+      } else max = Math.max(max, el.offsetHeight);
+    });
+    pv.forEach(v => { const el = v.querySelector(s); if (el) el.style.minHeight = max + 'px'; });
+  });
+}
+let lockT; addEventListener('resize', () => { clearTimeout(lockT); lockT = setTimeout(lockSlots, 150); });
+document.fonts && document.fonts.ready.then(lockSlots);
 function fitView(v) {   // si no entra, oculta lo secundario en orden (el caso completo lo tiene todo)
   if (!v) return;
   if (GAL_MODE && matchMedia('(max-width:760px), (max-aspect-ratio: 9/10)').matches && !v.classList.contains('proj')) { v.querySelectorAll('.kpis dd').forEach(el => el.style.display = ''); return; }   // en celular la portada fluye: no hace falta recortar
@@ -561,6 +583,7 @@ function fitView(v) {   // si no entra, oculta lo secundario en orden (el caso c
   v.querySelectorAll(steps.join(',')).forEach(el => el.style.display = '');
   for (const sel of steps) { if (v.scrollHeight <= stage.clientHeight + 2) break; v.querySelectorAll(sel).forEach(el => el.style.display = 'none'); }
 }
+lockSlots();
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { lastStop = -1; onScroll(); });
 onScroll();
@@ -1283,7 +1306,7 @@ D.push((() => {
   const from = new THREE.Vector3(-0.75, Y0 + 1.42, -2.6), to = new THREE.Vector3(0.35, Y0 + 1.15, -3.45);
   let mode = '', t = 0, pulses = [];
   return { G, center: new THREE.Vector3(0, 1.5, 0), width: 16.5,
-    shots: { p: { look: [-2.2, 1.5, -2.3], dir: [0.3, 0.36, 0.88], zoom: 0.44 }, s: { look: [-0.1, 1.7, -3.0], dir: [0.25, 0.3, 0.92], zoom: 0.33 } },
+    shots: { p: { look: [1.2, 1.5, -2.4], dir: [0.3, 0.4, 0.86], zoom: 0.62 }, s: { look: [2.0, 1.6, -2.8], dir: [0.22, 0.36, 0.9], zoom: 0.6 } },
     setMode(m) { if (m === mode) return; mode = m; sol.visible = m === 's'; prob.visible = m === 'p'; pulses.forEach(q => G.remove(q.p)); pulses = []; t = 0; },
     update(dt) {
       if (mode !== 's') return;
