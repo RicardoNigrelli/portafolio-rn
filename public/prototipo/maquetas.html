@@ -120,17 +120,20 @@
   .gh:hover{border-color:var(--ink)}
   .proj h2{display:flex;align-items:center;justify-content:center;text-align:center;max-width:none;margin:.4rem 0 0}   /* el título queda centrado en su franja: sin huecos abajo */
   .ps{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line)}
-  .ps>div{outline:none;cursor:default}
+  .ps .k{background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
   .ps p{margin:.35rem 0 0;font-size:.9rem;line-height:1.5;color:var(--say);transition:color .25s}
   .ps .k{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:color .25s}
   .ps .pp.on .k{color:var(--accent)} .ps .ss.on .k{color:var(--ok)}
-  .ps>div:not(.on) p{color:var(--muted)}
-  .ps>div:focus-visible .k{text-decoration:underline;text-underline-offset:3px}
-  .band{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.4rem;margin-top:1.1rem;padding:.9rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ps>div.on .k{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .ps .k:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .band{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2rem;margin-top:1.1rem;padding:.9rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .band div{font-size:.86rem;color:var(--say);max-width:12rem} .band b{display:block;font-size:2rem;line-height:1;color:var(--accent);font-weight:700;margin-bottom:.15rem}
+  .band b{color:var(--ink)}
   .band p{margin:0;font-size:.9rem;line-height:1.45;color:var(--say)}
   .stackline{margin:.8rem 0 0;font-size:.86rem;color:var(--say)} .stackline .k{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:.4rem}
-  .proj .media{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:1rem}
+  .proj .media{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:1rem}
+  .proj .media .thumb:nth-child(n+5){display:none}
+  .thumb .more{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:rgba(21,18,14,.66) !important;color:#fff;font-weight:700;font-size:1rem}
   .proj .thumb{width:auto;height:auto;aspect-ratio:16/10}
   .proj .thumb.tall{aspect-ratio:16/10;width:auto;height:auto;background:#0b0b0b} .proj .thumb.tall img{object-fit:contain}
   .proj .links{margin-top:1rem}
@@ -309,7 +312,8 @@
     #tiles.gal{position:relative;inset:auto;height:auto !important;overflow:visible;padding:1.4rem 1.1rem 2.5rem;display:flex;flex-direction:column;gap:2.4rem}
     #tiles.gal .gcard{display:flex;flex-direction:column} #tiles.gal .g-stage{height:9.5rem;flex:none} #tiles.gal .g-act{padding-bottom:0}
     .g-id{max-width:55%}
-    .ps{grid-template-columns:1fr;gap:.8rem} .proj .media{grid-template-columns:repeat(4,1fr)} .stackline{display:none}
+    .ps{grid-template-columns:1fr;gap:.8rem} .proj .media{grid-template-columns:repeat(4,1fr)}
+    html.gal-mode.in-proj #panel{height:62svh} html.gal-mode.in-proj .stage{min-height:0;flex:1} html.gal-mode.in-proj .proj{padding-bottom:1rem} html.gal-mode.in-proj #panel .start{background:var(--panel);flex:none}
     html.gal-mode.in-proj .proj{padding-bottom:1.5rem}
     html.gal-mode #tiles.gal{z-index:1} html.gal-mode:not(.in-proj) #panel{z-index:3} html.gal-mode .top{z-index:30}
     #tiles.gal.off{display:none}
@@ -486,9 +490,9 @@ PROJECTS.forEach((P, i) => {
     <p class="meta"><b>${esc(P.name)}</b><span>${esc(P.kind)}, ${P.year}</span>
       <span class="stepnav"><button type="button" data-nav="-1" aria-label="Proyecto anterior">‹</button><span class="count" aria-label="Proyecto ${i + 1} de ${PROJECTS.length}">${i + 1}/${PROJECTS.length}</span><button type="button" data-nav="1" aria-label="Proyecto siguiente">›</button></span></p>
     <h2>${esc(P.h)}</h2>
-    <div class="ps"><div class="pp" data-show="p" tabindex="0"><span class="k">Problema</span><p>${esc(P.p)}</p></div><div class="ss" data-show="s" tabindex="0"><span class="k">Solución</span><p>${esc(P.s)}</p></div></div>
+    <div class="ps"><div class="pp"><button type="button" class="k" data-show="p" aria-pressed="false">Problema</button><p>${esc(P.p)}</p></div><div class="ss"><button type="button" class="k" data-show="s" aria-pressed="true">Solución</button><p>${esc(P.s)}</p></div></div>
     <div class="band"><div><b>${esc(P.fig[0])}</b>${esc(P.fig[1])}</div><p>${esc(P.result)}</p></div>
-    <div class="media" aria-label="Capturas y videos">${(MEDIA[P.key] || []).map(([t, src, alt], j) => `<button type="button" class="thumb${P.key === 'aldaba' ? ' tall' : ''}" data-media="${P.key}" data-j="${j}" aria-label="Ampliar: ${esc(alt)}">${t === 'v' ? `<video src="${src}#t=2" muted preload="metadata" playsinline></video><span class="play" aria-hidden="true"></span>` : `<img src="${src}" alt="" loading="lazy">`}</button>`).join('')}</div>
+    <div class="media" aria-label="Capturas y videos">${(MEDIA[P.key] || []).map(([t, src, alt], j) => `<button type="button" class="thumb${P.key === 'aldaba' ? ' tall' : ''}" data-media="${P.key}" data-j="${j}" aria-label="Ampliar: ${esc(alt)}">${t === 'v' ? `<video src="${src}#t=2" muted preload="metadata" playsinline></video><span class="play" aria-hidden="true"></span>` : `<img src="${src}" alt="" loading="lazy">`}${j === 3 && (MEDIA[P.key] || []).length > 4 ? `<span class="more" aria-hidden="true">+${(MEDIA[P.key] || []).length - 3}</span>` : ''}</button>`).join('')}</div>
     <p class="stackline"><span class="k">Stack</span> ${esc(P.stack)}</p>
     <div class="links">${linksHtml(P)}</div>`;
   stage.insertBefore(v, contactView);
@@ -516,7 +520,7 @@ const touched = new Set();
 function setMode(i, m, user) {
   const v = document.getElementById('v-' + PROJECTS[i].key);
   v.dataset.mode = m;
-  v.querySelectorAll('[data-show]').forEach(b => b.classList.toggle('on', b.dataset.show === m));
+  v.querySelectorAll('[data-show]').forEach(b => { b.parentElement.classList.toggle('on', b.dataset.show === m); b.setAttribute('aria-pressed', String(b.dataset.show === m)); });
   if (user) touched.add(i);
   if (typeof fitView === 'function' && v.classList.contains('on')) fitView(v);
   if (PF.k === i) PF.mode = m;
@@ -542,7 +546,8 @@ function openMedia(key, j) {
 lb.addEventListener('close', () => { lb.querySelector('.lb-media').innerHTML = ''; });
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 const showOf = e => { const b = e.target.closest && e.target.closest('[data-show]'); if (!b) return; const v = b.closest('.view.proj'); const i = PROJECTS.findIndex(P => 'v-' + P.key === v.id); setMode(i, b.dataset.show, true); };
-document.addEventListener('mouseover', showOf); document.addEventListener('focusin', showOf);
+if (matchMedia('(hover:hover)').matches) document.addEventListener('mouseover', e => { if (e.target.closest && e.target.closest('button[data-show]')) showOf(e); });
+document.addEventListener('focusin', showOf);
 document.addEventListener('click', e => {
   showOf(e);
   const th = e.target.closest('[data-media]'); if (th) { openMedia(th.dataset.media, +th.dataset.j); return; }
