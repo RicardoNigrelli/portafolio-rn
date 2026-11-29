@@ -28,6 +28,8 @@
   .lbl{font:500 .74rem/1.2 var(--sans);color:var(--ink);background:rgb(255 252 247 / .92);padding:.24rem .55rem;border-radius:3px;white-space:nowrap;box-shadow:0 1px 3px rgb(40 28 18 / .18)}
   .lbl.warn{color:#fff;background:var(--accent);transition:opacity .25s}
   .lbl.good{color:#fff;background:var(--ok)}
+  .lbl.name{pointer-events:auto;cursor:pointer;font-size:.86rem;font-weight:600;padding:.3rem .6rem;border:0;border-radius:0;box-shadow:none;background:var(--panel);color:var(--ink);text-decoration:none}
+  .lbl.name:hover{background:var(--ink);color:#fff}
   :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
 
   /* ---------- panel ---------- */
@@ -47,8 +49,14 @@
   .avail{font-size:.92rem;font-weight:500;margin:0 0 1rem}
   h1{font-size:clamp(2.2rem, 9cqi, 3.6rem);line-height:1;letter-spacing:-.035em;font-weight:700;margin:0 0 1.1rem;text-wrap:balance}
   .lead{font-size:1.3rem;line-height:1.35;color:var(--say);margin:0;max-width:30ch;font-weight:400}
-  .exp{font-size:1rem;line-height:1.5;margin:2.25rem 0 0;max-width:40ch;color:var(--say)}
-  .exp b{display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:.15rem} .exp a{color:var(--ink);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+  .start{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding-top:1rem;border-top:1px solid var(--line)}
+  .start>span{font-size:.86rem;color:var(--muted);line-height:1.4}
+  .start .btn span{margin-left:.45rem}
+  #panel:not(.at-hero) .start, #panel.at-hero .index{display:none} #panel.at-end .start>span{display:none}
+  .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1.6rem;margin:2.4rem 0 0;max-width:30rem}
+  .kpis div{border-top:1px solid var(--line);padding-top:.7rem}
+  .kpis dt{font-size:clamp(1.5rem,5.4cqi,1.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.05;color:var(--ink)}
+  .kpis dd{margin:.3rem 0 0;font-size:.86rem;line-height:1.4;color:var(--muted)}
   .listhead{font-size:.86rem;color:var(--muted);margin:1.5rem 0 .3rem}
   .featured{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);max-width:32rem}
   .featured a{display:block;text-decoration:none;color:var(--ink);padding:.6rem 0;border-bottom:1px solid var(--line)}
@@ -110,7 +118,7 @@
     .top{position:fixed;top:0;left:0;right:0;padding:calc(.8rem + env(safe-area-inset-top,0px)) 1.1rem .8rem;background:linear-gradient(var(--bg) 55%, transparent)}
     .stage{min-height:min(48svh, 27rem)}
     .view{justify-content:flex-start}
-    h1{font-size:1.9rem} .lead{font-size:1.05rem} .exp{font-size:.9rem;margin-top:1rem}
+    h1{font-size:1.9rem} .lead{font-size:1.05rem} .kpis{margin-top:1rem;gap:.8rem 1rem} .kpis dt{font-size:1.25rem} .kpis dd{font-size:.84rem} .start{border-top:0;padding-top:.6rem} .start>span{display:none}
     .featured{margin-top:.9rem;gap:.4rem} .featured a{padding:.5rem .75rem} .featured span{display:none} .cap{display:none}
     .proj h2{font-size:1.45rem;margin-bottom:.8rem} .fig strong{font-size:1.8rem}
     .result{font-size:.92rem;margin-bottom:.8rem}
@@ -119,7 +127,8 @@
     .index{display:none}
     .stepnav{display:flex;gap:.4rem;margin-left:auto}
     .stepnav button{font:600 .9rem var(--sans);width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-    #labels,#vignette{display:none}
+    #panel.at-end .start{display:flex}
+    #vignette{display:none} #labels .lbl:not(.name){display:none} .lbl.name{font-size:.68rem;padding:.18rem .4rem}
   }
 </style>
 <script type="importmap">
@@ -132,18 +141,23 @@
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="vignette" aria-hidden="true"></div>
-<div id="labels" aria-hidden="true"></div>
+<div id="labels"></div>
 
-<aside id="panel">
+<aside id="panel" class="at-hero">
   <div class="top">
     <strong>Ricardo Nigrelli</strong>
-    <nav aria-label="Principal"><a href="#p0">Proyectos</a><a href="/cv/CV-Ricardo-Nigrelli-ES.pdf">CV</a><a href="#contacto">Contacto</a></nav>
+    <nav aria-label="Principal"><a href="/cv/CV-Ricardo-Nigrelli-ES.pdf">CV</a><a href="#contacto">Contacto</a></nav>
   </div>
   <div class="stage" id="stage">
     <section class="view on" id="v-hero" aria-label="Presentación">
       <h1>Desarrollador full stack con formación en UX/UI.</h1>
       <p class="lead">Diseño, desarrollo y despliego soluciones adaptadas a cómo trabaja cada equipo: interfaz, servidor, datos e infraestructura en la nube.</p>
-      <p class="exp"><b>Hoy</b> Desarrollador web semi senior en Lisicki Litvin &amp; Asociados, con más de dos años de software en producción. <a href="/cv/CV-Ricardo-Nigrelli-ES.pdf">Ver CV</a></p>
+      <dl class="kpis">
+        <div><dt>Más de 2 años</dt><dd>desarrollando software en producción; hoy semi senior en Lisicki Litvin</dd></div>
+        <div><dt>8</dt><dd>proyectos propios, del diseño al despliegue</dd></div>
+        <div><dt>8</dt><dd>certificaciones, entre ellas Google Cloud e IBM</dd></div>
+        <div><dt>Psicología</dt><dd>estudiante en la UAI, aplicada a la investigación UX</dd></div>
+      </dl>
     </section>
     <!-- las vistas de cada proyecto se generan desde PROJECTS -->
     <section class="view" id="v-contact" aria-label="Contacto">
@@ -157,6 +171,7 @@
       </dl>
     </section>
   </div>
+  <div class="start" id="start"><a class="btn" href="#p0">Recorrer los proyectos <span aria-hidden="true">↓</span></a><span>Un proyecto por pantalla, o tocá cualquier maqueta.</span></div>
   <nav class="index" id="index" aria-label="Proyectos"></nav>
 </aside>
 
@@ -296,6 +311,10 @@ function onScroll() {
   const k = stop >= 1 && stop <= N ? stop - 1 : -1; PF.k = k;
   const id = k >= 0 ? 'v-' + PROJECTS[k].key : stop === 0 ? 'v-hero' : 'v-contact';
   views.forEach(v => v.classList.toggle('on', v.id === id));
+  document.getElementById('panel').classList.toggle('at-hero', id === 'v-hero');
+  document.getElementById('panel').classList.toggle('at-end', id === 'v-contact');
+  document.querySelector('#start .btn').firstChild.textContent = id === 'v-contact' ? 'Volver a los proyectos ' : 'Recorrer los proyectos ';
+  document.querySelector('#start .btn span').textContent = id === 'v-contact' ? '↑' : '↓';
   idx.forEach(a => { const i = +a.dataset.i; a.classList.toggle('on', i === k); a.classList.toggle('done', k >= 0 ? i < k : stop > N); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   clearTimeout(autoTimer);
   if (k >= 0) {
@@ -307,7 +326,7 @@ function onScroll() {
 }
 function fitView(v) {   // si no entra, oculta lo secundario en orden (el caso completo lo tiene todo)
   if (!v) return;
-  const steps = v.id === 'v-hero' ? ['.exp a'] : ['.stack', '.who', '.trail'];
+  const steps = v.id === 'v-hero' ? ['.kpis dd'] : ['.stack', '.who', '.trail'];
   v.querySelectorAll(steps.join(',')).forEach(el => el.style.display = '');
   for (const sel of steps) { if (v.scrollHeight <= stage.clientHeight + 2) break; v.querySelectorAll(sel).forEach(el => el.style.display = 'none'); }
 }
@@ -331,7 +350,7 @@ await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));   // pri
 const PF = window.PF;
 /* =================== escena =================== */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isStacked = () => innerWidth < 760 || innerWidth / innerHeight < 0.9;
+const isStacked = () => innerWidth <= 760 || innerWidth / innerHeight < 0.9;
 const TEMA = (new URLSearchParams(location.search).get('tema') || 'real').toLowerCase();
 const THEMES = {
   claro:   { bg: '#E4E6E9', line: 'rgba(80,90,100,.10)', line2: 'rgba(80,90,100,.18)', exp: 1.05, hemi: ['#ffffff', '#c3c8cf', 0.55], sun: ['#fff6ee', 2.4], rim: null, bloom: 0, accent: '#E8590C',
@@ -463,7 +482,7 @@ function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.w
 const loader = new THREE.TextureLoader();
 function imgTex(url) { const t = loader.load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const labels = [];
-function label(text, proj, mode = '', cls = '') { const el = document.createElement('div'); el.className = 'lbl ' + cls; el.textContent = text; const o = new CSS2DObject(el); o.userData = { proj, mode }; labels.push(o); return o; }
+function label(text, proj, mode = '', cls = '') { const el = document.createElement('div'); el.className = 'lbl ' + cls; el.setAttribute('aria-hidden', 'true'); el.textContent = text; const o = new CSS2DObject(el); o.userData = { proj, mode }; labels.push(o); return o; }
 const flash = (id, cls = 'on', ms = 700) => { document.querySelectorAll('#' + id).forEach(el => { el.classList.add(cls); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove(cls), ms); }); };
 const flashSel = (sel, ms = 700) => document.querySelectorAll(sel).forEach(el => { el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), ms); });
 const Y0 = 0.56;
@@ -493,7 +512,7 @@ const groundMat = TEMA === 'real' ? new THREE.MeshStandardMaterial({ map: texFro
   : TEMA === 'dibujo' ? new THREE.MeshStandardMaterial({ map: texFrom(speckCanvas('#EEE6D3', 8, 512), [40, 14]), roughness: 1 })
   : new THREE.MeshStandardMaterial({ map: gridTex, roughness: 1, envMapIntensity: 0.3 });
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(480, 160), groundMat);
-ground.rotation.x = -Math.PI / 2; ground.position.x = 66; ground.receiveShadow = true; scene.add(ground);
+ground.rotation.x = -Math.PI / 2; ground.position.set(10, 0, -16); ground.receiveShadow = true; scene.add(ground);
 const pulseGeo = new THREE.SphereGeometry(0.09, 16, 12);
 const pulseMat = new THREE.MeshStandardMaterial({ color: ACCENT, emissive: ACCENT, emissiveIntensity: T.bloom ? 2.2 : 0.6, roughness: 0.5 });
 M.accent.color.copy(ACCENT);
@@ -1074,7 +1093,15 @@ if (TEMA === 'plano') {
 }
 
 /* =================== orden de exhibición: las maquetas se ubican según el orden del panel =================== */
-PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.x = i * SPACING; });
+const COLS = 2, COL_GAP = 20, ROW_GAP = 11.5, ROWS = Math.ceil(PF.PROJECTS.length / COLS);
+PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.set((i % COLS) * COL_GAP, 0, -(ROWS - 1 - Math.floor(i / COLS)) * ROW_GAP); });
+const GRID_C = V3g((COLS - 1) * COL_GAP / 2, 1, -(ROWS - 1) * ROW_GAP / 2);
+function V3g(x, y, z) { return new THREE.Vector3(x, y, z); }
+// nombre de cada proyecto sobre su maqueta, visible en la vista general
+PF.PROJECTS.forEach((P, i) => {
+  const a = document.createElement('a'); a.className = 'lbl name'; a.href = '#p' + i; a.textContent = P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA');
+  const o = new CSS2DObject(a); o.userData = { proj: 'overview' }; labels.push(o); o.position.set(0, 0.4, 5.1); D[P.d].G.add(o);
+});
 const dIndex = i => PF.PROJECTS[i].d;
 
 /* =================== cámara =================== */
@@ -1086,8 +1113,8 @@ function fitDist(width) {
   return Math.max(width / (2 * tanV * (regionW / innerHeight)), (width * 0.62) / (2 * tanV * (regionH / innerHeight))) * 1.06;
 }
 function shotOf(stop, mode) {
-  if (stop <= 0) { const d = D[dIndex(0)], sh = d.shots.s; return { look: V3(...sh.look).add(d.G.position), dir: V3(...sh.dir), zoom: sh.zoom * 1.02 }; }   // portada: Urban Proyecta funcionando
-  if (stop >= PF.N + 1) return { look: V3((PF.N - 2.1) * SPACING, 1.2, 0), dir: V3(0.55, 0.52, 0.65), zoom: 2.0 };  // cierre: desde el otro extremo
+  if (stop <= 0) return { look: GRID_C.clone().add(V3(0, 0, 1.2)), dir: V3(0, 0.84, 0.54), zoom: isStacked() ? 2.75 : 3.45 };   // portada: todo el tablero
+  if (stop >= PF.N + 1) return { look: GRID_C.clone().add(V3(0, 0, 1.2)), dir: V3(0.06, 0.84, 0.54), zoom: isStacked() ? 2.75 : 3.45 };  // cierre: el tablero completo
   const d = D[dIndex(stop - 1)], sh = d.shots[mode];
   return { look: V3(...sh.look).add(d.G.position), dir: V3(...sh.dir), zoom: sh.zoom };
 }
@@ -1128,16 +1155,20 @@ function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05); time += dt;
   if (!LOW && !new URLSearchParams(location.search).has('alta') && probe.n < 45) { probe.n++; probe.t += clock.elapsedTime ? dt : 0; if (probe.n === 45 && probe.t / 45 > 0.045) { LOW = true; renderer.shadowMap.enabled = false; renderer.setPixelRatio(1); buildComposer(); } }
-  const k = PF.k, dk = k >= 0 ? dIndex(k) : PF.stop === 0 ? dIndex(0) : -1, mode = k >= 0 ? PF.mode : 's';
-  D.forEach((d, i) => d.setMode(i === dk ? mode : (k >= 0 && PF.PROJECTS.findIndex(p => p.d === i) < k) || PF.stop > PF.N ? 's' : 'p'));
+  const k = PF.k, dk = k >= 0 ? dIndex(k) : -1, mode = k >= 0 ? PF.mode : 's', overview = k < 0;
+  D.forEach((d, i) => d.setMode(i === dk ? mode : overview || PF.PROJECTS.findIndex(p => p.d === i) < k ? 's' : 'p'));
   if (!reduce && dk >= 0) D[dk].update(dt);
-  for (const o of labels) o.visible = o.userData.proj === dk && (!o.userData.mode || o.userData.mode === mode);
+  const showNames = PF.frac < 0.35 || PF.frac > PF.N + 0.65;
+  for (const o of labels) o.visible = o.userData.proj === 'overview' ? showNames : o.userData.proj === dk && (!o.userData.mode || o.userData.mode === mode);
   const t = cameraTarget(), kk = reduce ? 1 : 1 - Math.pow(0.002, dt), drift = reduce || LOW ? 0 : 1;
   const dir = t.dir.clone().applyAxisAngle(V3(0, 1, 0), drift * (Math.sin(time * 0.15) * 0.025 + pointer.x * 0.06)); dir.y += drift * pointer.y * -0.035;
   cur.pos.lerp(t.look.clone().addScaledVector(dir.normalize(), t.dist), kk); cur.look.lerp(t.look, kk);
   cur.sx += (-panelFrac() / 2 - cur.sx) * kk; cur.sy += ((isStacked() ? 0.27 : 0) - cur.sy) * kk;
   // solo se dibujan las maquetas cercanas a la cámara
-  D.forEach(d => d.G.visible = Math.abs(d.G.position.x - cur.look.x) < 30 || PF.stop > PF.N);
+  D.forEach(d => d.G.visible = overview || (Math.abs(d.G.position.z - cur.look.z) < 7 && Math.abs(d.G.position.x - cur.look.x) < 34));   // en un proyecto, solo su fila: la de adelante taparía la toma
+  // la zona de sombras se agranda en la vista general
+  const sb = cur.pos.distanceTo(cur.look) > 60 ? 52 : 13;
+  if (sun.shadow.camera.right !== sb) { Object.assign(sun.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, far: sb > 13 ? 140 : 60 }); sun.shadow.camera.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; }
   const camDist = cur.pos.distanceTo(cur.look); scene.fog.near = camDist * 2.2; scene.fog.far = camDist * 4.5;
   const moved = cur.pos.distanceToSquared(lastCamPos) > 1e-5; lastCamPos.copy(cur.pos);
   // en reposo con movimiento reducido no hace falta redibujar
