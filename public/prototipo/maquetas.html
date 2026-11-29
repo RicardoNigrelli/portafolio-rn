@@ -50,9 +50,13 @@
   .avail{font-size:.92rem;font-weight:500;margin:0 0 1rem}
   h1{font-size:clamp(2.2rem, 9cqi, 3.6rem);line-height:1;letter-spacing:-.035em;font-weight:700;margin:0 0 1.1rem;text-wrap:balance}
   .lead{font-size:1.3rem;line-height:1.35;color:var(--say);margin:0;max-width:30ch;font-weight:400}
-  .start{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding-top:1rem;border-top:1px solid var(--line)}
+  .start{display:flex;flex-direction:column;gap:.35rem}
   .start>span{font-size:.86rem;color:var(--muted);line-height:1.4}
-  .start .btn span{margin-left:.45rem}
+  .start .go{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.85rem 0 .2rem;border-top:2px solid var(--ink);color:var(--ink);text-decoration:none;font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+  .start .go span{color:var(--accent);font-size:1.25rem;transition:transform .25s ease}
+  .start .go:hover span, .start .go:focus-visible span{transform:translateY(3px)}
+  .start .go:hover{color:var(--accent)}
+  .start .go:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
   #panel:not(.at-hero) .start, #panel.at-hero .index{display:none} #panel.at-end .start>span{display:none}
   .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1.6rem;margin:2.4rem 0 0;max-width:30rem}
   .kpis div{border-top:1px solid var(--line);padding-top:.7rem}
@@ -128,7 +132,7 @@
     .top{position:fixed;top:0;left:0;right:0;padding:calc(.8rem + env(safe-area-inset-top,0px)) 1.1rem .8rem;background:linear-gradient(var(--bg) 55%, transparent)}
     .stage{min-height:min(48svh, 27rem)}
     .view{justify-content:flex-start}
-    h1{font-size:1.9rem} .lead{font-size:1.05rem} .kpis{margin-top:1rem;gap:.8rem 1rem} .kpis dt{font-size:1.25rem} .kpis dd{font-size:.84rem} .start{border-top:0;padding-top:.6rem} .start>span{display:none}
+    h1{font-size:1.9rem} .lead{font-size:1.05rem} .kpis{margin-top:1rem;gap:.8rem 1rem} .kpis dt{font-size:1.25rem} .kpis dd{font-size:.84rem} .start>span{display:none}
     .featured{margin-top:.9rem;gap:.4rem} .featured a{padding:.5rem .75rem} .featured span{display:none} .cap{display:none}
     .proj h2{font-size:1.45rem;margin-bottom:.8rem} .fig strong{font-size:1.8rem}
     .result{font-size:.92rem;margin-bottom:.8rem}
@@ -184,7 +188,7 @@
       </dl>
     </section>
   </div>
-  <div class="start" id="start"><a class="btn" href="#p0">Recorrer los proyectos <span aria-hidden="true">↓</span></a><span>Un proyecto por pantalla, o tocá cualquier maqueta.</span></div>
+  <div class="start" id="start"><a class="go" href="#p0">Recorrer los proyectos <span aria-hidden="true">↓</span></a><span>Uno por pantalla, o elegí cualquiera de la grilla.</span></div>
   <nav class="index" id="index" aria-label="Proyectos"></nav>
 </aside>
 
@@ -326,8 +330,8 @@ function onScroll() {
   views.forEach(v => v.classList.toggle('on', v.id === id));
   document.getElementById('panel').classList.toggle('at-hero', id === 'v-hero');
   document.getElementById('panel').classList.toggle('at-end', id === 'v-contact');
-  document.querySelector('#start .btn').firstChild.textContent = id === 'v-contact' ? 'Volver a los proyectos ' : 'Recorrer los proyectos ';
-  document.querySelector('#start .btn span').textContent = id === 'v-contact' ? '↑' : '↓';
+  document.querySelector('#start .go').firstChild.textContent = id === 'v-contact' ? 'Volver a los proyectos ' : 'Recorrer los proyectos ';
+  document.querySelector('#start .go span').textContent = id === 'v-contact' ? '↑' : '↓';
   idx.forEach(a => { const i = +a.dataset.i; a.classList.toggle('on', i === k); a.classList.toggle('done', k >= 0 ? i < k : stop > N); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   clearTimeout(autoTimer);
   if (k >= 0) {
@@ -382,7 +386,7 @@ const THEMES = {
 const T = THEMES[TEMA] || THEMES.claro;
 const ACCENT = new THREE.Color(T.accent);
 const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });   // la grilla redibuja solo la celda que se anima
 const glInfo = (() => { const gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info'); return ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : ''; })();
 let LOW = /swiftshader|llvmpipe|software|basic render/i.test(glInfo) || (navigator.deviceMemory && navigator.deviceMemory < 4) || new URLSearchParams(location.search).has('liviano');
 if (new URLSearchParams(location.search).has('alta')) LOW = false;   // para revisar la calidad completa
@@ -1116,7 +1120,12 @@ PF.PROJECTS.forEach((P, i) => {
 });
 const tileCam = new THREE.PerspectiveCamera(camera.fov, 1, 0.3, 400);
 const PANEL_BG = new THREE.Color('#FAF7F1'), STUDIO_BG = new THREE.Color('#E8E0D3'), studioMat = new THREE.MeshStandardMaterial({ color: STUDIO_BG, roughness: 0.95, metalness: 0 });
-let gridDirty = true;
+let gridDirty = true, hoverTile = -1, hoverT = 0, settleTile = -1;
+tilesEl.querySelectorAll('.tile').forEach((a, i) => {
+  const on = () => { if (hoverTile >= 0 && hoverTile !== i) settleTile = hoverTile; hoverTile = i; hoverT = 0; };
+  const off = () => { if (hoverTile === i) { hoverTile = -1; settleTile = i; } };
+  a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
+});
 const dIndex = i => PF.PROJECTS[i].d;
 
 /* =================== cámara =================== */
@@ -1181,7 +1190,12 @@ function frame() {
   cur.pos.lerp(t.look.clone().addScaledVector(dir.normalize(), t.dist), kk); cur.look.lerp(t.look, kk);
   cur.sx += (-panelFrac() / 2 - cur.sx) * kk; cur.sy += ((isStacked() ? 0.27 : 0) - cur.sy) * kk;
   // solo se dibujan las maquetas cercanas a la cámara
-  if (gridOn) { if (gridDirty) renderTiles(); return; }
+  if (gridOn) {
+    if (gridDirty) renderTiles();
+    if (settleTile >= 0) { renderTiles(settleTile, 0); settleTile = -1; }   // al salir, vuelve a la toma quieta
+    if (hoverTile >= 0 && !reduce) { hoverT += dt; const d = D[dIndex(hoverTile)]; d.update(dt); renderTiles(hoverTile, Math.sin(hoverT * 0.9) * 0.32); }
+    return;
+  }
   gridDirty = true;
   D.forEach(d => d.G.visible = Math.abs(d.G.position.x - cur.look.x) < 30);
   // la zona de sombras se agranda en la vista general
@@ -1200,33 +1214,36 @@ function frame() {
   labelRenderer.render(scene, camera);
 }
 // la grilla de la portada: cada maqueta en su celda, dibujada una vez (la escena está quieta)
-function renderTiles() {
-  gridDirty = false;
-  if (isStacked()) { const top = document.querySelector('#panel .top').getBoundingClientRect().bottom + 4, bot = document.getElementById('panel').getBoundingClientRect().top; tilesEl.style.top = top + 'px'; tilesEl.style.height = Math.max(120, bot - top) + 'px'; }
-  else { tilesEl.style.top = ''; tilesEl.style.height = ''; }
+function renderTiles(only = -1, spin = 0) {
+  if (only < 0) gridDirty = false;
+  if (only < 0 && isStacked()) { const top = document.querySelector('#panel .top').getBoundingClientRect().bottom + 4, bot = document.getElementById('panel').getBoundingClientRect().top; tilesEl.style.top = top + 'px'; tilesEl.style.height = Math.max(120, bot - top) + 'px'; }
+  else if (only < 0) { tilesEl.style.top = ''; tilesEl.style.height = ''; }
   const H = innerHeight, cells = tilesEl.querySelectorAll('.tile-shot');
   const oc = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha(), oMat = ground.material, oBg = scene.background, oFog = scene.fog.color.clone();
-  renderer.setClearColor(PANEL_BG, 1); renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, H); renderer.clear();
+  renderer.setClearColor(PANEL_BG, 1); renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, H); if (only < 0) renderer.clear();
   ground.material = studioMat; scene.background = STUDIO_BG; scene.fog.color.copy(STUDIO_BG);
   renderer.setScissorTest(true);
   const tanV = Math.tan(THREE.MathUtils.degToRad(tileCam.fov / 2));
   cells.forEach((c, i) => {
+    if (only >= 0 && i !== only) return;
     const r = c.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
     const d = D[dIndex(i)];
     D.forEach(x => x.G.visible = x === d);
     // la maqueta entera, desde el ángulo propio de su toma de solución
-    const sd = V3(...d.shots.s.dir).normalize(), dir = V3(sd.x, Math.max(sd.y, 0.5), sd.z).normalize(), asp = r.width / r.height;
+    const sd = V3(...d.shots.s.dir).normalize(), dir = V3(sd.x, Math.max(sd.y, 0.5), sd.z).normalize().applyAxisAngle(V3(0, 1, 0), spin), asp = r.width / r.height;
     // encuadre medido: se ajusta la distancia hasta que la caja de la maqueta entra con margen
     const box = d.box || (d.box = new THREE.Box3().setFromObject(d.G, true)), look = box.getCenter(new THREE.Vector3()), corners = [];
     for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(V3(x, y, z));
-    let dist = 20;
+    let dist = d.tileDist || 20;
     tileCam.aspect = asp; tileCam.clearViewOffset();
     tileCam.updateProjectionMatrix();
-    for (let it = 0; it < 4; it++) {
+    if (!d.tileDist) for (let it = 0; it < 4; it++) {
       tileCam.position.copy(look).addScaledVector(dir, dist); tileCam.lookAt(look); tileCam.updateMatrixWorld();
       let m = 0; for (const c of corners) { const q = c.clone().project(tileCam); m = Math.max(m, Math.abs(q.x), Math.abs(q.y)); }
       dist *= m / 0.94;
     }
+    if (!d.tileDist) d.tileDist = dist * 1.04;   // margen para el giro del hover
+    dist = d.tileDist;
     tileCam.position.copy(look).addScaledVector(dir, dist); tileCam.lookAt(look);
     scene.fog.near = dist * 2.2; scene.fog.far = dist * 4.5;
     sun.target.position.copy(look); sun.position.copy(look).add(SUN_OFF); sun.target.updateMatrixWorld();
@@ -1238,7 +1255,7 @@ function renderTiles() {
   renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, H);
   renderer.setClearColor(oc, oa); ground.material = oMat; scene.background = oBg; scene.fog.color.copy(oFog);
 }
-addEventListener('resize', () => { gridDirty = true; });
+addEventListener('resize', () => { gridDirty = true; D.forEach(d => d.tileDist = 0); });
 window.__three = { renderer };
 frame();
 </script>
