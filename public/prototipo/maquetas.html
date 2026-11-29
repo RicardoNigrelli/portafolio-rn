@@ -115,6 +115,9 @@
   .lightbox button{font:600 .9rem var(--sans);color:#fff;background:transparent;border:1px solid rgb(255 255 255 / .5);padding:.35rem .7rem;cursor:pointer}
   .proj>*{order:2} .proj>.meta,.proj>h2,.proj>.fig,.proj>.result{order:0} .proj>.links{order:1;margin:.2rem 0 .9rem}   /* las acciones siempre a la vista */
   .nolink{font-size:.88rem;color:var(--muted);padding:.62rem 0}
+  .btn.ext{gap:.45rem}
+  .gh{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .8rem;border:1px solid var(--line);color:var(--ink) !important;text-decoration:none !important;font-size:.9rem;font-weight:600}
+  .gh:hover{border-color:var(--ink)}
   .links{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:.6rem 1.2rem;font-size:.95rem;font-weight:500;margin-top:1.3rem}
   .links a{color:var(--ink);text-underline-offset:3px} .links a.pri{font-weight:600}
   .btn{display:inline-flex;align-items:center;background:var(--ink);color:#fff !important;text-decoration:none;padding:.62rem 1rem;border-radius:6px;font-weight:600;font-size:.92rem}
@@ -442,6 +445,16 @@ const N = PROJECTS.length;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const stage = document.getElementById('stage'), contactView = document.getElementById('v-contact'), indexNav = document.getElementById('index'), track = document.getElementById('track');
+// enlaces de cada proyecto: la demo como botón con ícono de enlace externo y el código como insignia de GitHub
+const GH = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
+const EXT = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function linksHtml(P) {
+  const out = P.links.filter(([, href]) => !href.startsWith('/projects/')).map(([t, href]) =>
+    /github\.com/.test(href)
+      ? `<a class="gh" href="${href}" target="_blank" rel="noopener">${GH}<span>GitHub</span><span class="sr-only"> (se abre en otra pestaña)</span></a>`
+      : `<a class="btn ext" href="${href}" target="_blank" rel="noopener">${esc(t)} ${EXT}<span class="sr-only"> (se abre en otra pestaña)</span></a>`);
+  return out.length ? out.join('') : '<span class="nolink">Sin demo pública. Las capturas muestran la app.</span>';
+}
 const MEDIA = {
   proyecta: [['v', '/videos/urban-proyecta.mp4', 'Demostración de Urban Proyecta'], ['i', '/images/projects/urban-proyecta.png', 'Panel del operador']],
   songbook: [['v', '/videos/urban-songbook.mp4', 'Demostración de Urban Songbook'], ['i', '/images/projects/urban-songbook.png', 'Pantallas del celular'], ['i', '/prototipo/img/songbook-atril.jpg', 'Vista del atril']],
@@ -465,7 +478,7 @@ PROJECTS.forEach((P, i) => {
     <p class="say" data-say></p>
     <div class="media" aria-label="Capturas y videos">${(MEDIA[P.key] || []).map(([t, src, alt], j) => `<button type="button" class="thumb${P.key === 'aldaba' ? ' tall' : ''}" data-media="${P.key}" data-j="${j}" aria-label="Ampliar: ${esc(alt)}">${t === 'v' ? `<video src="${src}#t=2" muted preload="metadata" playsinline></video><span class="play" aria-hidden="true"></span>` : `<img src="${src}" alt="" loading="lazy">`}</button>`).join('')}</div>
     <dl class="trail" aria-label="Qué hice en cada etapa">${P.trail.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>
-    <div class="links">${P.links.length ? '' : '<span class="nolink">Uso personal: sin demo pública. Las capturas muestran la app.</span>'}${P.links.map(([t, h, pri]) => `<a ${pri ? 'class="btn"' : ''} href="${h}">${esc(t)}</a>`).join('')}</div>`;
+    <div class="links">${linksHtml(P)}</div>`;
   stage.insertBefore(v, contactView);
   const a = document.createElement('a'); a.href = '#p' + i; a.textContent = P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA'); a.dataset.i = i; indexNav.appendChild(a);
 });
