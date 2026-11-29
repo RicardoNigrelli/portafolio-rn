@@ -11,8 +11,8 @@
 <style>
   /* Panel de lectura fijo a la izquierda (contenido completo sin depender del 3D) y maqueta física a la derecha. */
   :root{
-    --bg:#B9AFA2; --panel:#F4F0E9; --ink:#1E1A16; --muted:#5A5249; --line:#DDD5C9; --accent:#B4471C; --ok:#3F6B45;
-    --card:#FFFFFF; --say:#2E2924; --proj:#8A4B26; --p-bg:#F6E3D6; --p-fg:#8A3510; --s-bg:#E1ECDF; --s-fg:#2C4F31;
+    --bg:#B9AFA2; --panel:#FAF7F1; --ink:#15120E; --muted:#675E54; --line:#E2DACE; --accent:#A63E15; --ok:#3F6B45;
+    --card:#FFFFFF; --say:#3A332C; --proj:#8A4B26; --p-bg:#F6E3D6; --p-fg:#8A3510; --s-bg:#E1ECDF; --s-fg:#2C4F31;
     --sans:"Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
     --panel-w:clamp(380px, 37vw, 640px);
     --pad:clamp(24px, 3vw, 60px);
@@ -23,7 +23,7 @@
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
   #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .8s ease}
   #scene.ready{opacity:1}
-  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 62% 50%, transparent 55%, rgb(40 28 18 / .22) 100%)}
+  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 45%, transparent 50%, rgb(40 28 18 / .32) 100%)}
   #labels{position:fixed;inset:0;pointer-events:none;transition:opacity .3s}
   .lbl{font:500 .74rem/1.2 var(--sans);color:var(--ink);background:rgb(255 252 247 / .92);padding:.24rem .55rem;border-radius:3px;white-space:nowrap;box-shadow:0 1px 3px rgb(40 28 18 / .18)}
   .lbl.warn{color:#fff;background:var(--accent);transition:opacity .25s}
@@ -32,7 +32,7 @@
 
   /* ---------- panel ---------- */
   #panel{position:fixed;z-index:10;top:0;left:0;bottom:0;width:var(--panel-w);display:flex;flex-direction:column;
-    padding:calc(1.3rem + env(safe-area-inset-top,0px)) var(--pad) 1.2rem;background:var(--panel);container-type:inline-size;box-shadow:1px 0 0 var(--line), 12px 0 40px -24px rgb(40 28 18 / .35)}
+    padding:calc(1.3rem + env(safe-area-inset-top,0px)) var(--pad) 1.2rem;background:var(--panel);container-type:inline-size;box-shadow:1px 0 0 #CFC4B4}
   .top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
   .top strong{font-weight:600;font-size:1.08rem}
   .top nav{display:flex;align-items:center;gap:1.2rem;font-size:.98rem}
@@ -45,10 +45,10 @@
   @media (prefers-reduced-motion:reduce){ .view{transition:none;transform:none} }
 
   .avail{font-size:.92rem;font-weight:500;margin:0 0 1rem}
-  h1{font-size:clamp(2rem, 8.4cqi, 3.9rem);line-height:1.03;letter-spacing:-.03em;font-weight:600;margin:0 0 1rem;text-wrap:balance}
-  .lead{font-size:1.12rem;color:var(--muted);margin:0;max-width:38ch}
-  .exp{font-size:.98rem;line-height:1.5;margin:1.3rem 0 0;max-width:42ch;padding-top:1rem;border-top:1px solid var(--line)}
-  .exp b{font-weight:600} .exp a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+  h1{font-size:clamp(2.2rem, 9cqi, 3.6rem);line-height:1;letter-spacing:-.035em;font-weight:700;margin:0 0 1.1rem;text-wrap:balance}
+  .lead{font-size:1.3rem;line-height:1.35;color:var(--say);margin:0;max-width:30ch;font-weight:400}
+  .exp{font-size:1rem;line-height:1.5;margin:2.25rem 0 0;max-width:40ch;color:var(--say)}
+  .exp b{display:block;font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:.15rem} .exp a{color:var(--ink);font-weight:600;text-underline-offset:3px;white-space:nowrap}
   .listhead{font-size:.86rem;color:var(--muted);margin:1.5rem 0 .3rem}
   .featured{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);max-width:32rem}
   .featured a{display:block;text-decoration:none;color:var(--ink);padding:.6rem 0;border-bottom:1px solid var(--line)}
@@ -57,24 +57,27 @@
   .featured span{display:block;font-size:.92rem;color:var(--muted)}
   .cap{font-size:.8rem;color:var(--muted);margin:1.6rem 0 0}
 
-  .meta{font-size:.82rem;color:var(--muted);margin:0 0 .8rem;display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+  .meta{font-size:.8rem;color:var(--muted);margin:0 0 .9rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
   .meta b{color:var(--ink);font-weight:600}
   .meta .count{font-variant-numeric:tabular-nums}
-  .proj h2{font-size:clamp(1.7rem, 6.4cqi, 3.1rem);line-height:1.04;letter-spacing:-.03em;font-weight:600;margin:0 0 1.1rem;text-wrap:balance;max-width:17ch}
-  .result{margin:0 0 1.2rem;font-size:1.12rem;line-height:1.4;font-weight:500;max-width:40ch;color:var(--ink)}
-  .result b{display:block;font-size:.8rem;font-weight:500;color:var(--muted);margin-bottom:.15rem}
-  .switch{display:flex;gap:1.4rem;margin:0 0 .7rem;border-bottom:1px solid var(--line);align-self:stretch;max-width:32rem}
+  .proj h2{font-size:clamp(1.9rem, 6.6cqi, 2.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:0 0 2.25rem;text-wrap:balance;max-width:15ch;margin-bottom:1.5rem}
+  .fig{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .4rem;color:var(--ink)}
+  .fig strong{font-size:2.4rem;line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}
+  .fig span{font-size:1rem;font-weight:500}
+  .result{margin:0 0 1.6rem;font-size:1.05rem;line-height:1.45;font-weight:400;max-width:40ch;color:var(--say)}
+  .result b{display:none}
+  .switch{display:flex;gap:1.4rem;margin:0;border-bottom:1px solid var(--line);align-self:stretch;max-width:32rem}
   .switch button{font:500 .9rem var(--sans);border:0;background:none;color:var(--muted);padding:.35rem 0;margin-bottom:-1px;border-bottom:2px solid transparent;cursor:pointer}
   .switch button:hover{color:var(--ink)}
-  .switch button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-  .say{font-size:1rem;line-height:1.55;margin:0 0 .7rem;max-width:42ch;text-wrap:pretty;color:var(--say)}
-  .trail{display:grid;grid-template-columns:6.4rem 1fr;gap:.4rem .9rem;margin:.4rem 0 .2rem;padding-top:.7rem;border-top:1px solid var(--line);max-width:32rem;font-size:.86rem;line-height:1.45}
-  .trail dt{color:var(--muted)} .trail dd{margin:0;color:var(--say)}
+  .switch button[aria-pressed="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+  .say{font-size:1rem;line-height:1.5;margin:.8rem 0 1rem;max-width:42ch;text-wrap:pretty;color:var(--say)}
+  .trail{display:grid;grid-template-columns:6.4rem 1fr;gap:.35rem .9rem;margin:0;max-width:32rem;font-size:.86rem;line-height:1.45}
+  .trail dt{color:var(--ink);font-weight:600;font-size:.8rem;padding-top:.08rem} .trail dd{margin:0;color:var(--muted)}
   .proj[data-mode="p"] .trail{display:none}
   .who{font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 .5rem;max-width:46ch}
   .who b{color:var(--ink);font-weight:600}
   .stack{font-size:.82rem;color:var(--muted);margin:0}
-  .links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem;font-size:.92rem;font-weight:500;margin-top:1rem}
+  .links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;font-size:.95rem;font-weight:500;margin-top:1.3rem}
   .links a{color:var(--ink);text-underline-offset:3px} .links a.pri{font-weight:600}
   .btn{display:inline-flex;align-items:center;background:var(--ink);color:#fff !important;text-decoration:none;padding:.62rem 1rem;border-radius:6px;font-weight:600;font-size:.92rem}
   .btn:hover{background:#3A332C}
@@ -86,10 +89,13 @@
   .others{margin:1.4rem 0 0;font-size:.88rem;color:var(--muted)}
   .stepnav{display:none}
 
-  .index{display:flex;flex-wrap:wrap;gap:.2rem 1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.86rem}
-  .index a{color:var(--muted);text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
+  .index{position:relative;display:flex;flex-wrap:wrap;gap:.2rem 1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.9rem}
+  .index .progress{position:absolute;top:-1px;left:0;height:2px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .2s linear}
+  .index a{color:var(--muted);text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent;transition:color .25s, border-color .25s}
   .index a:hover{color:var(--ink)}
   .index a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+  .index a.done{color:var(--muted);opacity:.75}
+  @media (prefers-reduced-motion:reduce){ .index .progress,.index a{transition:none} }
 
   main{position:relative;z-index:1;pointer-events:none}
   main section{height:84vh;height:84svh;scroll-snap-align:start}
@@ -104,10 +110,10 @@
     .top{position:fixed;top:0;left:0;right:0;padding:calc(.8rem + env(safe-area-inset-top,0px)) 1.1rem .8rem;background:linear-gradient(var(--bg) 55%, transparent)}
     .stage{min-height:min(48svh, 27rem)}
     .view{justify-content:flex-start}
-    h1{font-size:1.7rem} #v-hero .lead{display:none} .avail{margin-bottom:.6rem} .exp{font-size:.88rem;margin-top:.7rem;padding-top:.6rem}
+    h1{font-size:1.9rem} .lead{font-size:1.05rem} .exp{font-size:.9rem;margin-top:1rem}
     .featured{margin-top:.9rem;gap:.4rem} .featured a{padding:.5rem .75rem} .featured span{display:none} .cap{display:none}
-    .proj h2{font-size:1.4rem;margin-bottom:.7rem}
-    .result{font-size:.92rem;margin-bottom:.7rem}
+    .proj h2{font-size:1.45rem;margin-bottom:.8rem} .fig strong{font-size:1.8rem}
+    .result{font-size:.92rem;margin-bottom:.8rem}
     .say,.who,.stack,.trail{display:none}
     .links{margin-top:.6rem}
     .index{display:none}
@@ -135,18 +141,9 @@
   </div>
   <div class="stage" id="stage">
     <section class="view on" id="v-hero" aria-label="Presentación">
-      <p class="avail">Disponible para trabajo remoto o en Buenos Aires.</p>
       <h1>Desarrollador full stack con formación en UX/UI.</h1>
-      <p class="lead">Diseño y programo productos de punta a punta: interfaz, servidor, datos e infraestructura en la nube. Dos de ellos los usan equipos reales todas las semanas.</p>
-      <p class="exp"><b>Hoy:</b> desarrollador web semi senior en Lisicki Litvin &amp; Asociados. Más de dos años con software en producción: aplicaciones internas para una organización de 600 personas y automatización de datos en Azure y Google Cloud. <a href="/cv/CV-Ricardo-Nigrelli-ES.pdf">Ver el CV completo</a></p>
-      <p class="listhead">Proyectos propios destacados</p>
-      <ul class="featured" aria-label="Proyectos destacados">
-        <li><a href="#p0"><b>Urban Proyecta</b><span>En producción desde mayo de 2026, lo operan tres personas</span></a></li>
-        <li><a href="#p2"><b>Urban Songbook</b><span>El cancionero que usa un equipo de cinco músicos</span></a></li>
-        <li><a href="#p1"><b>Facturación electrónica ARCA</b><span>Un pedido, una factura: cero duplicados ante reintentos</span></a></li>
-        <li><a href="#p6"><b>Subtítulos en vivo</b><span>Transcripción y traducción simultánea, hecho en 24 horas</span></a></li>
-      </ul>
-      <p class="cap">Cada proyecto se ve como una maqueta: cómo era antes y cómo funciona ahora.</p>
+      <p class="lead">Diseño, desarrollo y despliego soluciones adaptadas a cómo trabaja cada equipo: interfaz, servidor, datos e infraestructura en la nube.</p>
+      <p class="exp"><b>Hoy</b> Desarrollador web semi senior en Lisicki Litvin &amp; Asociados, con más de dos años de software en producción. <a href="/cv/CV-Ricardo-Nigrelli-ES.pdf">Ver CV</a></p>
     </section>
     <!-- las vistas de cada proyecto se generan desde PROJECTS -->
     <section class="view" id="v-contact" aria-label="Contacto">
@@ -168,16 +165,25 @@
 <script>
 /* =================== contenido y navegación (no dependen del 3D) =================== */
 const PROJECTS = [
-  { key: 'proyecta',
+  { key: 'proyecta', fig: ['3', 'operadores en producción'],
     trail: [['Investigación', 'Relevé cómo se proyectaba en un servicio real y dónde se trababa.'], ['Diseño', 'Panel de operador con canciones, placas y vista previa de lo que sale en pantalla.'], ['Desarrollo', 'Next.js, Express, Prisma y PostgreSQL; Socket.IO con salas aisladas.'], ['Despliegue', 'Frontend y backend en Vercel; el backend se empaqueta con Docker.'], ['En uso', 'Desde mayo de 2026, con tres operadores.']], d: 0, name: 'Urban Proyecta', kind: 'Producto en uso', year: 2026,
     h: 'Proyectar un servicio en vivo dependía de una sola persona.',
-    result: 'En producción desde mayo de 2026. Ya no depende de una sola persona: lo operan tres.',
+    result: 'En uso desde mayo de 2026. El servicio ya no depende de una sola persona.',
     p: 'Alguien quedaba atado a la computadora del proyector, pasando las letras de a una. Si se trababa, lo notaba toda la sala. Y no se podía proyectar en dos salas a la vez.',
     s: 'Separé el control de la pantalla. El operador maneja todo desde su celular o una tablet, y todas las pantallas de la sala cambian al mismo tiempo. Cada sala tiene su propio control.',
     who: 'Relevé cómo se trabajaba en un servicio real, diseñé el panel y programé todo, incluida la sincronización en tiempo real.',
     stack: 'Next.js, Socket.IO, Express, PostgreSQL',
     links: [['Probar la demo', 'https://urban-proyecta-frontend.vercel.app/dashboard', 1], ['Leer el caso', '/projects/urban-proyecta'], ['Código', 'https://github.com/RicardoNigrelli/live-worship-projection']] },
-  { key: 'factura',
+  { key: 'songbook', fig: ['5', 'músicos lo usan cada semana'],
+    trail: [['Investigación', 'Relevé cómo coordinaba el equipo por WhatsApp y qué se perdía en el camino.'], ['Diseño', 'Atril, setlists y convocatoria, con permisos para líder, editor y miembro.'], ['Desarrollo', 'Next.js, Drizzle, PostgreSQL en Neon, Web Push y Zod.'], ['Calidad', '29 pruebas automatizadas y una ronda de QA de punta a punta en producción con los tres roles, por versión.'], ['Despliegue', 'Vercel con base serverless en Neon.']], d: 1, name: 'Urban Songbook', kind: 'Producto en uso', year: 2026,
+    h: 'El repertorio de la banda se perdía entre mensajes de WhatsApp.',
+    result: 'Con tres roles y permisos distintos: líder, editor y miembro.',
+    p: 'Quién toca, qué canciones, en qué tono y con qué letra: todo pasaba por el chat. Cada músico terminaba con su propia versión del repertorio.',
+    s: 'Un cancionero único. El líder arma el setlist y convoca; cada músico confirma, ve los acordes en su atril y pone su capo sin cambiarle el tono a nadie.',
+    who: 'Diseñé el producto, el modelo de datos y la transposición de acordes. Antes de cada versión hago una ronda de pruebas de punta a punta.',
+    stack: 'Next.js, Drizzle, PostgreSQL, Web Push',
+    links: [['Leer el caso', '/projects/urban-songbook', 1]] },
+  { key: 'factura', fig: ['0', 'facturas duplicadas'],
     trail: [['Investigación', 'Estudié los servicios WSAA y WSFEv1 de AFIP y sus reglas de numeración.'], ['Diseño', 'Flujo pedido, cola, control de duplicados, AFIP y CAE, con registro de cada llamada.'], ['Desarrollo', 'NestJS, BullMQ, Redis y PostgreSQL.'], ['Calidad', 'Pruebas automatizadas de numeración, mapeo e integración con AFIP, más una prueba de seguridad.'], ['Despliegue', 'Docker Compose con AFIP y la empresa simulados; demo pública con Swagger.']], d: 2, name: 'Facturación electrónica ARCA', kind: 'Backend', year: 2026,
     h: 'Un reintento podía facturar dos veces la misma venta.',
     result: 'Un pedido, una factura, siempre. Cada factura se rastrea hasta la autorización de AFIP.',
@@ -186,46 +192,37 @@ const PROJECTS = [
     who: 'Estudié los servicios de AFIP, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
     stack: 'NestJS, BullMQ, Redis, PostgreSQL',
     links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
-  { key: 'songbook',
-    trail: [['Investigación', 'Relevé cómo coordinaba el equipo por WhatsApp y qué se perdía en el camino.'], ['Diseño', 'Atril, setlists y convocatoria, con permisos para líder, editor y miembro.'], ['Desarrollo', 'Next.js, Drizzle, PostgreSQL en Neon, Web Push y Zod.'], ['Calidad', '29 pruebas automatizadas y una ronda de QA de punta a punta en producción con los tres roles, por versión.'], ['Despliegue', 'Vercel con base serverless en Neon.']], d: 1, name: 'Urban Songbook', kind: 'Producto en uso', year: 2026,
-    h: 'El repertorio de la banda se perdía entre mensajes de WhatsApp.',
-    result: 'Lo usa un equipo de cinco músicos, con tres roles y permisos distintos.',
-    p: 'Quién toca, qué canciones, en qué tono y con qué letra: todo pasaba por el chat. Cada músico terminaba con su propia versión del repertorio.',
-    s: 'Un cancionero único. El líder arma el setlist y convoca; cada músico confirma, ve los acordes en su atril y pone su capo sin cambiarle el tono a nadie.',
-    who: 'Diseñé el producto, el modelo de datos y la transposición de acordes. Antes de cada versión hago una ronda de pruebas de punta a punta.',
-    stack: 'Next.js, Drizzle, PostgreSQL, Web Push',
-    links: [['Leer el caso', '/projects/urban-songbook', 1]] },
-  { key: 'tribux',
+  { key: 'tribux', fig: ['5', 'personas en la prueba de usabilidad'],
     trail: [['Investigación', 'Reporte UX, persona y definición del MVP.'], ['Diseño', 'Bocetos a mano, wireframes sobre grilla y pantallas finales en Figma.'], ['Validación', 'Prueba de usabilidad con 5 personas sobre tres tareas, con métricas de eficacia, eficiencia y satisfacción.']], d: 4, name: 'TribuXmusic', kind: 'Diseño UI', year: 2025,
     h: 'Los jóvenes se pierden recitales porque la agenda está dispersa.',
-    result: 'La prueba con 5 personas mostró dos fallas antes de programar: la confirmación de reserva y el detalle del evento.',
+    result: 'La prueba mostró dos fallas antes de programar: la confirmación de reserva y el detalle del evento.',
     p: 'Las fechas de bandas emergentes están repartidas entre webs, redes y medios sueltos. Si no seguís a todos, te enterás tarde.',
     s: 'Una app que reúne la agenda, la filtra según tus gustos y conecta a quienes van al mismo recital. Del reporte UX y los bocetos a mano a las pantallas finales.',
     who: 'Investigación, definición del MVP, wireframes, pantallas finales y prueba de usabilidad.',
     stack: 'Figma, investigación UX, pruebas de usabilidad',
     links: [['Ver en Figma', 'https://www.figma.com/design/wdTj3Sr9jJchEHiP1HwW69/Proyecto-UI---Ricardo-Nigrelli?node-id=0-1&t=bmpK6egcdPWVxEO6-1', 1], ['Leer el caso', '/projects/ui-design-project']] },
-  { key: 'citas',
+  { key: 'citas', fig: ['5', 'problemas de seguridad identificados'],
     trail: [['Investigación', 'Entrevistas, análisis de la competencia, personas y recorridos.'], ['Diseño', 'Prototipo de funciones de seguridad en Figma.'], ['Validación', 'Prueba del prototipo con usuarias.']], d: 5, name: 'UX Citas Seguras', kind: 'Investigación UX', year: 2024,
     h: 'Las apps de citas no ayudan a cuidarse antes de un primer encuentro.',
-    result: 'Cinco problemas de seguridad identificados en entrevistas y tres funciones nuevas prototipadas en Figma.',
+    result: 'Surgieron de entrevistas; para resolverlos prototipé tres funciones nuevas en Figma.',
     p: 'Sobre todo para mujeres y grupos vulnerables, conocer a alguien por una app implica riesgos que las plataformas no atienden.',
     s: 'Hice entrevistas y análisis de la competencia, armé personas y recorridos, y prototipé funciones como compartir la cita y la ubicación con alguien de confianza.',
     who: 'Proyecto final del curso de UX/UI de Talento Tech: investigación, diseño y prototipo.',
     stack: 'Figma, entrevistas, prototipado',
     links: [['Ver la presentación', 'https://docs.google.com/presentation/d/1por20vgzmDIxu-0HylNDiSlD3v0UgIRO/edit', 1], ['Leer el caso', '/projects/ux-citas-seguras']] },
-  { key: 'boda',
+  { key: 'boda', fig: ['2', 'semanas de diseño a publicación'],
     trail: [['Diseño', 'Sitio pensado primero para el celular.'], ['Desarrollo', 'Next.js, Tailwind CSS y Framer Motion, con confirmación de asistencia.'], ['Despliegue', 'Publicado con dominio propio.']], d: 6, name: 'Falsa Boda', kind: 'Sitio de evento', year: 2024,
     h: 'Los invitados necesitaban confirmar asistencia en un minuto, desde el celular.',
-    result: 'Sitio publicado con toda la información del evento y la confirmación integrada, en dos semanas.',
+    result: 'Sitio publicado con toda la información del evento y la confirmación integrada.',
     p: 'Horarios, ubicación e invitaciones andaban desparramados, y confirmar implicaba escribirle a alguien.',
     s: 'Diseñé y programé una web con la información del evento, galería y confirmación de asistencia, pensada primero para el celular.',
     who: 'Diseño y desarrollo completos.',
     stack: 'Next.js, Tailwind CSS, Framer Motion',
     links: [['Ver el sitio', 'https://falsaboda.urbanbuenosaires.org/', 1], ['Leer el caso', '/projects/falsa-boda']] },
-  { key: 'subs',
+  { key: 'subs', fig: ['24', 'horas, hecho en solitario'],
     trail: [['Investigación', 'Medí los límites de la Gemini Live API antes de la hackathon.'], ['Diseño', 'Vista del público en el celular y panel de producción para varias salas.'], ['Desarrollo', 'Python, aiohttp y WebSockets: un proceso por sala y un hub central.'], ['Calidad', 'Reportes de QA por etapa y mediciones reproducibles desde el README.'], ['Despliegue', 'Empaquetado con Docker; modo replay sin clave ni costo.']], d: 3, name: 'Subtítulos en vivo', kind: 'Hackathon de 24 horas', year: 2026,
     h: 'En una conferencia con varias salas, no todos entienden el idioma de cada charla.',
-    result: 'Hecho en 24 horas y solo: dos charlas simultáneas de 11 minutos, transcriptas y traducidas sin huecos.',
+    result: 'Dos charlas simultáneas de 11 minutos, transcriptas y traducidas sin huecos.',
     p: 'La consigna de la Nerdearla Vibeathon: en 24 horas, transcribir y traducir varias charlas a la vez, con una vista para el público.',
     s: 'El audio de cada sala entra en vivo a la Gemini Live API, que lo transcribe, y otro modelo lo traduce. Cada asistente elige desde su celular qué sala seguir y en qué idioma.',
     who: 'Investigué los límites de la API, diseñé la arquitectura y programé todo: un proceso por sala y un hub que reparte los subtítulos.',
@@ -240,14 +237,15 @@ PROJECTS.forEach((P, i) => {
   const v = document.createElement('section');
   v.className = 'view proj'; v.id = 'v-' + P.key; v.dataset.mode = 's'; v.setAttribute('aria-label', P.name);
   v.innerHTML = `
-    <p class="meta"><b>${esc(P.name)}</b><span>${esc(P.kind)}, ${P.year}</span><span class="count">${i + 1} de ${N}</span>
+    <p class="meta"><b>${esc(P.name)}</b><span>${esc(P.kind)}, ${P.year}</span>
       <span class="stepnav"><button type="button" data-nav="-1" aria-label="Proyecto anterior">‹</button><button type="button" data-nav="1" aria-label="Proyecto siguiente">›</button></span></p>
     <h2>${esc(P.h)}</h2>
-    <p class="result"><b>Resultado</b>${esc(P.result)}</p>
+    <p class="fig"><strong>${esc(P.fig[0])}</strong><span>${esc(P.fig[1])}</span></p>
+    <p class="result">${esc(P.result)}</p>
     <div class="switch" role="group" aria-label="Ver el problema o la solución"><button type="button" class="p" data-i="${i}" data-m="p" aria-pressed="false">Problema</button><button type="button" class="s" data-i="${i}" data-m="s" aria-pressed="true">Solución</button></div>
     <p class="say" data-say></p>
     <dl class="trail" aria-label="Qué hice en cada etapa">${P.trail.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>
-    <div class="links">${P.links.map(([t, h, pri]) => `<a ${pri ? 'class="pri"' : ''} href="${h}">${esc(t)}</a>`).join('')}</div>`;
+    <div class="links">${P.links.map(([t, h, pri]) => `<a ${pri ? 'class="btn"' : ''} href="${h}">${esc(t)}</a>`).join('')}</div>`;
   stage.insertBefore(v, contactView);
   const a = document.createElement('a'); a.href = '#p' + i; a.textContent = P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA'); a.dataset.i = i; indexNav.appendChild(a);
 });
@@ -263,6 +261,7 @@ function setMode(i, m, user) {
   v.dataset.mode = m; v.querySelector('[data-say]').textContent = PROJECTS[i][m];
   v.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
   if (user) touched.add(i);
+  if (typeof fitView === 'function' && v.classList.contains('on')) fitView(v);
   if (PF.k === i) PF.mode = m;
 }
 PROJECTS.forEach((_, i) => setMode(i, 's'));
@@ -279,15 +278,17 @@ function stepFromScroll() {
   return stops.length - 1;
 }
 const views = [...stage.querySelectorAll('.view')], idx = [...indexNav.querySelectorAll('a')];
+const progress = document.createElement('span'); progress.className = 'progress'; progress.setAttribute('aria-hidden', 'true'); indexNav.prepend(progress);
 let lastStop = -1;
 function onScroll() {
   const s = stepFromScroll(); const stop = Math.round(s);
   PF.frac = s; PF.stop = stop;
+  indexNav.style.setProperty('--p', Math.min(1, s / (N + 1)).toFixed(3));
   if (stop === lastStop) return; lastStop = stop;
   const k = stop >= 1 && stop <= N ? stop - 1 : -1; PF.k = k;
   const id = k >= 0 ? 'v-' + PROJECTS[k].key : stop === 0 ? 'v-hero' : 'v-contact';
   views.forEach(v => v.classList.toggle('on', v.id === id));
-  idx.forEach(a => a.classList.toggle('on', +a.dataset.i === k));
+  idx.forEach(a => { const i = +a.dataset.i; a.classList.toggle('on', i === k); a.classList.toggle('done', k >= 0 ? i < k : stop > N); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   clearTimeout(autoTimer);
   if (k >= 0) {
     // al llegar: muestra el "antes" un momento y pasa solo a la solución, salvo que la persona ya haya elegido
@@ -298,7 +299,7 @@ function onScroll() {
 }
 function fitView(v) {   // si no entra, oculta lo secundario en orden (el caso completo lo tiene todo)
   if (!v) return;
-  const steps = v.id === 'v-hero' ? ['.cap', '.lead', '.featured span'] : ['.stack', '.who', '.trail'];
+  const steps = v.id === 'v-hero' ? ['.exp a'] : ['.stack', '.who', '.trail'];
   v.querySelectorAll(steps.join(',')).forEach(el => el.style.display = '');
   for (const sel of steps) { if (v.scrollHeight <= stage.clientHeight + 2) break; v.querySelectorAll(sel).forEach(el => el.style.display = 'none'); }
 }
@@ -331,7 +332,7 @@ const THEMES = {
     pal: { white: '#9EA3AA', warm: '#8E949C', plinth: '#1E2227', dark: '#101215', seat: '#5F656D', person: '#D9DBDE', wood: '#5E4E3D' } },
   arcilla: { bg: '#8E97A3', line: 'rgba(255,255,255,.10)', line2: 'rgba(255,255,255,.18)', exp: 1.08, hemi: ['#ffffff', '#6C7480', 0.7], sun: ['#FFF1E2', 3.0], rim: null, bloom: 0, accent: '#E8590C',
     pal: { white: '#F4F1EC', warm: '#ECE7DF', plinth: '#DADDE1', dark: '#24272C', seat: '#D4D8DD', person: '#FFFFFF', wood: '#D9CBB5' } },
-  real:    { bg: '#B9AFA2', line: 'rgba(0,0,0,0)', line2: 'rgba(0,0,0,0)', exp: 1.0, hemi: ['#FFF3E4', '#5A4E42', 0.4], sun: ['#FFD3A1', 3.6], rim: ['#9DB8E8', 0.7], bloom: 0, accent: '#C8541E',
+  real:    { bg: '#B9AFA2', line: 'rgba(0,0,0,0)', line2: 'rgba(0,0,0,0)', exp: 1.0, hemi: ['#FFF3E4', '#3E342B', 0.3], sun: ['#FFD3A1', 4.2], rim: ['#9DB8E8', 0.7], bloom: 0, accent: '#C8541E',
     pal: { white: '#EFE9DF', warm: '#E5DDD0', plinth: '#6E5642', dark: '#2A2622', seat: '#857261', person: '#F8F5F0', wood: '#B98C5F' } },
   dibujo:  { bg: '#EEE6D3', line: 'rgba(0,0,0,0)', line2: 'rgba(0,0,0,0)', exp: 1.0, hemi: ['#FFFFFF', '#B8AD98', 1.6], sun: ['#FFF4E0', 1.6], rim: null, bloom: 0, accent: '#D9642B',
     pal: { white: '#F4ECDD', warm: '#E8DCC6', plinth: '#5E8C7E', dark: '#2B2A28', seat: '#D99A5B', person: '#FFFFFF', wood: '#C9A46A' } },
@@ -480,7 +481,7 @@ const gridTex = canvasTex(512, 512, (x, W, H) => {
   x.strokeStyle = T.line2; x.beginPath(); x.moveTo(.5, 0); x.lineTo(.5, H); x.moveTo(0, .5); x.lineTo(W, .5); x.stroke();
 });
 gridTex.wrapS = gridTex.wrapT = THREE.RepeatWrapping; gridTex.repeat.set(60, 20);
-const groundMat = TEMA === 'real' ? new THREE.MeshStandardMaterial({ map: texFrom(woodCanvas('#A07A55', '70,42,18', 1024, 256), [30, 40]), roughness: 0.55, envMapIntensity: 0.5 })
+const groundMat = TEMA === 'real' ? new THREE.MeshStandardMaterial({ map: texFrom(woodCanvas('#8A6646', '55,32,12', 1024, 256), [30, 40]), roughness: 0.55, envMapIntensity: 0.5 })
   : TEMA === 'dibujo' ? new THREE.MeshStandardMaterial({ map: texFrom(speckCanvas('#EEE6D3', 8, 512), [40, 14]), roughness: 1 })
   : new THREE.MeshStandardMaterial({ map: gridTex, roughness: 1, envMapIntensity: 0.3 });
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(480, 160), groundMat);
@@ -1055,7 +1056,7 @@ function buildComposer() {
   if (LOW || isStacked() || TEMA === 'dibujo') return;
   composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
   const ao = new GTAOPass(scene, camera, Math.round(innerWidth / 2), Math.round(innerHeight / 2));
-  ao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 8 }); ao.blendIntensity = 0.8;
+  ao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 8 }); ao.blendIntensity = 1.0;
   composer.addPass(ao);
   if (T.bloom) composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), T.bloom, 0.4, 0.96));
   composer.addPass(new OutputPass());
