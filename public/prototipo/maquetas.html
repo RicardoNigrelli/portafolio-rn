@@ -113,11 +113,27 @@
   .lightbox figcaption{display:flex;align-items:center;gap:1rem;color:#fff;font-size:.9rem}
   .lightbox figcaption span{margin-right:auto}
   .lightbox button{font:600 .9rem var(--sans);color:#fff;background:transparent;border:1px solid rgb(255 255 255 / .5);padding:.35rem .7rem;cursor:pointer}
-  .proj>*{order:2} .proj>.meta,.proj>h2,.proj>.fig,.proj>.result{order:0} .proj>.links{order:1;margin:.2rem 0 .9rem}   /* las acciones siempre a la vista */
+  .proj>*{order:0}   /* las acciones siempre a la vista */
   .nolink{font-size:.88rem;color:var(--muted);padding:.62rem 0}
   .btn.ext{gap:.45rem}
   .gh{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .8rem;border:1px solid var(--line);color:var(--ink) !important;text-decoration:none !important;font-size:.9rem;font-weight:600}
   .gh:hover{border-color:var(--ink)}
+  .proj h2{display:flex;align-items:center;justify-content:center;text-align:center;max-width:none;margin:.4rem 0 0}   /* el título queda centrado en su franja: sin huecos abajo */
+  .ps{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line)}
+  .ps>div{outline:none;cursor:default}
+  .ps p{margin:.35rem 0 0;font-size:.9rem;line-height:1.5;color:var(--say);transition:color .25s}
+  .ps .k{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+  .ps .pp.on .k{color:var(--accent)} .ps .ss.on .k{color:var(--ok)}
+  .ps>div:not(.on) p{color:var(--muted)}
+  .ps>div:focus-visible .k{text-decoration:underline;text-underline-offset:3px}
+  .band{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.4rem;margin-top:1.1rem;padding:.9rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .band div{font-size:.86rem;color:var(--say);max-width:12rem} .band b{display:block;font-size:2rem;line-height:1;color:var(--accent);font-weight:700;margin-bottom:.15rem}
+  .band p{margin:0;font-size:.9rem;line-height:1.45;color:var(--say)}
+  .stackline{margin:.8rem 0 0;font-size:.86rem;color:var(--say)} .stackline .k{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:.4rem}
+  .proj .media{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:1rem}
+  .proj .thumb{width:auto;height:auto;aspect-ratio:16/10}
+  .proj .thumb.tall{aspect-ratio:16/10;width:auto;height:auto;background:#0b0b0b} .proj .thumb.tall img{object-fit:contain}
+  .proj .links{margin-top:1rem}
   .links{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:.6rem 1.2rem;font-size:.95rem;font-weight:500;margin-top:1.3rem}
   .links a{color:var(--ink);text-underline-offset:3px} .links a.pri{font-weight:600}
   .btn{display:inline-flex;align-items:center;background:var(--ink);color:#fff !important;text-decoration:none;padding:.62rem 1rem;border-radius:6px;font-weight:600;font-size:.92rem}
@@ -293,9 +309,7 @@
     #tiles.gal{position:relative;inset:auto;height:auto !important;overflow:visible;padding:1.4rem 1.1rem 2.5rem;display:flex;flex-direction:column;gap:2.4rem}
     #tiles.gal .gcard{display:flex;flex-direction:column} #tiles.gal .g-stage{height:9.5rem;flex:none} #tiles.gal .g-act{padding-bottom:0}
     .g-id{max-width:55%}
-    html.gal-mode.in-proj .say{display:block;font-size:.95rem}
-    html.gal-mode.in-proj .proj>*{order:2} html.gal-mode.in-proj .proj>.meta, html.gal-mode.in-proj .proj>h2, html.gal-mode.in-proj .proj>.fig, html.gal-mode.in-proj .proj>.result{order:0}
-    html.gal-mode.in-proj .proj>.links{order:1;margin:.2rem 0 1rem}
+    .ps{grid-template-columns:1fr;gap:.8rem} .proj .media{grid-template-columns:repeat(4,1fr)} .stackline{display:none}
     html.gal-mode.in-proj .proj{padding-bottom:1.5rem}
     html.gal-mode #tiles.gal{z-index:1} html.gal-mode:not(.in-proj) #panel{z-index:3} html.gal-mode .top{z-index:30}
     #tiles.gal.off{display:none}
@@ -456,14 +470,14 @@ function linksHtml(P) {
   return out.length ? out.join('') : '<span class="nolink">Sin demo pública. Las capturas muestran la app.</span>';
 }
 const MEDIA = {
-  proyecta: [['v', '/videos/urban-proyecta.mp4', 'Demostración de Urban Proyecta'], ['i', '/images/projects/urban-proyecta.png', 'Panel del operador']],
-  songbook: [['v', '/videos/urban-songbook.mp4', 'Demostración de Urban Songbook'], ['i', '/images/projects/urban-songbook.png', 'Pantallas del celular'], ['i', '/prototipo/img/songbook-atril.jpg', 'Vista del atril']],
-  factura: [['v', '/videos/facturacion-arca.mp4', 'Demostración de la API'], ['i', '/prototipo/img/arca-swagger.jpg', 'Documentación de la API']],
+  proyecta: [['v', '/videos/urban-proyecta.mp4', 'Demostración de Urban Proyecta'], ['i', '/prototipo/cap/proyecta-p2-en-vivo-1.jpg', 'Panel del operador durante el servicio'], ['i', '/prototipo/cap/proyecta-p2-en-vivo-b-1.jpg', 'Lo que ve la sala'], ['i', '/prototipo/cap/proyecta-p2-en-vivo-b-2.jpg', 'Cambio de diapositiva en vivo'], ['i', '/prototipo/cap/proyecta-p3-canciones-1.jpg', 'Gestión de canciones'], ['i', '/prototipo/cap/proyecta-p3-canciones-2.jpg', 'Armado del servicio'], ['i', '/prototipo/cap/proyecta-p4-escenario-b-1.jpg', 'Monitor del escenario']],
+  songbook: [['v', '/videos/urban-songbook.mp4', 'Demostración de Urban Songbook'], ['i', '/prototipo/cap/songbook-p2-cancion-1.jpg', 'Tono y capo por músico'], ['i', '/prototipo/cap/songbook-p3-setlist-1.jpg', 'Setlist y convocatoria'], ['i', '/prototipo/cap/songbook-p4-atril-1.jpg', 'Atril con acordes'], ['i', '/prototipo/cap/songbook-p5-ensayo-1.jpg', 'Modo ensayo'], ['i', '/prototipo/cap/songbook-p6-ajustes-1.jpg', 'Ajustes de la canción'], ['i', '/prototipo/cap/songbook-p7-karaoke-1.jpg', 'Vista de letra completa']],
+  factura: [['v', '/videos/facturacion-arca.mp4', 'Demostración de la API'], ['i', '/prototipo/cap/factura-p2-facturar-1.jpg', 'Pedido de factura'], ['i', '/prototipo/cap/factura-p2-facturar-2.jpg', 'Pedido con reintento'], ['i', '/prototipo/cap/factura-p3-numeracion-1.jpg', 'Cola procesando'], ['i', '/prototipo/cap/factura-p3-numeracion-2.jpg', 'Factura autorizada con CAE'], ['i', '/prototipo/cap/factura-p4-metricas-1.jpg', 'Métricas del día'], ['i', '/prototipo/cap/factura-p4-metricas-2.jpg', 'Resultado de las métricas']],
   aldaba: [['i', '/prototipo/img/aldaba-pantalla.jpg', 'Pantalla de reposo, con el temporizador y las tareas del día']],
   tribux: [['i', '/prototipo/img/tribux.jpg', 'Pantallas de la app']],
   citas: [['i', '/images/projects/ux-citas-seguras.jpg', 'Análisis comparativo']],
   boda: [['i', '/images/falsaboda.png', 'El sitio del evento']],
-  subs: [['v', '/videos/subtitulos-en-vivo.mp4', 'Demostración de Subtítulos en vivo'], ['i', '/prototipo/img/subs-pantalla.jpg', 'Transmisión con subtítulos']]
+  subs: [['v', '/videos/subtitulos-en-vivo.mp4', 'Demostración de Subtítulos en vivo'], ['i', '/prototipo/cap/subs-p2-charla-1.jpg', 'Charla con subtítulos'], ['i', '/prototipo/cap/subs-p2-charla-2.jpg', 'Subtítulos traducidos'], ['i', '/prototipo/cap/subs-p3-celular-1.jpg', 'Vista del público en el celular'], ['i', '/prototipo/cap/subs-p3-celular-2.jpg', 'Seguimiento de la charla'], ['i', '/prototipo/cap/subs-p4-panel-1.jpg', 'Panel de producción'], ['i', '/prototipo/cap/subs-p4-panel-2.jpg', 'Salas simultáneas']]
 };
 PROJECTS.forEach((P, i) => {
   const v = document.createElement('section');
@@ -472,12 +486,10 @@ PROJECTS.forEach((P, i) => {
     <p class="meta"><b>${esc(P.name)}</b><span>${esc(P.kind)}, ${P.year}</span>
       <span class="stepnav"><button type="button" data-nav="-1" aria-label="Proyecto anterior">‹</button><span class="count" aria-label="Proyecto ${i + 1} de ${PROJECTS.length}">${i + 1}/${PROJECTS.length}</span><button type="button" data-nav="1" aria-label="Proyecto siguiente">›</button></span></p>
     <h2>${esc(P.h)}</h2>
-    <p class="fig"><strong>${esc(P.fig[0])}</strong><span>${esc(P.fig[1])}</span></p>
-    <p class="result">${esc(P.result)}</p>
-    <div class="switch" role="group" aria-label="Ver el problema o la solución"><button type="button" class="p" data-i="${i}" data-m="p" aria-pressed="false">Problema</button><button type="button" class="s" data-i="${i}" data-m="s" aria-pressed="true">Solución</button><button type="button" class="next" data-sol="${i}">${GAL_MODE ? 'Ver la solución →' : 'Más abajo, la solución ↓'}</button></div>
-    <p class="say" data-say></p>
+    <div class="ps"><div class="pp" data-show="p" tabindex="0"><span class="k">Problema</span><p>${esc(P.p)}</p></div><div class="ss" data-show="s" tabindex="0"><span class="k">Solución</span><p>${esc(P.s)}</p></div></div>
+    <div class="band"><div><b>${esc(P.fig[0])}</b>${esc(P.fig[1])}</div><p>${esc(P.result)}</p></div>
     <div class="media" aria-label="Capturas y videos">${(MEDIA[P.key] || []).map(([t, src, alt], j) => `<button type="button" class="thumb${P.key === 'aldaba' ? ' tall' : ''}" data-media="${P.key}" data-j="${j}" aria-label="Ampliar: ${esc(alt)}">${t === 'v' ? `<video src="${src}#t=2" muted preload="metadata" playsinline></video><span class="play" aria-hidden="true"></span>` : `<img src="${src}" alt="" loading="lazy">`}</button>`).join('')}</div>
-    <dl class="trail" aria-label="Qué hice en cada etapa">${P.trail.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>
+    <p class="stackline"><span class="k">Stack</span> ${esc(P.stack)}</p>
     <div class="links">${linksHtml(P)}</div>`;
   stage.insertBefore(v, contactView);
   const a = document.createElement('a'); a.href = '#p' + i; a.textContent = P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA'); a.dataset.i = i; indexNav.appendChild(a);
@@ -503,8 +515,8 @@ const PF = window.PF = { stop: 0, frac: 0, k: -1, mode: 's', N, PROJECTS };
 const touched = new Set();
 function setMode(i, m, user) {
   const v = document.getElementById('v-' + PROJECTS[i].key);
-  v.dataset.mode = m; v.querySelector('[data-say]').textContent = PROJECTS[i][m];
-  v.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+  v.dataset.mode = m;
+  v.querySelectorAll('[data-show]').forEach(b => b.classList.toggle('on', b.dataset.show === m));
   if (user) touched.add(i);
   if (typeof fitView === 'function' && v.classList.contains('on')) fitView(v);
   if (PF.k === i) PF.mode = m;
@@ -529,7 +541,10 @@ function openMedia(key, j) {
 }
 lb.addEventListener('close', () => { lb.querySelector('.lb-media').innerHTML = ''; });
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+const showOf = e => { const b = e.target.closest && e.target.closest('[data-show]'); if (!b) return; const v = b.closest('.view.proj'); const i = PROJECTS.findIndex(P => 'v-' + P.key === v.id); setMode(i, b.dataset.show, true); };
+document.addEventListener('mouseover', showOf); document.addEventListener('focusin', showOf);
 document.addEventListener('click', e => {
+  showOf(e);
   const th = e.target.closest('[data-media]'); if (th) { openMedia(th.dataset.media, +th.dataset.j); return; }
   const lbb = e.target.closest('[data-lb]'); if (lbb) { if (lbb.dataset.lb === 'x') lb.close(); else openMedia(lbKey, lbJ + +lbb.dataset.lb); return; }
   if (GAL_MODE) {
@@ -579,13 +594,13 @@ function onScroll() {
   idx.forEach(a => { const i = +a.dataset.i; a.classList.toggle('on', i === k); a.classList.toggle('done', k >= 0 ? i < k : stop > N); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   if (k >= 0) {
     // el paso del problema a la solución lo decide el scroll, no un temporizador
-    lastPhase = GAL_MODE ? 'p' : phaseOf(k); setMode(k, lastPhase);
+    lastPhase = GAL_MODE ? 's' : phaseOf(k); setMode(k, lastPhase);
   }
   fitView(document.getElementById(id));
 }
 // layout fijo: cada franja de la vista de proyecto ocupa siempre el alto del caso más largo,
 // así nada se mueve al cambiar de proyecto o entre problema y solución
-const SLOTS = ['.meta', 'h2', '.fig', '.result', '.links', '.say', '.media'];   // solo lo que cambia de largo; el resto ya mide lo mismo
+const SLOTS = ['.meta', 'h2', '.ps', '.band', '.media', '.stackline', '.links'];   // solo lo que cambia de largo; el resto ya mide lo mismo
 function lockSlots() {
   const pv = [...document.querySelectorAll('.view.proj')];
   pv.forEach(v => SLOTS.forEach(s => { const el = v.querySelector(s); if (el) el.style.minHeight = ''; }));
@@ -595,8 +610,7 @@ function lockSlots() {
       const el = v.querySelector(s); if (!el) return;
       if (s === '.say') {   // mide el problema y la solución
         const keep = el.textContent;
-        for (const m of ['p', 's']) { el.textContent = PROJECTS[i][m]; max = Math.max(max, el.offsetHeight); }
-        el.textContent = keep;
+        max = Math.max(max, el.offsetHeight);
       } else max = Math.max(max, el.offsetHeight);
     });
     pv.forEach(v => { const el = v.querySelector(s); if (el) el.style.minHeight = max + 'px'; });
@@ -611,7 +625,7 @@ function fitView(v) {   // si no entra, oculta lo secundario en orden (el caso c
   v.querySelectorAll(steps.join(',')).forEach(el => el.style.display = '');
   for (const sel of steps) { if (v.scrollHeight <= stage.clientHeight + 2) break; v.querySelectorAll(sel).forEach(el => el.style.display = 'none'); }
 }
-lockSlots();
+lockSlots(); addEventListener('load', lockSlots); setTimeout(lockSlots, 1200);
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { lastStop = -1; onScroll(); });
 onScroll();
