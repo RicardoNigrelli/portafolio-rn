@@ -68,6 +68,7 @@
   .edu li{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
   .edu b{font-weight:600} .edu span{grid-column:1;font-size:.88rem;color:var(--muted)} .edu time{grid-column:2;grid-row:1;font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}
   .edu li:first-child b{color:var(--accent)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .listhead{font-size:.86rem;color:var(--muted);margin:1.5rem 0 .3rem}
   .featured{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);max-width:32rem}
   .featured a{display:block;text-decoration:none;color:var(--ink);padding:.6rem 0;border-bottom:1px solid var(--line)}
@@ -307,7 +308,7 @@
 <aside id="panel" class="at-hero">
   <div class="top">
     <strong>Ricardo Nigrelli</strong>
-    <nav aria-label="Principal"><a href="#skills">Skills</a><a href="#educacion">Educación</a><a href="/cv/CV-Ricardo-Nigrelli-ES.pdf">CV</a><a href="#contacto">Contacto</a></nav>
+    <nav aria-label="Principal"><a href="#skills">Skills</a><a href="#educacion">Educación</a><a href="/cv/CV-Ricardo-Nigrelli-ES.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span><span class="sr-only"> (se abre en otra pestaña)</span></a><a href="#contacto">Contacto</a></nav>
   </div>
   <div class="stage" id="stage">
     <section class="view on" id="v-hero" aria-label="Presentación">
@@ -338,7 +339,7 @@
         <dt>Correo</dt><dd><a href="mailto:ricanigrelli996@gmail.com">ricanigrelli996@gmail.com</a></dd>
         <dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/ricardonigrelli">linkedin.com/in/ricardonigrelli</a></dd>
         <dt>GitHub</dt><dd><a href="https://github.com/ricardonigrelli">github.com/ricardonigrelli</a></dd>
-        <dt>CV</dt><dd><a href="/cv/CV-Ricardo-Nigrelli-ES.pdf">Descargar en PDF</a></dd>
+        <dt>CV</dt><dd><a href="/cv/CV-Ricardo-Nigrelli-ES.pdf" download>Descargar en PDF</a>, también <a href="/cv/CV-Ricardo-Nigrelli-EN.pdf" download>en inglés</a></dd>
       </dl>
     </section>
   </div>
@@ -355,7 +356,7 @@
 const GAL_MODE = new URLSearchParams(location.search).get('portada') === 'galeria';
 const PROJECTS = [
   { key: 'proyecta', pc: 'Una sola persona y una sola computadora sostenían toda la proyección: si la computadora fallaba, la sala se quedaba sin letras.', sc: 'Cualquier operador proyecta desde su celular, y cada sala tiene su propio control.', thumb: '/images/projects/urban-proyecta.png', what: 'Sistema de proyección para servicios en vivo', fig: ['3', 'operadores en producción'],
-    trail: [['Investigación', 'Relevé cómo se proyectaba en un servicio real y dónde se trababa.'], ['Diseño', 'Panel de operador con canciones, placas y vista previa de lo que sale en pantalla.'], ['Desarrollo', 'Next.js, Express, Prisma y PostgreSQL; Socket.IO con salas aisladas.'], ['Despliegue', 'Frontend y backend en Vercel; el backend se empaqueta con Docker.'], ['En uso', 'Desde mayo de 2026, con tres operadores.']], d: 0, name: 'Urban Proyecta', kind: 'Producto en uso', year: 2026,
+    trail: [['Investigación', 'Relevé cómo se proyectaba en un servicio real y dónde se trababa.'], ['Diseño', 'Panel de operador con canciones, placas y vista previa de lo que sale en pantalla.'], ['Desarrollo', 'Next.js, Express, Prisma y PostgreSQL; Socket.IO con salas aisladas.'], ['Despliegue', 'Demo pública con el frontend en Vercel y el backend como contenedor Docker, con su base PostgreSQL incluida.'], ['En uso', 'Desde mayo de 2026, con tres operadores.']], d: 0, name: 'Urban Proyecta', kind: 'Producto en uso', year: 2026,
     h: 'Proyectar un servicio en vivo dependía de una sola persona.',
     result: 'En uso desde mayo de 2026. La proyección ya no depende de una sola persona ni de una sola computadora.',
     p: 'Una persona quedaba atada a la computadora del proyector, pasando las letras una por una. Si se trababa, lo notaba toda la sala, y no era posible proyectar en dos salas a la vez.',
@@ -374,7 +375,7 @@ const PROJECTS = [
     links: [['Leer el caso', '/projects/urban-songbook', 1]] },
   { key: 'aldaba', pc: 'Para cualquier tarea rápida había que desbloquear, buscar la app y escribir.', sc: 'Un asistente que escucha, responde y anota sin tocar el teléfono.', thumb: '/prototipo/img/aldaba-pantalla.jpg', what: 'Asistente de voz para Android', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
     h: 'Resolver lo cotidiano en el celular obliga a interrumpir lo que se está haciendo.',
-    result: 'Instalada en mi celular personal desde noviembre de 2026; sus servicios propios corren en la nube.',
+    result: 'En uso en mi celular personal, con servicios propios que corren en la nube.',
     p: 'Crear un recordatorio, poner una alarma o hacer una búsqueda rápida exigía desbloquear el teléfono, buscar la app y escribir, aun con las manos ocupadas.',
     s: 'Se le habla y responde con voz y subtítulos: crea avisos, anota tareas y hábitos, busca en internet y, con la computadora encendida, le encarga trabajos a Claude Code. Los datos personales quedan cifrados en el celular.',
     trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
@@ -398,13 +399,13 @@ const PROJECTS = [
     who: 'Proyecto final del curso de UX/UI de Talento Tech: investigación, diseño y prototipo.',
     stack: 'Figma, entrevistas, prototipado',
     links: [['Ver la presentación', 'https://docs.google.com/presentation/d/1por20vgzmDIxu-0HylNDiSlD3v0UgIRO/edit', 1], ['Leer el caso', '/projects/ux-citas-seguras']] },
-  { key: 'factura', pc: 'Un reintento podía emitir dos veces la misma factura.', sc: 'Cada pedido se verifica antes de enviarse a AFIP, y la base de datos bloquea los duplicados.', thumb: '/prototipo/img/arca-swagger.jpg', what: 'API de facturación electrónica', fig: ['0', 'facturas duplicadas'],
-    trail: [['Investigación', 'Estudié los servicios WSAA y WSFEv1 de AFIP y sus reglas de numeración.'], ['Diseño', 'Flujo pedido, cola, control de duplicados, AFIP y CAE, con registro de cada llamada.'], ['Desarrollo', 'NestJS, BullMQ, Redis y PostgreSQL.'], ['Calidad', 'Pruebas automatizadas de numeración, mapeo e integración con AFIP, más una prueba de seguridad.'], ['Despliegue', 'Docker Compose con AFIP y la empresa simulados; demo pública con Swagger.']], d: 2, name: 'Facturación electrónica ARCA', kind: 'Backend', year: 2026,
+  { key: 'factura', pc: 'Facturar en lote es frágil: un corte a mitad de camino puede facturar dos veces la misma venta.', sc: 'Una cola con reintentos seguros: cada venta se factura una sola vez, y cada llamada a ARCA queda registrada hasta su CAE, en una demo pública.', thumb: '/prototipo/img/arca-swagger.jpg', what: 'API de facturación electrónica', fig: ['2', 'controles contra duplicados'],
+    trail: [['Investigación', 'Estudié los servicios WSAA y WSFEv1 de ARCA (ex AFIP) y sus reglas de numeración.'], ['Diseño', 'Flujo pedido, cola, control de duplicados, ARCA y CAE, con registro de cada llamada.'], ['Desarrollo', 'NestJS, BullMQ, Redis y PostgreSQL.'], ['Calidad', 'Pruebas automatizadas de numeración, mapeo e integración con ARCA, más una prueba de seguridad.'], ['Despliegue', 'Docker Compose con ARCA y la empresa simulados; demo pública con Swagger.']], d: 2, name: 'Facturación electrónica ARCA', kind: 'Backend', year: 2026,
     h: 'Un reintento podía facturar dos veces la misma venta.',
-    result: 'Cada pedido genera una sola factura, y cada factura se puede rastrear hasta la autorización de AFIP.',
-    p: 'Si el sistema se corta a mitad de un lote y vuelve a intentar, la misma venta puede facturarse dos veces. Con AFIP eso es grave: la numeración no admite duplicados ni huecos.',
-    s: 'Antes de pedirle la factura a AFIP, el sistema verifica si ese pedido ya se facturó y frena los reintentos. Como segunda red, la base de datos rechaza cualquier factura repetida.',
-    who: 'Estudié los servicios de AFIP, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
+    result: 'Cada pedido genera una sola factura, y cada factura se puede rastrear hasta la autorización de ARCA.',
+    p: 'Si el sistema se corta a mitad de un lote y vuelve a intentar, la misma venta puede facturarse dos veces. Con ARCA eso es grave: la numeración no admite duplicados ni huecos.',
+    s: 'Antes de pedirle la factura a ARCA, el sistema verifica si ese pedido ya se facturó y frena los reintentos. Como segunda red, la base de datos rechaza cualquier factura repetida.',
+    who: 'Estudié los servicios de ARCA, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
     stack: 'NestJS, BullMQ, Redis, PostgreSQL',
     links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
   { key: 'boda', pc: 'Los invitados necesitaban confirmar en un minuto, desde el celular.', sc: 'Información, galería y confirmación en una web pensada primero para el celular.', thumb: '/images/falsaboda.png', what: 'Sitio de evento con confirmación de asistencia', fig: ['2', 'semanas de diseño a publicación'],
@@ -947,7 +948,7 @@ D.push((() => {
   const ab = rbox(0.3, 0.3, 2.0, M.steel); ab.position.set(3.6, BY + 1.3, -1.1); G.add(ab);
   const stamp = new THREE.Group(); stamp.position.set(3.6, BY + 0.95, 0); G.add(stamp);
   const rod = cyl(0.05, 0.5, M.steel, 10); rod.position.y = 0.3; stamp.add(rod); stamp.add(rbox(0.42, 0.14, 0.42, M.dark, 0.03));
-  const la = label('AFIP (simulado): autoriza cada factura', I); la.position.set(3.6, Y0 + 4.3, -2.2); G.add(la);
+  const la = label('ARCA (simulado): autoriza cada factura', I); la.position.set(3.6, Y0 + 4.3, -2.2); G.add(la);
   const off = person(); off.position.set(5.2, Y0, -1.5); off.rotation.y = -0.6; G.add(off);
   const tray = rbox(1.9, 0.3, 1.6, M.white, 0.05); tray.position.set(7.4, Y0 + 0.35, 0); G.add(tray);
   const lt = label('Facturas emitidas', I); lt.position.set(7.4, Y0 + 1.7, 0.6); G.add(lt);
