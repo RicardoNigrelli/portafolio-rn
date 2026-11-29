@@ -38,7 +38,9 @@
     padding:calc(1.3rem + env(safe-area-inset-top,0px)) var(--pad) 1.2rem;background:var(--panel);container-type:inline-size;box-shadow:1px 0 0 #CFC4B4}
   .top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
   .top strong{font-weight:600;font-size:1.08rem}
-  .top nav{display:flex;align-items:center;gap:1.2rem;font-size:.98rem}
+  .top nav{display:flex;align-items:center;gap:clamp(.55rem, 2.4cqi, 1.2rem);font-size:clamp(.86rem, 2.6cqi, .98rem)}
+  .top strong, .top nav a{white-space:nowrap}
+  .start .go.is-start{color:var(--ink)}
   .top a{color:var(--ink);text-decoration:none}
   .top nav a.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
   .top a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -158,7 +160,13 @@
   .g-intro-mark i:nth-child(2){animation-delay:.15s;background:var(--accent)} .g-intro-mark i:nth-child(3){animation-delay:.3s}
   @keyframes gbar{0%{transform:scaleY(.15)}45%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
   .g-intro-msg{font-size:.9rem;color:var(--muted);letter-spacing:.01em}
-  html.gal-mode #panel.at-hero .start{display:none} html.gal-mode #panel:not(.at-hero) .start{display:flex} html.gal-mode .index{display:none} html.gal-mode #panel:not(.at-hero) .start>span{display:none}
+  html.gal-mode #panel.at-hero .start{display:flex}
+  html.gal-mode #panel.at-hero .start>span{display:none}
+  .start .go.is-start{flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:.9rem 0 .2rem;border-top:1px solid var(--line);font-size:1rem}
+  .start .go.is-start .chev{color:var(--accent);animation:chev 1.6s cubic-bezier(.45,0,.55,1) infinite}
+  .start .go.is-start:hover span{color:var(--accent)}
+  @keyframes chev{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
+  @media (prefers-reduced-motion:reduce){ .start .go.is-start .chev{animation:none} } html.gal-mode #panel:not(.at-hero) .start{display:flex} html.gal-mode .index{display:none} html.gal-mode #panel:not(.at-hero) .start>span{display:none}
   html.gal-mode #panel.at-end .start>span{display:none}
   .g-head{position:absolute;top:1.4rem;left:2.2rem;display:flex;align-items:baseline;gap:.6rem;margin:0;font-size:.95rem;font-weight:600;color:var(--ink)} .g-head span{color:var(--muted);font-weight:500}
   .gcard{position:relative;cursor:pointer;scroll-snap-align:start;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;align-content:start}   /* los renglones se alinean entre las tarjetas de una fila */
@@ -470,6 +478,12 @@ let INTRO = false;
 try { INTRO = GAL_MODE && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('pf-intro'); if (INTRO) sessionStorage.setItem('pf-intro', '1'); } catch (e) { INTRO = GAL_MODE; }
 if (new URLSearchParams(location.search).has('intro')) INTRO = GAL_MODE;
 if (INTRO) document.documentElement.classList.add('intro');
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function setGo(state) {   // 'start' en la portada; 'back' en el resto
+  const go = document.querySelector('#start .go'); if (!go) return;
+  go.classList.toggle('is-start', state === 'start');
+  go.innerHTML = state === 'start' ? CHEV + '<span>Empezar recorrido</span>' : state === 'gal' ? 'Volver a la galería <span aria-hidden="true">←</span>' : 'Volver <span aria-hidden="true">←</span>';
+}
 const PF = window.PF = { stop: 0, frac: 0, k: -1, mode: 's', N, PROJECTS };
 const touched = new Set();
 function setMode(i, m, user) {
@@ -487,8 +501,7 @@ function showPanelView(id) {
   document.getElementById('panel').classList.toggle('at-hero', id === 'v-hero');
   document.getElementById('panel').classList.toggle('at-end', id !== 'v-hero');
   document.querySelectorAll('.top nav a').forEach(a => a.classList.toggle('on', { '#contacto': 'v-contact', '#skills': 'v-skills', '#educacion': 'v-edu' }[a.getAttribute('href')] === id));
-  document.querySelector('#start .go').firstChild.textContent = 'Volver ';
-  document.querySelector('#start .go span').textContent = '←';
+  setGo(id === 'v-hero' ? 'start' : 'back');
 }
 const lb = document.getElementById('lightbox'); let lbKey = '', lbJ = 0;
 function openMedia(key, j) {
@@ -506,7 +519,7 @@ document.addEventListener('click', e => {
   const lbb = e.target.closest('[data-lb]'); if (lbb) { if (lbb.dataset.lb === 'x') lb.close(); else openMedia(lbKey, lbJ + +lbb.dataset.lb); return; }
   if (GAL_MODE) {
     const c = e.target.closest('a[href="#contacto"],a[href="#skills"],a[href="#educacion"]'); if (c) { e.preventDefault(); showPanelView({ '#contacto': 'v-contact', '#skills': 'v-skills', '#educacion': 'v-edu' }[c.getAttribute('href')]); return; }
-    const back = e.target.closest('#start .go'); if (back) { e.preventDefault(); if (['v-contact', 'v-skills', 'v-edu'].some(x => document.getElementById(x).classList.contains('on')) && galStop === 0) showPanelView('v-hero'); else { galStop = 0; lastStop = -1; onScroll(); } return; }
+    const back = e.target.closest('#start .go'); if (back) { e.preventDefault(); if (back.classList.contains('is-start')) { galStop = 1; onScroll(); return; } if (['v-contact', 'v-skills', 'v-edu'].some(x => document.getElementById(x).classList.contains('on')) && galStop === 0) showPanelView('v-hero'); else { galStop = 0; lastStop = -1; onScroll(); } return; }
     const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); galStop = +op.dataset.open + 1; onScroll(); return; }
     const nv = e.target.closest('[data-nav]'); if (nv) { galStop = Math.max(1, Math.min(N, galStop + +nv.dataset.nav)); onScroll(); return; }
     const sl = e.target.closest('[data-sol]'); if (sl) { setMode(+sl.dataset.sol, 's', true); return; }
@@ -546,8 +559,8 @@ function onScroll() {
   views.forEach(v => v.classList.toggle('on', v.id === id));
   document.getElementById('panel').classList.toggle('at-hero', id === 'v-hero');
   document.getElementById('panel').classList.toggle('at-end', id === 'v-contact');
-  document.querySelector('#start .go').firstChild.textContent = GAL_MODE ? 'Volver a la galería ' : id === 'v-contact' ? 'Volver a los proyectos ' : 'Recorrer los proyectos ';
-  document.querySelector('#start .go span').textContent = GAL_MODE ? '←' : id === 'v-contact' ? '↑' : '↓';
+  if (GAL_MODE) setGo(id === 'v-hero' ? 'start' : 'gal');
+  else { document.querySelector('#start .go').innerHTML = (id === 'v-contact' ? 'Volver a los proyectos ' : 'Recorrer los proyectos ') + '<span aria-hidden="true">' + (id === 'v-contact' ? '↑' : '↓') + '</span>'; }
   idx.forEach(a => { const i = +a.dataset.i; a.classList.toggle('on', i === k); a.classList.toggle('done', k >= 0 ? i < k : stop > N); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   if (k >= 0) {
     // el paso del problema a la solución lo decide el scroll, no un temporizador
