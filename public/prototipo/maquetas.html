@@ -1198,11 +1198,10 @@ if (CAPS || GAL) { tilesEl.classList.add(GAL ? 'gal' : 'caps'); document.body.cl
 PF.PROJECTS.forEach((P, i) => {
   if (GAL) {   // galería: identidad de cada proyecto, problema y solución, y el 3D a pedido
     const art = document.createElement('article'); art.className = 'gcard g-' + P.key;
-    const demo = P.links.find(l => /^https?:/.test(l[1]));
     art.innerHTML = '<div class="g-stage" aria-hidden="true">' + STAGE[P.key] + '</div>'
       + '<h3>' + P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA') + '</h3><p class="g-what">' + P.what + '</p>'
       + '<dl class="g-ps"><dt>Problema</dt><dd>' + P.pc + '</dd><dt>Solución</dt><dd>' + P.sc + '</dd></dl>'
-      + '<p class="g-act"><a href="#p' + i + '">Ver la maqueta 3D <span aria-hidden="true">→</span></a>' + (demo ? '<a href="' + demo[1] + '" target="_blank" rel="noopener">' + demo[0] + ' <span aria-hidden="true">↗</span></a>' : '') + '</p>';
+      + '<p class="g-act"><a href="#p' + i + '" aria-label="Ver más sobre ' + P.name + '">Ver más <span aria-hidden="true">→</span></a></p>';
     tilesEl.appendChild(art); return;
   }
   const a = document.createElement('a'); a.className = 'tile'; a.href = '#p' + i;
