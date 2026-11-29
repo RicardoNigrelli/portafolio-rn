@@ -257,6 +257,27 @@
     #tiles{gap:.5rem .6rem;padding:.4rem 1.1rem .7rem} .tile-cap{padding-top:.15rem} .tile-cap b{font-size:.8rem} .tile-cap span{display:none}
     #vignette{display:none} #labels{display:none}
   }
+  @media (max-width:760px), (max-aspect-ratio: 9/10){
+    html.gal-mode:not(.in-proj), html.gal-mode:not(.in-proj) body{overflow:auto;height:auto}
+    html.gal-mode:not(.in-proj) #scene, html.gal-mode:not(.in-proj) #labels{display:none}
+    html.gal-mode:not(.in-proj) #panel{position:relative;inset:auto;width:auto;max-height:none;border-radius:0;box-shadow:none;padding:calc(4.4rem + env(safe-area-inset-top,0px)) 1.1rem 1.4rem;border-bottom:1px solid var(--line)}
+    html.gal-mode:not(.in-proj) .top{background:var(--panel);border-bottom:1px solid var(--line)}
+    html.gal-mode:not(.in-proj) .stage{min-height:0;flex:none}
+    html.gal-mode:not(.in-proj) .view.on{position:relative;inset:auto;overflow:visible}
+    html.gal-mode:not(.in-proj) #panel:not(.at-hero) .start{display:flex;margin-top:1.4rem}
+    html.gal-mode .top nav{gap:.85rem;font-size:.9rem}
+    #tiles.gal{position:relative;inset:auto;height:auto !important;overflow:visible;padding:1.4rem 1.1rem 2.5rem;display:flex;flex-direction:column;gap:2.4rem}
+    #tiles.gal .gcard{display:flex;flex-direction:column} #tiles.gal .g-stage{height:9.5rem;flex:none} #tiles.gal .g-act{padding-bottom:0}
+    .g-id{max-width:55%}
+    html.gal-mode.in-proj .say{display:block;font-size:.95rem}
+    #tiles.gal.off{display:none}
+    #tiles.gal .g-head{margin:0 0 -1.2rem}
+    .g-intro{display:none}
+    .gcard h3{font-size:1.35rem}
+    .g-shot{width:62%;bottom:-14%}
+    .g-word{font-size:1.25rem}
+    html.in-proj .media{display:flex} .thumb{width:5.4rem;height:3.6rem}
+  }
 </style>
 <script type="importmap">
 { "imports": {
@@ -505,6 +526,7 @@ function onScroll() {
   }
   lastStop = stop;
   const k = stop >= 1 && stop <= N ? stop - 1 : -1; PF.k = k;
+  if (GAL_MODE) { const was = document.documentElement.classList.contains('in-proj'); document.documentElement.classList.toggle('in-proj', k >= 0); if (k >= 0 && !was) scrollTo(0, 0); }
   const id = k >= 0 ? 'v-' + PROJECTS[k].key : stop === 0 ? 'v-hero' : 'v-contact';
   views.forEach(v => v.classList.toggle('on', v.id === id));
   document.getElementById('panel').classList.toggle('at-hero', id === 'v-hero');
@@ -520,6 +542,7 @@ function onScroll() {
 }
 function fitView(v) {   // si no entra, oculta lo secundario en orden (el caso completo lo tiene todo)
   if (!v) return;
+  if (GAL_MODE && matchMedia('(max-width:760px), (max-aspect-ratio: 9/10)').matches && !v.classList.contains('proj')) { v.querySelectorAll('.kpis dd').forEach(el => el.style.display = ''); return; }   // en celular la portada fluye: no hace falta recortar
   const steps = v.id === 'v-hero' ? ['.kpis dd'] : ['.stack', '.who', '.trail'];
   v.querySelectorAll(steps.join(',')).forEach(el => el.style.display = '');
   for (const sel of steps) { if (v.scrollHeight <= stage.clientHeight + 2) break; v.querySelectorAll(sel).forEach(el => el.style.display = 'none'); }
@@ -1522,6 +1545,7 @@ function frame() {
 }
 // la grilla de la portada: cada maqueta en su celda, dibujada una vez (la escena está quieta)
 function layoutTiles() {   // en celular, la grilla ocupa el espacio entre el encabezado y la hoja
+  if (GAL) { tilesEl.style.top = ''; tilesEl.style.height = ''; return; }   // la galería va en el flujo de la página
   if (isStacked()) { const top = document.querySelector('#panel .top').getBoundingClientRect().bottom + 4, bot = document.getElementById('panel').getBoundingClientRect().top; tilesEl.style.top = top + 'px'; tilesEl.style.height = Math.max(120, bot - top) + 'px'; }
   else { tilesEl.style.top = ''; tilesEl.style.height = ''; }
 }
