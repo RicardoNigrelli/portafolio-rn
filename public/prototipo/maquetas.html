@@ -25,7 +25,7 @@
   #scene.ready{opacity:1}
   #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 70% 45%, transparent 50%, rgb(40 28 18 / .32) 100%)}
   #labels{position:fixed;inset:0;pointer-events:none;transition:opacity .3s}
-  .lbl{font:500 .74rem/1.2 var(--sans);color:var(--ink);background:rgb(255 252 247 / .92);padding:.24rem .55rem;border-radius:3px;white-space:nowrap;box-shadow:0 1px 3px rgb(40 28 18 / .18)}
+  .lbl{font:600 .95rem/1.25 var(--sans);color:var(--ink);background:rgb(255 252 247 / .94);padding:.4rem .75rem;border-radius:3px;white-space:nowrap;box-shadow:0 1px 3px rgb(40 28 18 / .18)}
   .lbl.warn{color:#fff;background:var(--accent);transition:opacity .25s}
   .lbl.good{color:#fff;background:var(--ok)}
   .lbl.name{pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.12rem;padding:.45rem .85rem .5rem;border:0;border-radius:0;box-shadow:none;background:var(--panel);color:var(--ink);text-decoration:none;text-align:center}
@@ -90,6 +90,19 @@
   .who{font-size:.86rem;line-height:1.5;color:var(--muted);margin:0 0 .5rem;max-width:46ch}
   .who b{color:var(--ink);font-weight:600}
   .stack{font-size:.82rem;color:var(--muted);margin:0}
+  .media{display:flex;gap:.6rem;margin:1rem 0 0}
+  .thumb{position:relative;width:6.6rem;height:4.2rem;padding:0;border:1px solid var(--line);background:#EDE7DD;cursor:zoom-in;overflow:hidden;flex:none}
+  .thumb img,.thumb video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .thumb:hover{border-color:var(--ink)}
+  .thumb .play{position:absolute;inset:0;margin:auto;width:1.6rem;height:1.6rem;border-radius:50%;background:rgb(21 18 14 / .78)}
+  .thumb .play::after{content:'';position:absolute;left:.6rem;top:.45rem;border-left:.55rem solid #fff;border-top:.35rem solid transparent;border-bottom:.35rem solid transparent}
+  .lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,1200px);max-height:92vh}
+  .lightbox::backdrop{background:rgb(21 18 14 / .82)}
+  .lightbox figure{margin:0;display:flex;flex-direction:column;gap:.6rem}
+  .lightbox img,.lightbox video{display:block;max-width:min(92vw,1200px);max-height:80vh;width:auto;height:auto;background:#000}
+  .lightbox figcaption{display:flex;align-items:center;gap:1rem;color:#fff;font-size:.9rem}
+  .lightbox figcaption span{margin-right:auto}
+  .lightbox button{font:600 .9rem var(--sans);color:#fff;background:transparent;border:1px solid rgb(255 255 255 / .5);padding:.35rem .7rem;cursor:pointer}
   .links{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;font-size:.95rem;font-weight:500;margin-top:1.3rem}
   .links a{color:var(--ink);text-underline-offset:3px} .links a.pri{font-weight:600}
   .btn{display:inline-flex;align-items:center;background:var(--ink);color:#fff !important;text-decoration:none;padding:.62rem 1rem;border-radius:6px;font-weight:600;font-size:.92rem}
@@ -100,7 +113,11 @@
   .contact dt{color:var(--muted)} .contact dd{margin:0} .contact a{color:var(--ink);text-underline-offset:3px}
   .mail{font-size:.9rem;color:var(--muted);margin-top:.8rem;user-select:all}
   .others{margin:1.4rem 0 0;font-size:.88rem;color:var(--muted)}
-  .stepnav{display:none}
+  .stepnav{display:flex;align-items:center;gap:.45rem;margin-left:auto}
+  .stepnav button{font:600 .95rem var(--sans);width:1.9rem;height:1.9rem;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+  .stepnav button:hover{border-color:var(--ink)}
+  .stepnav .count{font:600 .82rem var(--sans);color:var(--ink);min-width:2.4rem;text-align:center;font-variant-numeric:tabular-nums}
+  .meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 
   .index{position:relative;display:flex;flex-wrap:wrap;gap:.2rem 1rem;padding-top:.9rem;border-top:1px solid var(--line);font-size:.9rem}
   .index .progress{position:absolute;top:-1px;left:0;height:2px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .2s linear}
@@ -117,6 +134,23 @@
   .tile-shot{flex:1;min-height:0}
   #tiles.caps{background:var(--panel)}
   #tiles.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:var(--stage,10rem) auto auto auto auto auto;align-content:start;gap:0 2rem;padding:3.6rem 2.2rem 0;background:transparent;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-snap-type:y mandatory;scroll-padding-top:3.6rem}
+  html.gal-mode, html.gal-mode body{overflow:hidden}
+  #tiles.gal .gcard{transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i, 0) * 70ms)}
+  html.intro #tiles.gal .gcard{opacity:0;transform:translateY(16px)}
+  html.intro #tiles.gal .g-head{opacity:0}
+  #tiles.gal .g-head{transition:opacity .4s ease}
+  html.intro #v-hero h1, html.intro #v-hero .lead, html.intro #v-hero .kpis{animation:gup .7s cubic-bezier(.2,.7,.2,1) both}
+  html.intro #v-hero .lead{animation-delay:.15s} html.intro #v-hero .kpis{animation-delay:.3s}
+  @keyframes gup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .g-intro{position:fixed;z-index:6;top:0;right:0;bottom:0;left:var(--panel-w);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;background:var(--panel);transition:opacity .45s ease}
+  .g-intro.out{opacity:0;pointer-events:none}
+  .g-intro-mark{display:flex;gap:.45rem;align-items:flex-end;height:2.2rem}
+  .g-intro-mark i{display:block;width:1.9rem;height:100%;background:var(--ink);transform-origin:bottom;animation:gbar 1.2s cubic-bezier(.6,0,.3,1) infinite}
+  .g-intro-mark i:nth-child(2){animation-delay:.15s;background:var(--accent)} .g-intro-mark i:nth-child(3){animation-delay:.3s}
+  @keyframes gbar{0%{transform:scaleY(.15)}45%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+  .g-intro-msg{font-size:.9rem;color:var(--muted);letter-spacing:.01em}
+  html.gal-mode #panel.at-hero .start{display:none} html.gal-mode #panel:not(.at-hero) .start{display:flex} html.gal-mode .index{display:none} html.gal-mode #panel:not(.at-hero) .start>span{display:none}
+  html.gal-mode #panel.at-end .start>span{display:none}
   .g-head{position:absolute;top:1.4rem;left:2.2rem;display:flex;align-items:baseline;gap:.6rem;margin:0;font-size:.95rem;font-weight:600;color:var(--ink)} .g-head span{color:var(--muted);font-weight:500}
   .gcard{scroll-snap-align:start;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;align-content:start}   /* los renglones se alinean entre las tarjetas de una fila */
   .gcard h3{margin:.9rem 0 0;font-size:1.4rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
@@ -134,6 +168,11 @@
   .g-stage>*{transition:opacity .3s ease}
   .g-stage.live{background:transparent !important;filter:none !important;outline:1px solid var(--line);outline-offset:-1px}
   .g-stage.live>*{opacity:0}
+  .g-stage.live>.g-story{opacity:1}
+  .g-story{position:absolute;left:.8rem;bottom:.8rem;max-width:calc(100% - 1.6rem);display:flex;gap:.55rem;align-items:baseline;background:var(--panel);color:var(--ink);font:500 .84rem/1.35 var(--sans);padding:.4rem .65rem;animation:gstory .35s ease both}
+  .g-story b{font-weight:700;color:var(--accent);flex:none}
+  .g-story[data-phase="s"] b{color:#2F6F4E}
+  @keyframes gstory{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .g-proyecta .g-stage{background:#121212;color:#fff} .g-proyecta .g-tag{color:#3FB8AF}
   .g-screens{display:flex;gap:.5rem;align-self:flex-end;width:100%}
   .g-screens i{flex:1;font:600 .62rem var(--sans);font-style:normal;color:#fff;background:#000;border:1px solid #2C2C2C;border-bottom:3px solid #1F8A82;padding:1.1rem .4rem;text-align:center;text-transform:uppercase;letter-spacing:.06em}
@@ -261,9 +300,11 @@
 <nav id="tiles" aria-label="Proyectos"></nav>
 
 <main id="track" aria-hidden="true"></main>
+<dialog class="lightbox" id="lightbox" aria-label="Captura ampliada"><figure><div class="lb-media"></div><figcaption><span class="lb-cap"></span><button type="button" data-lb="-1" aria-label="Anterior">‹</button><button type="button" data-lb="1" aria-label="Siguiente">›</button><button type="button" data-lb="x">Cerrar</button></figcaption></figure></dialog>
 
 <script>
 /* =================== contenido y navegación (no dependen del 3D) =================== */
+const GAL_MODE = new URLSearchParams(location.search).get('portada') === 'galeria';
 const PROJECTS = [
   { key: 'proyecta', pc: 'Proyectar dependía de una sola persona, atada a la computadora del proyector.', sc: 'Cada operador controla todas las pantallas de su sala desde el celular.', thumb: '/images/projects/urban-proyecta.png', what: 'Sistema de proyección para servicios en vivo', fig: ['3', 'operadores en producción'],
     trail: [['Investigación', 'Relevé cómo se proyectaba en un servicio real y dónde se trababa.'], ['Diseño', 'Panel de operador con canciones, placas y vista previa de lo que sale en pantalla.'], ['Desarrollo', 'Next.js, Express, Prisma y PostgreSQL; Socket.IO con salas aisladas.'], ['Despliegue', 'Frontend y backend en Vercel; el backend se empaqueta con Docker.'], ['En uso', 'Desde mayo de 2026, con tres operadores.']], d: 0, name: 'Urban Proyecta', kind: 'Producto en uso', year: 2026,
@@ -283,15 +324,6 @@ const PROJECTS = [
     who: 'Diseñé el producto, el modelo de datos y la transposición de acordes. Antes de cada versión hago una ronda de pruebas de punta a punta.',
     stack: 'Next.js, Drizzle, PostgreSQL, Web Push',
     links: [['Leer el caso', '/projects/urban-songbook', 1]] },
-  { key: 'factura', pc: 'Un reintento podía emitir dos veces la misma factura.', sc: 'Cada pedido se verifica antes de enviarse a AFIP, y la base de datos bloquea los duplicados.', thumb: '/prototipo/img/arca-swagger.jpg', what: 'API de facturación electrónica', fig: ['0', 'facturas duplicadas'],
-    trail: [['Investigación', 'Estudié los servicios WSAA y WSFEv1 de AFIP y sus reglas de numeración.'], ['Diseño', 'Flujo pedido, cola, control de duplicados, AFIP y CAE, con registro de cada llamada.'], ['Desarrollo', 'NestJS, BullMQ, Redis y PostgreSQL.'], ['Calidad', 'Pruebas automatizadas de numeración, mapeo e integración con AFIP, más una prueba de seguridad.'], ['Despliegue', 'Docker Compose con AFIP y la empresa simulados; demo pública con Swagger.']], d: 2, name: 'Facturación electrónica ARCA', kind: 'Backend', year: 2026,
-    h: 'Un reintento podía facturar dos veces la misma venta.',
-    result: 'Un pedido, una factura, siempre. Cada factura se rastrea hasta la autorización de AFIP.',
-    p: 'Si el sistema se corta a mitad de un lote y vuelve a intentar, la misma venta puede facturarse dos veces. Con AFIP eso es serio: la numeración no admite duplicados ni huecos.',
-    s: 'Antes de pedirle la factura a AFIP, el sistema verifica si ese pedido ya se facturó y frena los reintentos. Como segunda red, la base de datos rechaza cualquier factura repetida.',
-    who: 'Estudié los servicios de AFIP, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
-    stack: 'NestJS, BullMQ, Redis, PostgreSQL',
-    links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
   { key: 'aldaba', pc: 'Crear un recordatorio obligaba a soltar todo y escribir en el teléfono.', sc: 'Se le pide en voz alta y responde con voz y subtítulos.', thumb: '/prototipo/img/aldaba-pantalla.jpg', what: 'Asistente de voz para Android', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
     h: 'Resolver lo cotidiano en el celular obliga a dejar lo que estás haciendo y teclear.',
     result: 'Instalada en mi celular personal desde noviembre de 2026; sus servicios propios corren en la nube.',
@@ -318,6 +350,15 @@ const PROJECTS = [
     who: 'Proyecto final del curso de UX/UI de Talento Tech: investigación, diseño y prototipo.',
     stack: 'Figma, entrevistas, prototipado',
     links: [['Ver la presentación', 'https://docs.google.com/presentation/d/1por20vgzmDIxu-0HylNDiSlD3v0UgIRO/edit', 1], ['Leer el caso', '/projects/ux-citas-seguras']] },
+  { key: 'factura', pc: 'Un reintento podía emitir dos veces la misma factura.', sc: 'Cada pedido se verifica antes de enviarse a AFIP, y la base de datos bloquea los duplicados.', thumb: '/prototipo/img/arca-swagger.jpg', what: 'API de facturación electrónica', fig: ['0', 'facturas duplicadas'],
+    trail: [['Investigación', 'Estudié los servicios WSAA y WSFEv1 de AFIP y sus reglas de numeración.'], ['Diseño', 'Flujo pedido, cola, control de duplicados, AFIP y CAE, con registro de cada llamada.'], ['Desarrollo', 'NestJS, BullMQ, Redis y PostgreSQL.'], ['Calidad', 'Pruebas automatizadas de numeración, mapeo e integración con AFIP, más una prueba de seguridad.'], ['Despliegue', 'Docker Compose con AFIP y la empresa simulados; demo pública con Swagger.']], d: 2, name: 'Facturación electrónica ARCA', kind: 'Backend', year: 2026,
+    h: 'Un reintento podía facturar dos veces la misma venta.',
+    result: 'Un pedido, una factura, siempre. Cada factura se rastrea hasta la autorización de AFIP.',
+    p: 'Si el sistema se corta a mitad de un lote y vuelve a intentar, la misma venta puede facturarse dos veces. Con AFIP eso es serio: la numeración no admite duplicados ni huecos.',
+    s: 'Antes de pedirle la factura a AFIP, el sistema verifica si ese pedido ya se facturó y frena los reintentos. Como segunda red, la base de datos rechaza cualquier factura repetida.',
+    who: 'Estudié los servicios de AFIP, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
+    stack: 'NestJS, BullMQ, Redis, PostgreSQL',
+    links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
   { key: 'boda', pc: 'Los invitados necesitaban confirmar en un minuto, desde el celular.', sc: 'Información, galería y confirmación en una web pensada primero para el celular.', thumb: '/images/falsaboda.png', what: 'Sitio de evento con confirmación de asistencia', fig: ['2', 'semanas de diseño a publicación'],
     trail: [['Diseño', 'Sitio pensado primero para el celular.'], ['Desarrollo', 'Next.js, Tailwind CSS y Framer Motion, con confirmación de asistencia.'], ['Despliegue', 'Publicado con dominio propio.']], d: 6, name: 'Falsa Boda', kind: 'Sitio de evento', year: 2024,
     h: 'Los invitados necesitaban confirmar asistencia en un minuto, desde el celular.',
@@ -341,27 +382,44 @@ const N = PROJECTS.length;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const stage = document.getElementById('stage'), contactView = document.getElementById('v-contact'), indexNav = document.getElementById('index'), track = document.getElementById('track');
+const MEDIA = {
+  proyecta: [['v', '/videos/urban-proyecta.mp4', 'Demostración de Urban Proyecta'], ['i', '/images/projects/urban-proyecta.png', 'Panel del operador']],
+  songbook: [['v', '/videos/urban-songbook.mp4', 'Demostración de Urban Songbook'], ['i', '/images/projects/urban-songbook.png', 'Pantallas del celular'], ['i', '/prototipo/img/songbook-atril.jpg', 'Vista del atril']],
+  factura: [['v', '/videos/facturacion-arca.mp4', 'Demostración de la API'], ['i', '/prototipo/img/arca-swagger.jpg', 'Documentación de la API']],
+  aldaba: [['i', '/prototipo/img/aldaba-pantalla.jpg', 'Pantalla de reposo']],
+  tribux: [['i', '/prototipo/img/tribux.jpg', 'Pantallas de la app']],
+  citas: [['i', '/images/projects/ux-citas-seguras.jpg', 'Análisis comparativo']],
+  boda: [['i', '/images/falsaboda.png', 'El sitio del evento']],
+  subs: [['v', '/videos/subtitulos-en-vivo.mp4', 'Demostración de Subtítulos en vivo'], ['i', '/prototipo/img/subs-pantalla.jpg', 'Transmisión con subtítulos']]
+};
 PROJECTS.forEach((P, i) => {
   const v = document.createElement('section');
   v.className = 'view proj'; v.id = 'v-' + P.key; v.dataset.mode = 's'; v.setAttribute('aria-label', P.name);
   v.innerHTML = `
     <p class="meta"><b>${esc(P.name)}</b><span>${esc(P.kind)}, ${P.year}</span>
-      <span class="stepnav"><button type="button" data-nav="-1" aria-label="Proyecto anterior">‹</button><button type="button" data-nav="1" aria-label="Proyecto siguiente">›</button></span></p>
+      <span class="stepnav"><button type="button" data-nav="-1" aria-label="Proyecto anterior">‹</button><span class="count" aria-label="Proyecto ${i + 1} de ${PROJECTS.length}">${i + 1}/${PROJECTS.length}</span><button type="button" data-nav="1" aria-label="Proyecto siguiente">›</button></span></p>
     <h2>${esc(P.h)}</h2>
     <p class="fig"><strong>${esc(P.fig[0])}</strong><span>${esc(P.fig[1])}</span></p>
     <p class="result">${esc(P.result)}</p>
-    <div class="switch" role="group" aria-label="Ver el problema o la solución"><button type="button" class="p" data-i="${i}" data-m="p" aria-pressed="false">Problema</button><button type="button" class="s" data-i="${i}" data-m="s" aria-pressed="true">Solución</button><button type="button" class="next" data-sol="${i}">Bajá para ver la solución ↓</button></div>
+    <div class="switch" role="group" aria-label="Ver el problema o la solución"><button type="button" class="p" data-i="${i}" data-m="p" aria-pressed="false">Problema</button><button type="button" class="s" data-i="${i}" data-m="s" aria-pressed="true">Solución</button><button type="button" class="next" data-sol="${i}">${GAL_MODE ? 'Ver la solución →' : 'Bajá para ver la solución ↓'}</button></div>
     <p class="say" data-say></p>
+    <div class="media" aria-label="Capturas y videos">${(MEDIA[P.key] || []).map(([t, src, alt], j) => `<button type="button" class="thumb" data-media="${P.key}" data-j="${j}" aria-label="Ampliar: ${esc(alt)}">${t === 'v' ? `<video src="${src}#t=2" muted preload="metadata" playsinline></video><span class="play" aria-hidden="true"></span>` : `<img src="${src}" alt="" loading="lazy">`}</button>`).join('')}</div>
     <dl class="trail" aria-label="Qué hice en cada etapa">${P.trail.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>
     <div class="links">${P.links.map(([t, h, pri]) => `<a ${pri ? 'class="btn"' : ''} href="${h}">${esc(t)}</a>`).join('')}</div>`;
   stage.insertBefore(v, contactView);
   const a = document.createElement('a'); a.href = '#p' + i; a.textContent = P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA'); a.dataset.i = i; indexNav.appendChild(a);
 });
+if (new URLSearchParams(location.search).get('portada') === 'galeria') track.style.display = 'none';
 track.innerHTML = '<section class="first" id="inicio"></section>' + PROJECTS.map((_, i) => `<section class="duo" id="p${i}"><i></i></section>`).join('') + '<section id="contacto"></section>';
 const stops = [...track.querySelectorAll('section')];
 
 // estado compartido con la escena 3D
-const GAL_MODE = new URLSearchParams(location.search).get('portada') === 'galeria';
+if (GAL_MODE) document.documentElement.classList.add('gal-mode');
+// entrada: solo la primera vez en la sesión y sin movimiento reducido
+let INTRO = false;
+try { INTRO = GAL_MODE && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('pf-intro'); if (INTRO) sessionStorage.setItem('pf-intro', '1'); } catch (e) { INTRO = GAL_MODE; }
+if (new URLSearchParams(location.search).has('intro')) INTRO = GAL_MODE;
+if (INTRO) document.documentElement.classList.add('intro');
 const PF = window.PF = { stop: 0, frac: 0, k: -1, mode: 's', N, PROJECTS };
 const touched = new Set();
 function setMode(i, m, user) {
@@ -373,7 +431,35 @@ function setMode(i, m, user) {
   if (PF.k === i) PF.mode = m;
 }
 PROJECTS.forEach((_, i) => setMode(i, 's'));
+// galería: Contacto se muestra en el mismo panel, sin desplazar la página
+function showPanelView(id) {
+  views.forEach(v => v.classList.toggle('on', v.id === id));
+  document.getElementById('panel').classList.toggle('at-hero', id === 'v-hero');
+  document.getElementById('panel').classList.toggle('at-end', id === 'v-contact');
+  document.querySelector('#start .go').firstChild.textContent = 'Volver ';
+  document.querySelector('#start .go span').textContent = '←';
+}
+const lb = document.getElementById('lightbox'); let lbKey = '', lbJ = 0;
+function openMedia(key, j) {
+  const list = MEDIA[key]; lbKey = key; lbJ = (j + list.length) % list.length;
+  const [t, src, alt] = list[lbJ];
+  lb.querySelector('.lb-media').innerHTML = t === 'v' ? `<video src="${src}" controls autoplay playsinline></video>` : `<img src="${src}" alt="${esc(alt)}">`;
+  lb.querySelector('.lb-cap').textContent = alt + (list.length > 1 ? `  ${lbJ + 1}/${list.length}` : '');
+  lb.querySelectorAll('[data-lb="-1"],[data-lb="1"]').forEach(b => b.hidden = list.length < 2);
+  if (!lb.open) lb.showModal();
+}
+lb.addEventListener('close', () => { lb.querySelector('.lb-media').innerHTML = ''; });
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 document.addEventListener('click', e => {
+  const th = e.target.closest('[data-media]'); if (th) { openMedia(th.dataset.media, +th.dataset.j); return; }
+  const lbb = e.target.closest('[data-lb]'); if (lbb) { if (lbb.dataset.lb === 'x') lb.close(); else openMedia(lbKey, lbJ + +lbb.dataset.lb); return; }
+  if (GAL_MODE) {
+    const c = e.target.closest('a[href="#contacto"]'); if (c) { e.preventDefault(); showPanelView('v-contact'); return; }
+    const back = e.target.closest('#start .go'); if (back) { e.preventDefault(); if (document.getElementById('v-contact').classList.contains('on') && galStop === 0) showPanelView('v-hero'); else { galStop = 0; lastStop = -1; onScroll(); } return; }
+    const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); galStop = +op.dataset.open + 1; onScroll(); return; }
+    const nv = e.target.closest('[data-nav]'); if (nv) { galStop = Math.max(1, Math.min(N, galStop + +nv.dataset.nav)); onScroll(); return; }
+    const sl = e.target.closest('[data-sol]'); if (sl) { setMode(+sl.dataset.sol, 's', true); return; }
+  }
   const sol = e.target.closest('[data-sol]'); if (sol) { stops[+sol.dataset.sol + 1].querySelector('i').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); return; }
   const b = e.target.closest('.switch button'); if (b) { setMode(+b.dataset.i, b.dataset.m, true); return; }
   const n = e.target.closest('[data-nav]'); if (n) { const t = Math.max(0, Math.min(N + 1, PF.stop + +n.dataset.nav)); stops[t].scrollIntoView(); }
@@ -393,13 +479,13 @@ function phaseOf(k) { const el = stops[k + 1], [a0, a1] = holdOf(el); return scr
 let lastPhase = '';
 const views = [...stage.querySelectorAll('.view')], idx = [...indexNav.querySelectorAll('a')];
 const progress = document.createElement('span'); progress.className = 'progress'; progress.setAttribute('aria-hidden', 'true'); indexNav.prepend(progress);
-let lastStop = -1;
+let lastStop = -1, galStop = 0;
 function onScroll() {
-  const s = stepFromScroll(); const stop = Math.round(s);
+  const s = GAL_MODE ? galStop : stepFromScroll(); const stop = Math.round(s);
   PF.frac = s; PF.stop = stop;
   indexNav.style.setProperty('--p', Math.min(1, s / (N + 1)).toFixed(3));
   if (stop === lastStop) {
-    if (PF.k >= 0) { const ph = phaseOf(PF.k); if (ph !== lastPhase) { lastPhase = ph; setMode(PF.k, ph); } }
+    if (PF.k >= 0 && !GAL_MODE) { const ph = phaseOf(PF.k); if (ph !== lastPhase) { lastPhase = ph; setMode(PF.k, ph); } }
     return;
   }
   lastStop = stop;
@@ -408,12 +494,12 @@ function onScroll() {
   views.forEach(v => v.classList.toggle('on', v.id === id));
   document.getElementById('panel').classList.toggle('at-hero', id === 'v-hero');
   document.getElementById('panel').classList.toggle('at-end', id === 'v-contact');
-  document.querySelector('#start .go').firstChild.textContent = id === 'v-contact' ? 'Volver a los proyectos ' : (GAL_MODE ? 'Ver el recorrido en 3D ' : 'Recorrer los proyectos ');
-  document.querySelector('#start .go span').textContent = id === 'v-contact' ? '↑' : '↓';
+  document.querySelector('#start .go').firstChild.textContent = GAL_MODE ? 'Volver a la galería ' : id === 'v-contact' ? 'Volver a los proyectos ' : 'Recorrer los proyectos ';
+  document.querySelector('#start .go span').textContent = GAL_MODE ? '←' : id === 'v-contact' ? '↑' : '↓';
   idx.forEach(a => { const i = +a.dataset.i; a.classList.toggle('on', i === k); a.classList.toggle('done', k >= 0 ? i < k : stop > N); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   if (k >= 0) {
     // el paso del problema a la solución lo decide el scroll, no un temporizador
-    lastPhase = phaseOf(k); setMode(k, lastPhase);
+    lastPhase = GAL_MODE ? 'p' : phaseOf(k); setMode(k, lastPhase);
   }
   fitView(document.getElementById(id));
 }
@@ -585,7 +671,7 @@ function plinth(w, d, title, floor) {
   const top = rbox(w - 0.3, 0.06, d - 0.3, floor || M.warm, 0.03); top.position.y = 0.53; g.add(top);
   const tex = canvasTex(1024, 64, (x, W, H) => { x.fillStyle = PAL.plinth; x.fillRect(0, 0, W, H); x.fillStyle = TEMA === 'claro' || TEMA === 'arcilla' ? '#4B5158' : '#AFC0D8'; x.font = '600 30px system-ui,sans-serif'; x.textBaseline = 'middle'; x.fillText(title, 28, H / 2); });
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.4, w * 0.4 / 16), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
-  plate.position.set(-w * 0.28, 0.25, d / 2 + 0.006); g.add(plate);
+  // (el texto del zócalo se quitó: la cámara nunca lo mostraba entero)
   return g;
 }
 function screenTex(lines, { dark = true, size = 52 } = {}) {
@@ -1202,6 +1288,17 @@ const STAGE = {
 };
 const tilesEl = document.getElementById('tiles'), vignetteEl = document.getElementById('vignette') || document.createElement('div');
 if (CAPS || GAL) { tilesEl.classList.add(GAL ? 'gal' : 'caps'); document.body.classList.add('caps-mode'); }
+if (GAL) {
+  tilesEl.querySelectorAll('.gcard').forEach((c, i) => c.style.setProperty('--i', i));
+  if (document.documentElement.classList.contains('intro')) {
+    const ov = document.createElement('div'); ov.className = 'g-intro'; ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML = '<span class="g-intro-mark"><i></i><i></i><i></i></span><span class="g-intro-msg">Armando las maquetas</span>';
+    document.body.appendChild(ov);
+    const msgs = ['Armando las maquetas', 'Ordenando los proyectos', 'Listo'], el = ov.querySelector('.g-intro-msg');
+    setTimeout(() => el.textContent = msgs[1], 600); setTimeout(() => el.textContent = msgs[2], 1200);
+    setTimeout(() => { document.documentElement.classList.remove('intro'); ov.classList.add('out'); setTimeout(() => ov.remove(), 500); }, 1600);
+  }
+}
 if (GAL) { tilesEl.setAttribute('aria-label', 'Galería de proyectos'); tilesEl.insertAdjacentHTML('afterbegin', '<h2 class="g-head">Proyectos <span>' + PF.PROJECTS.length + '</span></h2>'); }
 if (!GAL) document.querySelector('#start .go').firstChild.textContent = 'Recorrer los proyectos ';
 PF.PROJECTS.forEach((P, i) => {
@@ -1210,7 +1307,7 @@ PF.PROJECTS.forEach((P, i) => {
     art.innerHTML = '<div class="g-stage" aria-hidden="true">' + STAGE[P.key] + '</div>'
       + '<h3>' + P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA') + '</h3><p class="g-what">' + P.what + '</p>'
       + '<dl class="g-ps"><dt>Problema</dt><dd>' + P.pc + '</dd><dt>Solución</dt><dd>' + P.sc + '</dd></dl>'
-      + '<p class="g-act"><a href="#p' + i + '" aria-label="Ver más sobre ' + P.name + '">Ver más <span aria-hidden="true">→</span></a></p>';
+      + '<p class="g-act"><a href="#p' + i + '" data-open="' + i + '" aria-label="Ver más sobre ' + P.name + '">Ver más <span aria-hidden="true">→</span></a></p>';
     tilesEl.appendChild(art); return;
   }
   const a = document.createElement('a'); a.className = 'tile'; a.href = '#p' + i;
@@ -1231,8 +1328,8 @@ function layoutGal() {   // dos filas exactas por pantalla: el escenario toma lo
 }
 if (GAL) {
   tilesEl.querySelectorAll('.gcard').forEach((c, i) => {
-    const on = () => { if (isStacked() || reduce) return; galHover = i; galT = 0; galStages.forEach((s, j) => s.classList.toggle('live', j === i)); };
-    const off = () => { if (galHover === i) { galHover = -1; galStages[i].classList.remove('live'); } };
+    const on = () => { if (isStacked() || reduce) return; galHover = i; galT = performance.now(); galStages.forEach((s, j) => s.classList.toggle('live', j === i)); };
+    const off = () => { if (galHover === i) { galHover = -1; galStages[i].classList.remove('live'); const cp = galStages[i].querySelector('.g-story'); if (cp) cp.remove(); D[dIndex(i)].setMode('s'); } };
     c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off);
     c.addEventListener('focusin', on); c.addEventListener('focusout', off);
   });
@@ -1240,16 +1337,42 @@ if (GAL) {
   document.fonts && document.fonts.ready.then(layoutGal);
   setTimeout(layoutGal, 300);
 }
-function renderGal(i, spin) {   // dibuja la maqueta dentro del escenario de la tarjeta
+// el relato: primero el problema con un acercamiento lento, después la cámara viaja a la solución
+const STORY_P = 2.6, STORY_T = 1.4;
+function storyLabel(di, m) {
+  const o = labels.find(l => l.userData.proj === di && l.userData.mode === m && /warn|good/.test(l.element.className)) || labels.find(l => l.userData.proj === di && l.userData.mode === m);
+  return o ? o.element.textContent : '';
+}
+function storyStep(i, t, dt) {
+  const di = dIndex(i), d = D[di], P = PF.PROJECTS[i], st = galStages[i];
+  const phase = t < STORY_P + STORY_T * 0.5 ? 'p' : 's';
+  d.setMode(phase); d.update(dt);
+  let cap = st.querySelector('.g-story');
+  if (!cap) { cap = document.createElement('span'); cap.className = 'g-story'; st.appendChild(cap); }
+  if (cap.dataset.phase !== phase) {
+    cap.dataset.phase = phase;
+    cap.innerHTML = '<b>' + (phase === 'p' ? 'Antes' : 'Ahora') + '</b>' + (storyLabel(di, phase) || (phase === 'p' ? P.pc : P.sc));
+  }
+  const e0 = Math.min(1, Math.max(0, (t - STORY_P) / STORY_T)), e = e0 * e0 * (3 - 2 * e0);
+  const A = d.shots.p, B = d.shots.s;
+  const look = V3(...A.look).lerp(V3(...B.look), e).add(d.G.position);
+  const dir = V3(...A.dir).normalize().lerp(V3(...B.dir).normalize(), e).normalize();
+  const push = t < STORY_P ? 1.12 - 0.12 * (t / STORY_P) : 1;              // acercamiento lento en el problema
+  const orbit = t > STORY_P + STORY_T ? Math.sin((t - STORY_P - STORY_T) * 0.5) * 0.28 : 0;   // giro suave en la solución
+  dir.applyAxisAngle(V3(0, 1, 0), orbit);
+  renderGal(i, 0, { look, dir, zoom: THREE.MathUtils.lerp(A.zoom, B.zoom, e) * push });
+}
+function renderGal(i, spin, cam) {   // dibuja la maqueta dentro del escenario de la tarjeta
   const H = innerHeight, r = galStages[i].getBoundingClientRect(), d = D[dIndex(i)];
   const oc = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha(), oMat = ground.material, oBg = scene.background, oFog = scene.fog.color.clone();
   renderer.setClearColor(PANEL_BG, 1); renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, H); renderer.clear();
   if (r.bottom > 0 && r.top < H && r.width > 4) {
     ground.material = studioMat; scene.background = STUDIO_BG; scene.fog.color.copy(STUDIO_BG);
     D.forEach(x => x.G.visible = x === d);
-    const tanV = Math.tan(THREE.MathUtils.degToRad(tileCam.fov / 2)), sh = d.shots.s, look = V3(...sh.look).add(d.G.position), asp = r.width / r.height;
-    const dir = V3(...sh.dir).normalize().applyAxisAngle(V3(0, 1, 0), spin);
-    const dist = sh.zoom * Math.max(16.5 / (2 * tanV * asp), 16.5 * 0.5 / (2 * tanV)) * 1.1;
+    const tanV = Math.tan(THREE.MathUtils.degToRad(tileCam.fov / 2)), sh = d.shots.s, asp = r.width / r.height;
+    const look = cam ? cam.look : V3(...sh.look).add(d.G.position);
+    const dir = cam ? cam.dir : V3(...sh.dir).normalize().applyAxisAngle(V3(0, 1, 0), spin);
+    const dist = (cam ? cam.zoom : sh.zoom) * Math.max(16.5 / (2 * tanV * asp), 16.5 * 0.5 / (2 * tanV)) * 1.1;
     tileCam.aspect = asp; tileCam.clearViewOffset(); tileCam.updateProjectionMatrix();
     tileCam.position.copy(look).addScaledVector(dir, dist); tileCam.lookAt(look);
     scene.fog.near = dist * 2.2; scene.fog.far = dist * 4.5;
@@ -1323,7 +1446,7 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.05); time += dt;
   if (!LOW && !new URLSearchParams(location.search).has('alta') && probe.n < 45) { probe.n++; probe.t += clock.elapsedTime ? dt : 0; if (probe.n === 45 && probe.t / 45 > 0.045) { LOW = true; renderer.shadowMap.enabled = false; renderer.setPixelRatio(1); buildComposer(); } }
   const k = PF.k, dk = k >= 0 ? dIndex(k) : -1, mode = k >= 0 ? PF.mode : 's', overview = k < 0;
-  D.forEach((d, i) => d.setMode(i === dk ? mode : overview || PF.PROJECTS.findIndex(p => p.d === i) < k ? 's' : 'p'));
+  D.forEach((d, i) => { if (GAL && galHover >= 0 && i === dIndex(galHover)) return; d.setMode(i === dk ? mode : overview || PF.PROJECTS.findIndex(p => p.d === i) < k ? 's' : 'p'); });
   if (!reduce && dk >= 0) D[dk].update(dt);
   for (const o of labels) o.visible = o.userData.proj === dk && (!o.userData.mode || o.userData.mode === mode);
   const gridOn = PF.frac < 0.5 || PF.frac > PF.N + 0.5;
@@ -1336,7 +1459,7 @@ function frame() {
   if (gridOn) {
     if (GAL) {   // galería: el 3D solo aparece en la tarjeta bajo el mouse
       if (gridDirty) { gridDirty = false; layoutTiles(); layoutGal(); clearToPanel(); }
-      if (galHover >= 0) { galT += dt; D[dIndex(galHover)].update(dt); renderGal(galHover, Math.sin(galT * 0.9) * 0.32); galWas = true; }
+      if (galHover >= 0) { storyStep(galHover, (performance.now() - galT) / 1000, dt); galWas = true; }   // tiempo real: el relato dura lo mismo aunque haya pocos cuadros
       else if (galWas) { clearToPanel(); galWas = false; }
       return;
     }
