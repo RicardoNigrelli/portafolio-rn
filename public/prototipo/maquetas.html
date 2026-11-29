@@ -59,7 +59,7 @@
   .start .go span{color:var(--accent);font-size:1.25rem;transition:transform .25s ease}
   .start .go:hover span, .start .go:focus-visible span{transform:translateY(3px)}
   .start .go:hover{color:var(--accent)}
-  .start .go:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  .start .go:focus{outline:none} .start .go:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
   #panel:not(.at-hero) .start, #panel.at-hero .index{display:none} #panel.at-end .start>span{display:none}
   .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 1.6rem;margin:2.4rem 0 0;max-width:30rem}
   .kpis div{border-top:1px solid var(--line);padding-top:.7rem}
@@ -82,7 +82,7 @@
   .meta{font-size:.8rem;color:var(--muted);margin:0 0 .9rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
   .meta b{color:var(--ink);font-weight:600}
   .meta .count{font-variant-numeric:tabular-nums}
-  .proj h2{font-size:clamp(1.7rem, 5.8cqi, 2.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:0 0 2.25rem;text-wrap:balance;max-width:15ch;margin-bottom:1rem}
+  .proj h2{font-size:clamp(1.7rem, 5.8cqi, 2.3rem);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:0 0 2.25rem;text-wrap:pretty;max-width:24ch;margin-bottom:1rem}
   .fig{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .4rem;color:var(--ink)}
   .fig strong{font-size:2.4rem;line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}
   .fig span{font-size:1rem;font-weight:500}
@@ -114,6 +114,7 @@
   .lightbox figcaption span{margin-right:auto}
   .lightbox button{font:600 .9rem var(--sans);color:#fff;background:transparent;border:1px solid rgb(255 255 255 / .5);padding:.35rem .7rem;cursor:pointer}
   .proj>*{order:2} .proj>.meta,.proj>h2,.proj>.fig,.proj>.result{order:0} .proj>.links{order:1;margin:.2rem 0 .9rem}   /* las acciones siempre a la vista */
+  .nolink{font-size:.88rem;color:var(--muted);padding:.62rem 0}
   .links{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:.6rem 1.2rem;font-size:.95rem;font-weight:500;margin-top:1.3rem}
   .links a{color:var(--ink);text-underline-offset:3px} .links a.pri{font-weight:600}
   .btn{display:inline-flex;align-items:center;background:var(--ink);color:#fff !important;text-decoration:none;padding:.62rem 1rem;border-radius:6px;font-weight:600;font-size:.92rem}
@@ -369,8 +370,8 @@ const PROJECTS = [
     trail: [['Investigación', 'Relevé cómo se proyectaba en un servicio real y dónde se trababa.'], ['Diseño', 'Panel de operador con canciones, placas y vista previa de lo que sale en pantalla.'], ['Desarrollo', 'Next.js, Express, Prisma y PostgreSQL; Socket.IO con salas aisladas.'], ['Despliegue', 'Demo pública con el frontend en Vercel y el backend como contenedor Docker, con su base PostgreSQL incluida.'], ['En uso', 'Desde mayo de 2026, con tres operadores.']], d: 0, name: 'Urban Proyecta', kind: 'Producto en uso', year: 2026,
     h: 'Proyectar un servicio en vivo dependía de una sola persona.',
     result: 'En uso desde mayo de 2026. La proyección ya no depende de una sola persona ni de una sola computadora.',
-    p: 'Una persona quedaba atada a la computadora del proyector, pasando las letras una por una. Si se trababa, lo notaba toda la sala, y no era posible proyectar en dos salas a la vez.',
-    s: 'Separé el control de la pantalla: el operador maneja todo desde el celular o una tablet, y todas las pantallas de la sala cambian al mismo tiempo. Cada sala tiene su propio control.',
+    p: 'Todo el servicio dependía de una persona sentada frente a la computadora del proyector, pasando las letras una por una. Si esa computadora se trababa, la sala se quedaba sin letras, y no había forma de proyectar en dos salas a la vez.',
+    s: 'El control se separó de la pantalla: el operador maneja canciones, placas y vista previa desde el celular o una tablet, y todas las pantallas de su sala cambian al mismo tiempo. Cada sala tiene su propio control, aislado de las demás.',
     who: 'Relevé cómo se trabajaba en un servicio real, diseñé el panel y programé todo, incluida la sincronización en tiempo real.',
     stack: 'Next.js, Socket.IO, Express, PostgreSQL',
     links: [['Probar la demo', 'https://urban-proyecta-frontend.vercel.app/dashboard', 1], ['Leer el caso', '/projects/urban-proyecta'], ['Código', 'https://github.com/RicardoNigrelli/live-worship-projection']] },
@@ -378,16 +379,16 @@ const PROJECTS = [
     trail: [['Investigación', 'Relevé cómo coordinaba el equipo por WhatsApp y qué se perdía en el camino.'], ['Diseño', 'Atril, setlists y convocatoria, con permisos para líder, editor y miembro.'], ['Desarrollo', 'Next.js, Drizzle, PostgreSQL en Neon, Web Push y Zod.'], ['Calidad', '29 pruebas automatizadas y una ronda de QA de punta a punta en producción con los tres roles, por versión.'], ['Despliegue', 'Vercel con base serverless en Neon.']], d: 1, name: 'Urban Songbook', kind: 'Producto en uso', year: 2026,
     h: 'El repertorio de la banda se perdía entre mensajes de WhatsApp.',
     result: 'La banda lo usa cada semana, con permisos distintos para líder, editor y miembro.',
-    p: 'Quién toca, qué canciones, en qué tono y con qué letra: todo pasaba por el chat, y cada músico terminaba con su propia versión del repertorio.',
-    s: 'Un cancionero único: el líder arma el setlist y convoca, y cada músico confirma, ve los acordes en su atril y ajusta su capo sin cambiarle el tono a nadie.',
+    p: 'La convocatoria, el setlist, el tono y la letra de cada canción viajaban en mensajes de WhatsApp. Al ensayo, cada músico llegaba con una versión distinta del repertorio.',
+    s: 'El líder arma el setlist y convoca desde la app; cada músico confirma y ve los acordes en su atril. Si necesita capo, lo ajusta en su pantalla sin cambiarle el tono a nadie. Líder, editor y miembro tienen permisos distintos.',
     who: 'Diseñé el producto, el modelo de datos y la transposición de acordes. Antes de cada versión hago una ronda de pruebas de punta a punta.',
     stack: 'Next.js, Drizzle, PostgreSQL, Web Push',
     links: [['Leer el caso', '/projects/urban-songbook', 1]] },
   { key: 'aldaba', pc: 'Para cualquier tarea rápida había que desbloquear, buscar la app y escribir.', sc: 'Un asistente que escucha, responde y anota sin tocar el teléfono.', thumb: '/prototipo/img/aldaba-pantalla.jpg', what: 'Asistente de voz para Android', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
     h: 'Resolver lo cotidiano en el celular obliga a interrumpir lo que se está haciendo.',
     result: 'En uso en mi celular personal, con servicios propios que corren en la nube.',
-    p: 'Crear un recordatorio, poner una alarma o hacer una búsqueda rápida exigía desbloquear el teléfono, buscar la app y escribir, aun con las manos ocupadas.',
-    s: 'Responde con voz y subtítulos: crea avisos, anota tareas y hábitos y busca en internet. Con la computadora encendida, también le encarga trabajos a Claude Code. Los datos personales quedan cifrados en el celular.',
+    p: 'Poner una alarma, anotar una tarea o hacer una búsqueda exigía desbloquear el teléfono, buscar la app y escribir, aun con las manos ocupadas.',
+    s: 'Se activa por voz, incluso sin internet, y responde con voz y subtítulos. Crea avisos, anota tareas y hábitos y busca en internet; con la computadora encendida, también le encarga trabajos a Claude Code. Los datos personales quedan cifrados en el celular.',
     trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
     stack: 'Kotlin, Android, Gemini Live API, Docker',
     links: [] },
@@ -395,8 +396,8 @@ const PROJECTS = [
     trail: [['Investigación', 'Reporte UX, persona y definición del MVP.'], ['Diseño', 'Bocetos a mano, wireframes sobre grilla y pantallas finales en Figma.'], ['Validación', 'Prueba de usabilidad con 5 personas sobre tres tareas, con métricas de eficacia, eficiencia y satisfacción.']], d: 4, name: 'TribuXmusic', kind: 'Diseño UI', year: 2025,
     h: 'La agenda de recitales emergentes está dispersa y es fácil enterarse tarde.',
     result: 'La prueba mostró dos fallas antes de programar: la confirmación de reserva y el detalle del evento.',
-    p: 'Las fechas de las bandas emergentes están repartidas entre sitios, redes y medios sueltos; sin seguirlos a todos, uno se entera tarde.',
-    s: 'Una app que reúne la agenda, la filtra según los gustos de cada persona y conecta a quienes van al mismo recital. El proceso va del reporte UX y los bocetos a mano a las pantallas finales.',
+    p: 'Las fechas de las bandas emergentes se publican en redes, sitios y medios distintos. Sin seguirlos a todos, uno se entera tarde o se pierde el recital.',
+    s: 'Una app que reúne la agenda en un solo lugar, la filtra según los gustos de cada persona y conecta a quienes van al mismo recital. El diseño se validó con una prueba de usabilidad sobre tres tareas.',
     who: 'Investigación, definición del MVP, wireframes, pantallas finales y prueba de usabilidad.',
     stack: 'Figma, investigación UX, pruebas de usabilidad',
     links: [['Ver en Figma', 'https://www.figma.com/design/wdTj3Sr9jJchEHiP1HwW69/Proyecto-UI---Ricardo-Nigrelli?node-id=0-1&t=bmpK6egcdPWVxEO6-1', 1], ['Leer el caso', '/projects/ui-design-project']] },
@@ -404,8 +405,8 @@ const PROJECTS = [
     trail: [['Investigación', 'Entrevistas, análisis de la competencia, personas y recorridos.'], ['Diseño', 'Prototipo de funciones de seguridad en Figma.'], ['Validación', 'Prueba del prototipo con usuarias.']], d: 5, name: 'UX Citas Seguras', kind: 'Investigación UX', year: 2024,
     h: 'Las apps de citas no ayudan a cuidarse antes de un primer encuentro.',
     result: 'Las entrevistas revelaron cinco problemas de seguridad; para resolverlos prototipé tres funciones nuevas en Figma.',
-    p: 'Conocer a alguien por una app implica riesgos, sobre todo para mujeres y grupos vulnerables, que las plataformas no atienden.',
-    s: 'Hice entrevistas y un análisis de la competencia, armé personas y recorridos, y prototipé funciones como compartir la cita y la ubicación con una persona de confianza.',
+    p: 'Conocer a alguien por una app implica riesgos, sobre todo para mujeres y grupos vulnerables, y las plataformas no ofrecen herramientas para cuidarse antes del primer encuentro.',
+    s: 'Las entrevistas y el análisis de la competencia revelaron cinco problemas de seguridad. Para resolverlos se prototiparon tres funciones en Figma, entre ellas compartir la cita y la ubicación con una persona de confianza.',
     who: 'Proyecto final del curso de UX/UI de Talento Tech: investigación, diseño y prototipo.',
     stack: 'Figma, entrevistas, prototipado',
     links: [['Ver la presentación', 'https://docs.google.com/presentation/d/1por20vgzmDIxu-0HylNDiSlD3v0UgIRO/edit', 1], ['Leer el caso', '/projects/ux-citas-seguras']] },
@@ -413,8 +414,8 @@ const PROJECTS = [
     trail: [['Investigación', 'Estudié los servicios WSAA y WSFEv1 de ARCA (ex AFIP) y sus reglas de numeración.'], ['Diseño', 'Flujo pedido, cola, control de duplicados, ARCA y CAE, con registro de cada llamada.'], ['Desarrollo', 'NestJS, BullMQ, Redis y PostgreSQL.'], ['Calidad', 'Pruebas automatizadas de numeración, mapeo e integración con ARCA, más una prueba de seguridad.'], ['Despliegue', 'Docker Compose con ARCA y la empresa simulados; demo pública con Swagger.']], d: 2, name: 'Facturación electrónica ARCA', kind: 'Backend', year: 2026,
     h: 'Un reintento podía facturar dos veces la misma venta.',
     result: 'Cada pedido genera una sola factura, y cada factura se puede rastrear hasta la autorización de ARCA.',
-    p: 'Si el sistema se corta a mitad de un lote y vuelve a intentar, la misma venta puede facturarse dos veces. Con ARCA eso es grave: la numeración no admite duplicados ni huecos.',
-    s: 'Antes de pedirle la factura a ARCA, el sistema verifica si ese pedido ya se facturó y frena los reintentos. Como segunda red, la base de datos rechaza cualquier factura repetida.',
+    p: 'Cuando se factura en lote, un corte a mitad de camino obliga a reintentar, y el reintento puede pedirle a ARCA una segunda factura para la misma venta. La numeración no admite duplicados.',
+    s: 'Cada venta entra a una cola con reintentos. Antes de pedir la factura, el sistema verifica que esa venta no tenga comprobante; si igual llega un repetido, la base de datos lo rechaza. Cada llamada a ARCA queda registrada hasta su CAE.',
     who: 'Estudié los servicios de ARCA, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
     stack: 'NestJS, BullMQ, Redis, PostgreSQL',
     links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
@@ -422,8 +423,8 @@ const PROJECTS = [
     trail: [['Diseño', 'Sitio pensado primero para el celular.'], ['Desarrollo', 'Next.js, Tailwind CSS y Framer Motion, con confirmación de asistencia.'], ['Despliegue', 'Publicado con dominio propio.']], d: 6, name: 'Falsa Boda', kind: 'Sitio de evento', year: 2024,
     h: 'Los invitados necesitaban confirmar asistencia en un minuto, desde el celular.',
     result: 'Sitio publicado con toda la información del evento y la confirmación integrada.',
-    p: 'Horarios, ubicación e invitaciones estaban dispersos, y para confirmar había que escribirle a alguien.',
-    s: 'Diseñé y programé una web con la información del evento, galería y confirmación de asistencia, pensada primero para el celular.',
+    p: 'Horarios, ubicación e invitaciones estaban dispersos, y para confirmar asistencia había que escribirle a alguien.',
+    s: 'Una web pensada primero para el celular reúne la información del evento y la galería, y permite confirmar asistencia en un minuto.',
     who: 'Diseño y desarrollo completos.',
     stack: 'Next.js, Tailwind CSS, Framer Motion',
     links: [['Ver el sitio', 'https://falsaboda.urbanbuenosaires.org/', 1], ['Leer el caso', '/projects/falsa-boda']] },
@@ -431,8 +432,8 @@ const PROJECTS = [
     trail: [['Investigación', 'Medí los límites de la Gemini Live API antes de la hackathon.'], ['Diseño', 'Vista del público en el celular y panel de producción para varias salas.'], ['Desarrollo', 'Python, aiohttp y WebSockets: un proceso por sala y un hub central.'], ['Calidad', 'Reportes de QA por etapa y mediciones reproducibles desde el README.'], ['Despliegue', 'Empaquetado con Docker; modo replay sin clave ni costo.']], d: 3, name: 'Subtítulos en vivo', kind: 'Hackathon de 24 horas', year: 2026,
     h: 'En una conferencia con varias salas, parte del público no entiende el idioma de cada charla.',
     result: 'Dos charlas simultáneas de 11 minutos, transcriptas y traducidas sin huecos.',
-    p: 'La consigna de la Nerdearla Vibeathon: en 24 horas, transcribir y traducir varias charlas a la vez, con una vista para el público.',
-    s: 'El audio de cada sala entra en vivo a la Gemini Live API, que lo transcribe, y otro modelo lo traduce. Cada asistente elige desde el celular qué sala seguir y en qué idioma.',
+    p: 'La consigna de la Nerdearla Vibeathon: en 24 horas, transcribir y traducir varias charlas a la vez y ofrecer una vista para el público.',
+    s: 'El audio de cada sala entra en vivo a la Gemini Live API, que lo transcribe, y otro modelo lo traduce. Un proceso por sala y un hub central reparten los subtítulos; cada asistente elige desde el celular qué sala seguir. Lo desarrollé en solitario.',
     who: 'Investigué los límites de la API, diseñé la arquitectura y programé todo: un proceso por sala y un hub que reparte los subtítulos.',
     stack: 'Python, Gemini Live API, WebSockets',
     links: [['Código', 'https://github.com/RicardoNigrelli/subtitulos-en-vivo', 1], ['Leer el caso', '/projects/subtitulos-en-vivo']] },
@@ -464,7 +465,7 @@ PROJECTS.forEach((P, i) => {
     <p class="say" data-say></p>
     <div class="media" aria-label="Capturas y videos">${(MEDIA[P.key] || []).map(([t, src, alt], j) => `<button type="button" class="thumb${P.key === 'aldaba' ? ' tall' : ''}" data-media="${P.key}" data-j="${j}" aria-label="Ampliar: ${esc(alt)}">${t === 'v' ? `<video src="${src}#t=2" muted preload="metadata" playsinline></video><span class="play" aria-hidden="true"></span>` : `<img src="${src}" alt="" loading="lazy">`}</button>`).join('')}</div>
     <dl class="trail" aria-label="Qué hice en cada etapa">${P.trail.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>
-    <div class="links">${P.links.map(([t, h, pri]) => `<a ${pri ? 'class="btn"' : ''} href="${h}">${esc(t)}</a>`).join('')}</div>`;
+    <div class="links">${P.links.length ? '' : '<span class="nolink">Uso personal: sin demo pública. Las capturas muestran la app.</span>'}${P.links.map(([t, h, pri]) => `<a ${pri ? 'class="btn"' : ''} href="${h}">${esc(t)}</a>`).join('')}</div>`;
   stage.insertBefore(v, contactView);
   const a = document.createElement('a'); a.href = '#p' + i; a.textContent = P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA'); a.dataset.i = i; indexNav.appendChild(a);
 });
@@ -520,7 +521,7 @@ document.addEventListener('click', e => {
   const lbb = e.target.closest('[data-lb]'); if (lbb) { if (lbb.dataset.lb === 'x') lb.close(); else openMedia(lbKey, lbJ + +lbb.dataset.lb); return; }
   if (GAL_MODE) {
     const c = e.target.closest('a[href="#contacto"],a[href="#skills"],a[href="#educacion"]'); if (c) { e.preventDefault(); showPanelView({ '#contacto': 'v-contact', '#skills': 'v-skills', '#educacion': 'v-edu' }[c.getAttribute('href')]); return; }
-    const back = e.target.closest('#start .go'); if (back) { e.preventDefault(); if (back.classList.contains('is-start')) { galStop = 1; onScroll(); return; } if (['v-contact', 'v-skills', 'v-edu'].some(x => document.getElementById(x).classList.contains('on')) && galStop === 0) showPanelView('v-hero'); else { galStop = 0; lastStop = -1; onScroll(); } return; }
+    const back = e.target.closest('#start .go'); if (back) { e.preventDefault(); back.blur(); if (back.classList.contains('is-start')) { galStop = 1; onScroll(); return; } if (['v-contact', 'v-skills', 'v-edu'].some(x => document.getElementById(x).classList.contains('on')) && galStop === 0) showPanelView('v-hero'); else { galStop = 0; lastStop = -1; onScroll(); } return; }
     const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); galStop = +op.dataset.open + 1; onScroll(); return; }
     const nv = e.target.closest('[data-nav]'); if (nv) { galStop = Math.max(1, Math.min(N, galStop + +nv.dataset.nav)); onScroll(); return; }
     const sl = e.target.closest('[data-sol]'); if (sl) { setMode(+sl.dataset.sol, 's', true); return; }
@@ -571,7 +572,7 @@ function onScroll() {
 }
 // layout fijo: cada franja de la vista de proyecto ocupa siempre el alto del caso más largo,
 // así nada se mueve al cambiar de proyecto o entre problema y solución
-const SLOTS = ['.meta', 'h2', '.fig', '.result', '.switch', '.say', '.media', '.links'];
+const SLOTS = ['.meta', 'h2', '.fig', '.result', '.links', '.say', '.media'];   // solo lo que cambia de largo; el resto ya mide lo mismo
 function lockSlots() {
   const pv = [...document.querySelectorAll('.view.proj')];
   pv.forEach(v => SLOTS.forEach(s => { const el = v.querySelector(s); if (el) el.style.minHeight = ''; }));
