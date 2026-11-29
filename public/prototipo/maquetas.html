@@ -117,16 +117,17 @@
   .tile-shot{flex:1;min-height:0}
   #tiles.caps{background:var(--panel)}
   #tiles.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto;align-content:start;gap:0 2rem;padding:2rem 2.2rem 1rem;background:var(--panel);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .g-head{grid-column:1/-1;display:flex;align-items:baseline;gap:.6rem;margin:0 0 1.2rem;font-size:.95rem;font-weight:600;color:var(--ink)} .g-head span{color:var(--muted);font-weight:500}
   .gcard{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;align-content:start}   /* los renglones se alinean entre las tarjetas de una fila */
-  .gcard h3{margin:.9rem 0 0;font-size:1.3rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+  .gcard h3{margin:.9rem 0 0;font-size:1.4rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
   .g-what{margin:.15rem 0 0;font-size:.88rem;color:var(--muted)}
   .g-ps{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:5.2rem 1fr;gap:.35rem .9rem;margin:.9rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);font-size:.9rem;line-height:1.4}
-  .g-ps dt{font-weight:600;color:var(--ink)} .g-ps dd{margin:0;color:var(--say)}
+  .g-ps dt{font-weight:500;font-size:.82rem;color:var(--muted);padding-top:.1rem} .g-ps dd{margin:0;color:var(--ink)}
   .g-act{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.4rem 1.3rem;margin:.9rem 0 0;padding-bottom:2.6rem;font-size:.92rem;font-weight:600}
   .g-act a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   .g-act a:first-child{color:var(--accent)}
   .g-act a:hover{text-decoration-thickness:2px}
-  .g-stage{position:relative;height:11.5rem;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem 1.2rem}
+  .g-stage{position:relative;height:10rem;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem 1.2rem}
   .g-logo{display:block;height:1.35rem;width:auto;align-self:flex-start}
   .g-tag{position:absolute;top:2.75rem;left:1.2rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
   .g-word{font-weight:700;letter-spacing:-.01em}
@@ -140,8 +141,8 @@
   .g-factura .g-word{font:700 1.05rem var(--sans)}
   .g-api{display:flex;flex-direction:column;gap:.35rem;font:500 .72rem 'JetBrains Mono', monospace}
   .g-api>span{display:flex;align-items:center;gap:.6rem;padding:.32rem .45rem;background:#EAF7F0;border:1px solid #49CC90}
-  .g-api em{font-style:normal;font-weight:700;color:#fff;background:#49CC90;padding:.12rem .4rem;font-size:.66rem}
-  .g-api .g-get{background:#EBF3FB;border-color:#61AFFE} .g-api .g-get em{background:#61AFFE}
+  .g-api em{font-style:normal;font-weight:700;color:#fff;background:#0B6B47;padding:.12rem .4rem;font-size:.66rem}
+  .g-api .g-get{background:#EBF3FB;border-color:#61AFFE} .g-api .g-get em{background:#1D5FA8}
   .g-aldaba .g-stage{background:#050505;color:#fff;align-items:center;justify-content:center;gap:.6rem}
   .g-face{display:flex;gap:1.1rem} .g-face i{width:1.5rem;height:1rem;background:#fff;border-radius:.5rem;animation:gblink 5s infinite}
   @keyframes gblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
@@ -153,7 +154,7 @@
   .g-citas .g-stage{background:#7A0F1E;color:#fff}
   .g-citas .g-word{font:700 1.6rem 'Oswald', sans-serif;letter-spacing:.01em}
   .g-table{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-  .g-table b{background:#7C3AED;font:600 .74rem var(--sans);padding:.35rem .5rem}
+  .g-table b{background:#5B0B16;border:1px solid rgb(255 255 255 / .35);font:600 .74rem var(--sans);padding:.35rem .5rem}
   .g-table em{grid-column:1/-1;font:500 .76rem var(--sans);font-style:normal;background:#fff;color:#5B0B16;padding:.4rem .5rem}
   .g-boda .g-stage{background:#12302F;justify-content:center;align-items:center}
   .g-boda .g-logo{height:6.2rem;align-self:center}
@@ -220,7 +221,6 @@
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="vignette" aria-hidden="true"></div>
 <div id="labels"></div>
-<nav id="tiles" aria-label="Proyectos"></nav>
 
 <aside id="panel" class="at-hero">
   <div class="top">
@@ -250,9 +250,10 @@
       </dl>
     </section>
   </div>
-  <div class="start" id="start"><a class="go" href="#p0">Recorrer los proyectos <span aria-hidden="true">↓</span></a><span>Uno por pantalla, o elegí cualquiera.</span></div>
+  <div class="start" id="start"><a class="go" href="#p0">Recorrer los proyectos <span aria-hidden="true">↓</span></a><span>Los ocho proyectos, uno por pantalla.</span></div>
   <nav class="index" id="index" aria-label="Proyectos"></nav>
 </aside>
+<nav id="tiles" aria-label="Proyectos"></nav>
 
 <main id="track" aria-hidden="true"></main>
 
@@ -303,7 +304,7 @@ const PROJECTS = [
     who: 'Investigación, definición del MVP, wireframes, pantallas finales y prueba de usabilidad.',
     stack: 'Figma, investigación UX, pruebas de usabilidad',
     links: [['Ver en Figma', 'https://www.figma.com/design/wdTj3Sr9jJchEHiP1HwW69/Proyecto-UI---Ricardo-Nigrelli?node-id=0-1&t=bmpK6egcdPWVxEO6-1', 1], ['Leer el caso', '/projects/ui-design-project']] },
-  { key: 'citas', pc: 'Las apps no ayudan a cuidarse antes de un primer encuentro.', sc: 'Entrevistas, benchmark y un prototipo con funciones de seguridad.', thumb: '/images/projects/ux-citas-seguras.jpg', what: 'Seguridad en apps de citas', fig: ['5', 'problemas de seguridad identificados'],
+  { key: 'citas', pc: 'Las apps no ayudan a cuidarse antes de un primer encuentro.', sc: 'Entrevistas, análisis comparativo y un prototipo con funciones de seguridad.', thumb: '/images/projects/ux-citas-seguras.jpg', what: 'Seguridad en apps de citas', fig: ['5', 'problemas de seguridad identificados'],
     trail: [['Investigación', 'Entrevistas, análisis de la competencia, personas y recorridos.'], ['Diseño', 'Prototipo de funciones de seguridad en Figma.'], ['Validación', 'Prueba del prototipo con usuarias.']], d: 5, name: 'UX Citas Seguras', kind: 'Investigación UX', year: 2024,
     h: 'Las apps de citas no ayudan a cuidarse antes de un primer encuentro.',
     result: 'Surgieron de entrevistas; para resolverlos prototipé tres funciones nuevas en Figma.',
@@ -321,7 +322,7 @@ const PROJECTS = [
     who: 'Diseño y desarrollo completos.',
     stack: 'Next.js, Tailwind CSS, Framer Motion',
     links: [['Ver el sitio', 'https://falsaboda.urbanbuenosaires.org/', 1], ['Leer el caso', '/projects/falsa-boda']] },
-  { key: 'subs', pc: 'No todos entienden el idioma de cada sala.', sc: 'Transcripción y traducción en vivo; cada asistente elige su sala.', thumb: '/prototipo/img/subs-pantalla.jpg', what: 'Subtítulos y traducción en vivo', fig: ['24', 'horas, hecho en solitario'],
+  { key: 'subs', pc: 'Parte del público no entiende el idioma del orador.', sc: 'Transcripción y traducción en vivo; cada asistente elige su sala.', thumb: '/prototipo/img/subs-pantalla.jpg', what: 'Subtítulos y traducción en vivo', fig: ['24', 'horas, hecho en solitario'],
     trail: [['Investigación', 'Medí los límites de la Gemini Live API antes de la hackathon.'], ['Diseño', 'Vista del público en el celular y panel de producción para varias salas.'], ['Desarrollo', 'Python, aiohttp y WebSockets: un proceso por sala y un hub central.'], ['Calidad', 'Reportes de QA por etapa y mediciones reproducibles desde el README.'], ['Despliegue', 'Empaquetado con Docker; modo replay sin clave ni costo.']], d: 3, name: 'Subtítulos en vivo', kind: 'Hackathon de 24 horas', year: 2026,
     h: 'En una conferencia con varias salas, no todos entienden el idioma de cada charla.',
     result: 'Dos charlas simultáneas de 11 minutos, transcriptas y traducidas sin huecos.',
@@ -355,6 +356,7 @@ track.innerHTML = '<section class="first" id="inicio"></section>' + PROJECTS.map
 const stops = [...track.querySelectorAll('section')];
 
 // estado compartido con la escena 3D
+const GAL_MODE = new URLSearchParams(location.search).get('portada') === 'galeria';
 const PF = window.PF = { stop: 0, frac: 0, k: -1, mode: 's', N, PROJECTS };
 const touched = new Set();
 function setMode(i, m, user) {
@@ -401,7 +403,7 @@ function onScroll() {
   views.forEach(v => v.classList.toggle('on', v.id === id));
   document.getElementById('panel').classList.toggle('at-hero', id === 'v-hero');
   document.getElementById('panel').classList.toggle('at-end', id === 'v-contact');
-  document.querySelector('#start .go').firstChild.textContent = id === 'v-contact' ? 'Volver a los proyectos ' : 'Recorrer los proyectos ';
+  document.querySelector('#start .go').firstChild.textContent = id === 'v-contact' ? 'Volver a los proyectos ' : (GAL_MODE ? 'Ver el recorrido en 3D ' : 'Recorrer los proyectos ');
   document.querySelector('#start .go span').textContent = id === 'v-contact' ? '↑' : '↓';
   idx.forEach(a => { const i = +a.dataset.i; a.classList.toggle('on', i === k); a.classList.toggle('done', k >= 0 ? i < k : stop > N); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   if (k >= 0) {
@@ -1184,17 +1186,19 @@ PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.set(i * SPACING, 0, 0); });
 const CAPS = new URLSearchParams(location.search).get('grilla') === 'capturas';
 const GAL = new URLSearchParams(location.search).get('portada') === 'galeria';
 const STAGE = {
-  proyecta: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt="Urban"><span class="g-tag">Proyecta</span><span class="g-screens"><i>Glorioso día</i><i>Glorioso día</i><i>Glorioso día</i></span>',
-  songbook: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt="Urban"><span class="g-tag">Songbook</span><span class="g-chart"><b>E        A</b>Grande es tu nombre<b>C#m    B</b>en toda la tierra</span>',
+  proyecta: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Proyecta</span><span class="g-screens"><i>Glorioso día</i><i>Glorioso día</i><i>Glorioso día</i></span>',
+  songbook: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Songbook</span><span class="g-chart"><b>E        A</b>Grande es tu nombre<b>C#m    B</b>en toda la tierra</span>',
   factura: '<span class="g-word">Facturación ARCA</span><span class="g-api"><span><em>POST</em>/api/facturacion/facturar</span><span><em>POST</em>/api/facturacion/facturar-lote</span><span class="g-get"><em>GET</em>/api/facturacion/comprobante/{id}</span></span>',
   aldaba: '<span class="g-face"><i></i><i></i></span><span class="g-time">2:21</span><span class="g-word">Aldaba</span>',
   tribux: '<span class="g-word">TRIBUX<br>MUSIC</span><span class="g-gig">Festival de Rock<small>Sábado 21 h</small></span>',
-  citas: '<span class="g-word">Benchmarking</span><span class="g-table"><b>Tinder</b><b>Bumble</b><b>Badoo</b><em>Vocabulario y errores, app por app</em></span>',
-  boda: '<img class="g-logo" src="/prototipo/img/falsaboda-logo.png" alt="Falsa Boda by Urban">',
-  subs: '<span class="g-live">EN VIVO</span><span class="g-sub"><span>proyecto que empezó ayer</span><span>project that started yesterday</span></span><span class="g-word">Subtítulos en vivo</span>'
+  citas: '<span class="g-word">Citas Seguras</span><span class="g-table"><b>Tinder</b><b>Bumble</b><b>Badoo</b><em>Vocabulario y errores, app por app</em></span>',
+  boda: '<img class="g-logo" src="/prototipo/img/falsaboda-logo.png" alt="">',
+  subs: '<span class="g-live">EN VIVO</span><span class="g-sub"><span>proyecto que empezó ayer</span><span>project that started yesterday</span></span>'
 };
 const tilesEl = document.getElementById('tiles'), vignetteEl = document.getElementById('vignette') || document.createElement('div');
 if (CAPS || GAL) { tilesEl.classList.add(GAL ? 'gal' : 'caps'); document.body.classList.add('caps-mode'); }
+if (GAL) { tilesEl.setAttribute('aria-label', 'Galería de proyectos'); tilesEl.insertAdjacentHTML('afterbegin', '<h2 class="g-head">Proyectos <span>' + PF.PROJECTS.length + '</span></h2>'); }
+if (!GAL) document.querySelector('#start .go').firstChild.textContent = 'Recorrer los proyectos ';
 PF.PROJECTS.forEach((P, i) => {
   if (GAL) {   // galería: identidad de cada proyecto, problema y solución, y el 3D a pedido
     const art = document.createElement('article'); art.className = 'gcard g-' + P.key;
