@@ -7,7 +7,7 @@
 <meta name="description" content="Desarrollador full stack con formación en UX/UI, en Buenos Aires. Diseño y programo productos de punta a punta, del relevamiento con usuarios a la nube.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Oswald:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   /* Panel de lectura fijo a la izquierda (contenido completo sin depender del 3D) y maqueta física a la derecha. */
   :root{
@@ -116,6 +116,54 @@
   .tile{position:relative;display:flex;flex-direction:column;min-height:0;color:var(--ink);text-decoration:none}
   .tile-shot{flex:1;min-height:0}
   #tiles.caps{background:var(--panel)}
+  #tiles.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto;align-content:start;gap:0 2rem;padding:2rem 2.2rem 1rem;background:var(--panel);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .gcard{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;align-content:start}   /* los renglones se alinean entre las tarjetas de una fila */
+  .gcard h3{margin:.9rem 0 0;font-size:1.3rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+  .g-what{margin:.15rem 0 0;font-size:.88rem;color:var(--muted)}
+  .g-ps{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:5.2rem 1fr;gap:.35rem .9rem;margin:.9rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);font-size:.9rem;line-height:1.4}
+  .g-ps dt{font-weight:600;color:var(--ink)} .g-ps dd{margin:0;color:var(--say)}
+  .g-act{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.4rem 1.3rem;margin:.9rem 0 0;padding-bottom:2.6rem;font-size:.92rem;font-weight:600}
+  .g-act a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  .g-act a:first-child{color:var(--accent)}
+  .g-act a:hover{text-decoration-thickness:2px}
+  .g-stage{position:relative;height:11.5rem;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem 1.2rem}
+  .g-logo{display:block;height:1.35rem;width:auto;align-self:flex-start}
+  .g-tag{position:absolute;top:2.75rem;left:1.2rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+  .g-word{font-weight:700;letter-spacing:-.01em}
+  .g-proyecta .g-stage{background:#121212;color:#fff} .g-proyecta .g-tag{color:#3FB8AF}
+  .g-screens{display:flex;gap:.5rem;align-self:flex-end;width:100%}
+  .g-screens i{flex:1;font:600 .62rem var(--sans);font-style:normal;color:#fff;background:#000;border:1px solid #2C2C2C;border-bottom:3px solid #1F8A82;padding:1.1rem .4rem;text-align:center;text-transform:uppercase;letter-spacing:.06em}
+  .g-songbook .g-stage{background:#0B0B0B;color:#fff} .g-songbook .g-tag{color:#5FD3E0}
+  .g-chart{display:flex;flex-direction:column;font:500 .95rem/1.15 var(--sans);color:#F2F2F2;align-self:flex-end;width:100%}
+  .g-chart b{font:700 .78rem 'JetBrains Mono', monospace;color:#5FD3E0;white-space:pre}
+  .g-factura .g-stage{background:#FFFFFF;color:#1B1B1B;outline:1px solid var(--line);outline-offset:-1px}
+  .g-factura .g-word{font:700 1.05rem var(--sans)}
+  .g-api{display:flex;flex-direction:column;gap:.35rem;font:500 .72rem 'JetBrains Mono', monospace}
+  .g-api>span{display:flex;align-items:center;gap:.6rem;padding:.32rem .45rem;background:#EAF7F0;border:1px solid #49CC90}
+  .g-api em{font-style:normal;font-weight:700;color:#fff;background:#49CC90;padding:.12rem .4rem;font-size:.66rem}
+  .g-api .g-get{background:#EBF3FB;border-color:#61AFFE} .g-api .g-get em{background:#61AFFE}
+  .g-aldaba .g-stage{background:#050505;color:#fff;align-items:center;justify-content:center;gap:.6rem}
+  .g-face{display:flex;gap:1.1rem} .g-face i{width:1.5rem;height:1rem;background:#fff;border-radius:.5rem;animation:gblink 5s infinite}
+  @keyframes gblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+  .g-time{font:300 2.2rem/1 var(--sans);letter-spacing:.02em}
+  .g-aldaba .g-word{position:absolute;bottom:1rem;left:1.2rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#9A9A9A}
+  .g-tribux .g-stage{background:#E9E6E1 url('/prototipo/img/tribux.jpg') right center/auto 160% no-repeat;color:#0A0A0A;filter:grayscale(1) contrast(1.15)}
+  .g-tribux .g-word{font:700 2.1rem/0.92 'Oswald', sans-serif;letter-spacing:.01em;background:#E9E6E1;padding:.2rem .4rem .1rem;align-self:flex-start}
+  .g-gig{font:600 .85rem var(--sans);background:#0A0A0A;color:#fff;padding:.4rem .6rem;align-self:flex-start} .g-gig small{display:block;font-weight:400;opacity:.75}
+  .g-citas .g-stage{background:#7A0F1E;color:#fff}
+  .g-citas .g-word{font:700 1.6rem 'Oswald', sans-serif;letter-spacing:.01em}
+  .g-table{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .g-table b{background:#7C3AED;font:600 .74rem var(--sans);padding:.35rem .5rem}
+  .g-table em{grid-column:1/-1;font:500 .76rem var(--sans);font-style:normal;background:#fff;color:#5B0B16;padding:.4rem .5rem}
+  .g-boda .g-stage{background:#12302F;justify-content:center;align-items:center}
+  .g-boda .g-logo{height:6.2rem;align-self:center}
+  .g-subs .g-stage{background:#0E0E10;color:#fff}
+  .g-live{font:700 .72rem var(--sans);letter-spacing:.1em;display:flex;align-items:center;gap:.45rem} .g-live::before{content:'';width:.55rem;height:.55rem;border-radius:50%;background:#E5322D;animation:gblink2 1.6s infinite}
+  @keyframes gblink2{50%{opacity:.25}}
+  .g-sub{display:flex;flex-direction:column;gap:.3rem;align-self:flex-end;max-width:70%}
+  .g-sub span{font-size:.86rem;background:#1E1E22;padding:.35rem .55rem} .g-sub span+span{color:#B9B9C0}
+  .g-subs .g-word{position:absolute;top:1.1rem;right:1.2rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#8A8A92}
+  @media (prefers-reduced-motion:reduce){ .g-face i,.g-live::before{animation:none} }
   .caps .tile-shot{position:relative;overflow:hidden;background:#EDE7DD;outline:1px solid var(--line);outline-offset:-1px}
   .caps .tile-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.7,.2,1), object-position 2.4s ease}
   .caps .tile-shot.phone{background:#101010}
@@ -156,6 +204,7 @@
     #panel.at-end .start{display:flex}
     body.caps-mode #panel.at-hero .top{background:linear-gradient(var(--panel) 70%, transparent)}
     #tiles{left:0;bottom:auto;height:var(--tiles-h,43svh)}
+    #tiles.gal{grid-template-columns:1fr;padding:1rem 1.1rem 2rem;gap:0} .g-act{padding-bottom:2rem} .g-stage{height:9rem}
     #tiles{gap:.5rem .6rem;padding:.4rem 1.1rem .7rem} .tile-cap{padding-top:.15rem} .tile-cap b{font-size:.8rem} .tile-cap span{display:none}
     #vignette{display:none} #labels{display:none}
   }
@@ -201,7 +250,7 @@
       </dl>
     </section>
   </div>
-  <div class="start" id="start"><a class="go" href="#p0">Recorrer los proyectos <span aria-hidden="true">↓</span></a><span>Uno por pantalla, o elegí cualquiera de la grilla.</span></div>
+  <div class="start" id="start"><a class="go" href="#p0">Recorrer los proyectos <span aria-hidden="true">↓</span></a><span>Uno por pantalla, o elegí cualquiera.</span></div>
   <nav class="index" id="index" aria-label="Proyectos"></nav>
 </aside>
 
@@ -210,7 +259,7 @@
 <script>
 /* =================== contenido y navegación (no dependen del 3D) =================== */
 const PROJECTS = [
-  { key: 'proyecta', thumb: '/images/projects/urban-proyecta.png', what: 'Proyección para servicios en vivo', fig: ['3', 'operadores en producción'],
+  { key: 'proyecta', pc: 'Una sola persona, atada a la computadora del proyector.', sc: 'El operador maneja todas las pantallas desde el celular.', thumb: '/images/projects/urban-proyecta.png', what: 'Proyección para servicios en vivo', fig: ['3', 'operadores en producción'],
     trail: [['Investigación', 'Relevé cómo se proyectaba en un servicio real y dónde se trababa.'], ['Diseño', 'Panel de operador con canciones, placas y vista previa de lo que sale en pantalla.'], ['Desarrollo', 'Next.js, Express, Prisma y PostgreSQL; Socket.IO con salas aisladas.'], ['Despliegue', 'Frontend y backend en Vercel; el backend se empaqueta con Docker.'], ['En uso', 'Desde mayo de 2026, con tres operadores.']], d: 0, name: 'Urban Proyecta', kind: 'Producto en uso', year: 2026,
     h: 'Proyectar un servicio en vivo dependía de una sola persona.',
     result: 'En uso desde mayo de 2026. El servicio ya no depende de una sola persona.',
@@ -219,7 +268,7 @@ const PROJECTS = [
     who: 'Relevé cómo se trabajaba en un servicio real, diseñé el panel y programé todo, incluida la sincronización en tiempo real.',
     stack: 'Next.js, Socket.IO, Express, PostgreSQL',
     links: [['Probar la demo', 'https://urban-proyecta-frontend.vercel.app/dashboard', 1], ['Leer el caso', '/projects/urban-proyecta'], ['Código', 'https://github.com/RicardoNigrelli/live-worship-projection']] },
-  { key: 'songbook', thumb: '/images/projects/urban-songbook.png', what: 'Cancionero y setlists para bandas', fig: ['5', 'músicos lo usan cada semana'],
+  { key: 'songbook', pc: 'El repertorio se perdía entre mensajes de WhatsApp.', sc: 'Un cancionero único: setlist, convocatoria y acordes en el atril.', thumb: '/images/projects/urban-songbook.png', what: 'Cancionero y setlists para bandas', fig: ['5', 'músicos lo usan cada semana'],
     trail: [['Investigación', 'Relevé cómo coordinaba el equipo por WhatsApp y qué se perdía en el camino.'], ['Diseño', 'Atril, setlists y convocatoria, con permisos para líder, editor y miembro.'], ['Desarrollo', 'Next.js, Drizzle, PostgreSQL en Neon, Web Push y Zod.'], ['Calidad', '29 pruebas automatizadas y una ronda de QA de punta a punta en producción con los tres roles, por versión.'], ['Despliegue', 'Vercel con base serverless en Neon.']], d: 1, name: 'Urban Songbook', kind: 'Producto en uso', year: 2026,
     h: 'El repertorio de la banda se perdía entre mensajes de WhatsApp.',
     result: 'Con tres roles y permisos distintos: líder, editor y miembro.',
@@ -228,7 +277,7 @@ const PROJECTS = [
     who: 'Diseñé el producto, el modelo de datos y la transposición de acordes. Antes de cada versión hago una ronda de pruebas de punta a punta.',
     stack: 'Next.js, Drizzle, PostgreSQL, Web Push',
     links: [['Leer el caso', '/projects/urban-songbook', 1]] },
-  { key: 'factura', thumb: '/prototipo/img/arca-swagger.jpg', what: 'Facturación electrónica sin duplicados', fig: ['0', 'facturas duplicadas'],
+  { key: 'factura', pc: 'Un reintento podía facturar dos veces la misma venta.', sc: 'Verifica antes de pedirle la factura a AFIP y la base rechaza duplicados.', thumb: '/prototipo/img/arca-swagger.jpg', what: 'Facturación electrónica sin duplicados', fig: ['0', 'facturas duplicadas'],
     trail: [['Investigación', 'Estudié los servicios WSAA y WSFEv1 de AFIP y sus reglas de numeración.'], ['Diseño', 'Flujo pedido, cola, control de duplicados, AFIP y CAE, con registro de cada llamada.'], ['Desarrollo', 'NestJS, BullMQ, Redis y PostgreSQL.'], ['Calidad', 'Pruebas automatizadas de numeración, mapeo e integración con AFIP, más una prueba de seguridad.'], ['Despliegue', 'Docker Compose con AFIP y la empresa simulados; demo pública con Swagger.']], d: 2, name: 'Facturación electrónica ARCA', kind: 'Backend', year: 2026,
     h: 'Un reintento podía facturar dos veces la misma venta.',
     result: 'Un pedido, una factura, siempre. Cada factura se rastrea hasta la autorización de AFIP.',
@@ -237,7 +286,7 @@ const PROJECTS = [
     who: 'Estudié los servicios de AFIP, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
     stack: 'NestJS, BullMQ, Redis, PostgreSQL',
     links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
-  { key: 'aldaba', thumb: '/prototipo/img/aldaba-pantalla.jpg', what: 'Asistente de voz en el celular', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
+  { key: 'aldaba', pc: 'Para un recordatorio hay que soltar todo y teclear.', sc: 'Le hablás y responde con voz y subtítulos.', thumb: '/prototipo/img/aldaba-pantalla.jpg', what: 'Asistente de voz en el celular', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
     h: 'Resolver lo cotidiano en el celular obliga a dejar lo que estás haciendo y teclear.',
     result: 'Instalada en mi celular personal desde noviembre de 2026; sus servicios propios corren en la nube.',
     p: 'Tareas, recordatorios, alarmas o una búsqueda rápida pedían desbloquear el teléfono, buscar la app y escribir, aunque tuvieras las manos ocupadas.',
@@ -245,7 +294,7 @@ const PROJECTS = [
     trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
     stack: 'Kotlin, Android, Gemini Live API, Docker',
     links: [['Ver la página del proyecto', '/aldaba', 1]] },
-  { key: 'tribux', thumb: '/prototipo/img/tribux.jpg', what: 'App para descubrir recitales', fig: ['5', 'personas en la prueba de usabilidad'],
+  { key: 'tribux', pc: 'La agenda de recitales está dispersa.', sc: 'Una app que la reúne, la filtra por gustos y conecta a quienes van.', thumb: '/prototipo/img/tribux.jpg', what: 'App para descubrir recitales', fig: ['5', 'personas en la prueba de usabilidad'],
     trail: [['Investigación', 'Reporte UX, persona y definición del MVP.'], ['Diseño', 'Bocetos a mano, wireframes sobre grilla y pantallas finales en Figma.'], ['Validación', 'Prueba de usabilidad con 5 personas sobre tres tareas, con métricas de eficacia, eficiencia y satisfacción.']], d: 4, name: 'TribuXmusic', kind: 'Diseño UI', year: 2025,
     h: 'Los jóvenes se pierden recitales porque la agenda está dispersa.',
     result: 'La prueba mostró dos fallas antes de programar: la confirmación de reserva y el detalle del evento.',
@@ -254,7 +303,7 @@ const PROJECTS = [
     who: 'Investigación, definición del MVP, wireframes, pantallas finales y prueba de usabilidad.',
     stack: 'Figma, investigación UX, pruebas de usabilidad',
     links: [['Ver en Figma', 'https://www.figma.com/design/wdTj3Sr9jJchEHiP1HwW69/Proyecto-UI---Ricardo-Nigrelli?node-id=0-1&t=bmpK6egcdPWVxEO6-1', 1], ['Leer el caso', '/projects/ui-design-project']] },
-  { key: 'citas', thumb: '/images/projects/ux-citas-seguras.jpg', what: 'Seguridad en apps de citas', fig: ['5', 'problemas de seguridad identificados'],
+  { key: 'citas', pc: 'Las apps no ayudan a cuidarse antes de un primer encuentro.', sc: 'Entrevistas, benchmark y un prototipo con funciones de seguridad.', thumb: '/images/projects/ux-citas-seguras.jpg', what: 'Seguridad en apps de citas', fig: ['5', 'problemas de seguridad identificados'],
     trail: [['Investigación', 'Entrevistas, análisis de la competencia, personas y recorridos.'], ['Diseño', 'Prototipo de funciones de seguridad en Figma.'], ['Validación', 'Prueba del prototipo con usuarias.']], d: 5, name: 'UX Citas Seguras', kind: 'Investigación UX', year: 2024,
     h: 'Las apps de citas no ayudan a cuidarse antes de un primer encuentro.',
     result: 'Surgieron de entrevistas; para resolverlos prototipé tres funciones nuevas en Figma.',
@@ -263,7 +312,7 @@ const PROJECTS = [
     who: 'Proyecto final del curso de UX/UI de Talento Tech: investigación, diseño y prototipo.',
     stack: 'Figma, entrevistas, prototipado',
     links: [['Ver la presentación', 'https://docs.google.com/presentation/d/1por20vgzmDIxu-0HylNDiSlD3v0UgIRO/edit', 1], ['Leer el caso', '/projects/ux-citas-seguras']] },
-  { key: 'boda', thumb: '/images/falsaboda.png', what: 'Web de evento con confirmación', fig: ['2', 'semanas de diseño a publicación'],
+  { key: 'boda', pc: 'Confirmar asistencia tenía que llevar un minuto, desde el celular.', sc: 'Una web con la información del evento, galería y confirmación.', thumb: '/images/falsaboda.png', what: 'Web de evento con confirmación', fig: ['2', 'semanas de diseño a publicación'],
     trail: [['Diseño', 'Sitio pensado primero para el celular.'], ['Desarrollo', 'Next.js, Tailwind CSS y Framer Motion, con confirmación de asistencia.'], ['Despliegue', 'Publicado con dominio propio.']], d: 6, name: 'Falsa Boda', kind: 'Sitio de evento', year: 2024,
     h: 'Los invitados necesitaban confirmar asistencia en un minuto, desde el celular.',
     result: 'Sitio publicado con toda la información del evento y la confirmación integrada.',
@@ -272,7 +321,7 @@ const PROJECTS = [
     who: 'Diseño y desarrollo completos.',
     stack: 'Next.js, Tailwind CSS, Framer Motion',
     links: [['Ver el sitio', 'https://falsaboda.urbanbuenosaires.org/', 1], ['Leer el caso', '/projects/falsa-boda']] },
-  { key: 'subs', thumb: '/prototipo/img/subs-pantalla.jpg', what: 'Subtítulos y traducción en vivo', fig: ['24', 'horas, hecho en solitario'],
+  { key: 'subs', pc: 'No todos entienden el idioma de cada sala.', sc: 'Transcripción y traducción en vivo; cada asistente elige su sala.', thumb: '/prototipo/img/subs-pantalla.jpg', what: 'Subtítulos y traducción en vivo', fig: ['24', 'horas, hecho en solitario'],
     trail: [['Investigación', 'Medí los límites de la Gemini Live API antes de la hackathon.'], ['Diseño', 'Vista del público en el celular y panel de producción para varias salas.'], ['Desarrollo', 'Python, aiohttp y WebSockets: un proceso por sala y un hub central.'], ['Calidad', 'Reportes de QA por etapa y mediciones reproducibles desde el README.'], ['Despliegue', 'Empaquetado con Docker; modo replay sin clave ni costo.']], d: 3, name: 'Subtítulos en vivo', kind: 'Hackathon de 24 horas', year: 2026,
     h: 'En una conferencia con varias salas, no todos entienden el idioma de cada charla.',
     result: 'Dos charlas simultáneas de 11 minutos, transcriptas y traducidas sin huecos.',
@@ -1133,9 +1182,29 @@ if (TEMA === 'plano') {
 PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.set(i * SPACING, 0, 0); });
 // portada: una celda por proyecto, cada una con su propia cámara
 const CAPS = new URLSearchParams(location.search).get('grilla') === 'capturas';
+const GAL = new URLSearchParams(location.search).get('portada') === 'galeria';
+const STAGE = {
+  proyecta: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt="Urban"><span class="g-tag">Proyecta</span><span class="g-screens"><i>Glorioso día</i><i>Glorioso día</i><i>Glorioso día</i></span>',
+  songbook: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt="Urban"><span class="g-tag">Songbook</span><span class="g-chart"><b>E        A</b>Grande es tu nombre<b>C#m    B</b>en toda la tierra</span>',
+  factura: '<span class="g-word">Facturación ARCA</span><span class="g-api"><span><em>POST</em>/api/facturacion/facturar</span><span><em>POST</em>/api/facturacion/facturar-lote</span><span class="g-get"><em>GET</em>/api/facturacion/comprobante/{id}</span></span>',
+  aldaba: '<span class="g-face"><i></i><i></i></span><span class="g-time">2:21</span><span class="g-word">Aldaba</span>',
+  tribux: '<span class="g-word">TRIBUX<br>MUSIC</span><span class="g-gig">Festival de Rock<small>Sábado 21 h</small></span>',
+  citas: '<span class="g-word">Benchmarking</span><span class="g-table"><b>Tinder</b><b>Bumble</b><b>Badoo</b><em>Vocabulario y errores, app por app</em></span>',
+  boda: '<img class="g-logo" src="/prototipo/img/falsaboda-logo.png" alt="Falsa Boda by Urban">',
+  subs: '<span class="g-live">EN VIVO</span><span class="g-sub"><span>proyecto que empezó ayer</span><span>project that started yesterday</span></span><span class="g-word">Subtítulos en vivo</span>'
+};
 const tilesEl = document.getElementById('tiles'), vignetteEl = document.getElementById('vignette') || document.createElement('div');
-if (CAPS) { tilesEl.classList.add('caps'); document.body.classList.add('caps-mode'); }
+if (CAPS || GAL) { tilesEl.classList.add(GAL ? 'gal' : 'caps'); document.body.classList.add('caps-mode'); }
 PF.PROJECTS.forEach((P, i) => {
+  if (GAL) {   // galería: identidad de cada proyecto, problema y solución, y el 3D a pedido
+    const art = document.createElement('article'); art.className = 'gcard g-' + P.key;
+    const demo = P.links.find(l => /^https?:/.test(l[1]));
+    art.innerHTML = '<div class="g-stage" aria-hidden="true">' + STAGE[P.key] + '</div>'
+      + '<h3>' + P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA') + '</h3><p class="g-what">' + P.what + '</p>'
+      + '<dl class="g-ps"><dt>Problema</dt><dd>' + P.pc + '</dd><dt>Solución</dt><dd>' + P.sc + '</dd></dl>'
+      + '<p class="g-act"><a href="#p' + i + '">Ver la maqueta 3D <span aria-hidden="true">→</span></a>' + (demo ? '<a href="' + demo[1] + '" target="_blank" rel="noopener">' + demo[0] + ' <span aria-hidden="true">↗</span></a>' : '') + '</p>';
+    tilesEl.appendChild(art); return;
+  }
   const a = document.createElement('a'); a.className = 'tile'; a.href = '#p' + i;
   a.innerHTML = '<span class="tile-shot' + (P.key === 'aldaba' ? ' phone' : '') + '">' + (CAPS ? '<img src="' + P.thumb + '" alt="" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">' : '') + '</span><span class="tile-cap"><b>' + P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA') + '</b><span>' + P.what + '</span></span>';
   tilesEl.appendChild(a);
@@ -1143,7 +1212,7 @@ PF.PROJECTS.forEach((P, i) => {
 const tileCam = new THREE.PerspectiveCamera(camera.fov, 1, 0.3, 400);
 const PANEL_BG = new THREE.Color('#FAF7F1'), STUDIO_BG = new THREE.Color('#E8E0D3'), studioMat = new THREE.MeshStandardMaterial({ color: STUDIO_BG, roughness: 0.95, metalness: 0 });
 let gridDirty = true, hoverTile = -1, hoverT = 0, settleTile = -1;
-tilesEl.querySelectorAll('.tile').forEach((a, i) => {
+if (!GAL) tilesEl.querySelectorAll('.tile').forEach((a, i) => {
   const on = () => { if (hoverTile >= 0 && hoverTile !== i) settleTile = hoverTile; hoverTile = i; hoverT = 0; };
   const off = () => { if (hoverTile === i) { hoverTile = -1; settleTile = i; } };
   a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', on); a.addEventListener('blur', off);
@@ -1213,7 +1282,7 @@ function frame() {
   cur.sx += (-panelFrac() / 2 - cur.sx) * kk; cur.sy += ((isStacked() ? 0.27 : 0) - cur.sy) * kk;
   // solo se dibujan las maquetas cercanas a la cámara
   if (gridOn) {
-    if (CAPS) { if (gridDirty) { gridDirty = false; layoutTiles(); } return; }   // con capturas, la portada no dibuja 3D
+    if (CAPS || GAL) { if (gridDirty) { gridDirty = false; layoutTiles(); } return; }   // con capturas, la portada no dibuja 3D
     if (gridDirty) renderTiles();
     if (settleTile >= 0) { renderTiles(settleTile, 0); settleTile = -1; }   // al salir, vuelve a la toma quieta
     if (hoverTile >= 0 && !reduce) { hoverT += dt; const d = D[dIndex(hoverTile)]; d.update(dt); renderTiles(hoverTile, Math.sin(hoverT * 0.9) * 0.32); }
