@@ -28,8 +28,9 @@
   .lbl{font:500 .74rem/1.2 var(--sans);color:var(--ink);background:rgb(255 252 247 / .92);padding:.24rem .55rem;border-radius:3px;white-space:nowrap;box-shadow:0 1px 3px rgb(40 28 18 / .18)}
   .lbl.warn{color:#fff;background:var(--accent);transition:opacity .25s}
   .lbl.good{color:#fff;background:var(--ok)}
-  .lbl.name{pointer-events:auto;cursor:pointer;font-size:.86rem;font-weight:600;padding:.3rem .6rem;border:0;border-radius:0;box-shadow:none;background:var(--panel);color:var(--ink);text-decoration:none}
-  .lbl.name:hover{background:var(--ink);color:#fff}
+  .lbl.name{pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.12rem;padding:.45rem .85rem .5rem;border:0;border-radius:0;box-shadow:none;background:var(--panel);color:var(--ink);text-decoration:none;text-align:center}
+  .lbl.name b{font-size:1.06rem;font-weight:700;letter-spacing:-.01em} .lbl.name span{font-size:.76rem;font-weight:400;color:var(--muted)}
+  .lbl.name:hover{background:var(--ink);color:#fff} .lbl.name:hover span{color:#E2DACE}
   :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
 
   /* ---------- panel ---------- */
@@ -106,6 +107,15 @@
   @media (prefers-reduced-motion:reduce){ .index .progress,.index a{transition:none} }
 
   main{position:relative;z-index:1;pointer-events:none}
+  #tiles{position:fixed;z-index:5;top:0;right:0;bottom:0;left:var(--panel-w);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:1.4rem 1.6rem;padding:1.6rem 2rem 1.4rem;transition:opacity .3s, visibility 0s}
+  #tiles.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s, visibility 0s linear .3s}
+  .tile{position:relative;display:flex;flex-direction:column;min-height:0;color:var(--ink);text-decoration:none}
+  .tile-shot{flex:1;min-height:0}
+  .tile-cap{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .6rem;padding-top:.45rem}
+  .tile-cap b{font-size:1.18rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+  .tile-cap span{font-size:.84rem;color:var(--muted)}
+  .tile:hover b, .tile:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+  .tile:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   main section{height:84vh;height:84svh;scroll-snap-align:start}
   main section.first{height:100vh;height:100svh}
 
@@ -128,7 +138,9 @@
     .stepnav{display:flex;gap:.4rem;margin-left:auto}
     .stepnav button{font:600 .9rem var(--sans);width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
     #panel.at-end .start{display:flex}
-    #vignette{display:none} #labels .lbl:not(.name){display:none} .lbl.name{font-size:.68rem;padding:.18rem .4rem}
+    #tiles{left:0;bottom:auto;height:var(--tiles-h,43svh)}
+    #tiles{gap:.5rem .6rem;padding:.4rem 1.1rem .7rem} .tile-cap{padding-top:.15rem} .tile-cap b{font-size:.8rem} .tile-cap span{display:none}
+    #vignette{display:none} #labels{display:none}
   }
 </style>
 <script type="importmap">
@@ -142,6 +154,7 @@
 <canvas id="scene" aria-hidden="true"></canvas>
 <div id="vignette" aria-hidden="true"></div>
 <div id="labels"></div>
+<nav id="tiles" aria-label="Proyectos"></nav>
 
 <aside id="panel" class="at-hero">
   <div class="top">
@@ -180,7 +193,7 @@
 <script>
 /* =================== contenido y navegación (no dependen del 3D) =================== */
 const PROJECTS = [
-  { key: 'proyecta', fig: ['3', 'operadores en producción'],
+  { key: 'proyecta', what: 'Proyección para servicios en vivo', fig: ['3', 'operadores en producción'],
     trail: [['Investigación', 'Relevé cómo se proyectaba en un servicio real y dónde se trababa.'], ['Diseño', 'Panel de operador con canciones, placas y vista previa de lo que sale en pantalla.'], ['Desarrollo', 'Next.js, Express, Prisma y PostgreSQL; Socket.IO con salas aisladas.'], ['Despliegue', 'Frontend y backend en Vercel; el backend se empaqueta con Docker.'], ['En uso', 'Desde mayo de 2026, con tres operadores.']], d: 0, name: 'Urban Proyecta', kind: 'Producto en uso', year: 2026,
     h: 'Proyectar un servicio en vivo dependía de una sola persona.',
     result: 'En uso desde mayo de 2026. El servicio ya no depende de una sola persona.',
@@ -189,7 +202,7 @@ const PROJECTS = [
     who: 'Relevé cómo se trabajaba en un servicio real, diseñé el panel y programé todo, incluida la sincronización en tiempo real.',
     stack: 'Next.js, Socket.IO, Express, PostgreSQL',
     links: [['Probar la demo', 'https://urban-proyecta-frontend.vercel.app/dashboard', 1], ['Leer el caso', '/projects/urban-proyecta'], ['Código', 'https://github.com/RicardoNigrelli/live-worship-projection']] },
-  { key: 'songbook', fig: ['5', 'músicos lo usan cada semana'],
+  { key: 'songbook', what: 'Cancionero y setlists para bandas', fig: ['5', 'músicos lo usan cada semana'],
     trail: [['Investigación', 'Relevé cómo coordinaba el equipo por WhatsApp y qué se perdía en el camino.'], ['Diseño', 'Atril, setlists y convocatoria, con permisos para líder, editor y miembro.'], ['Desarrollo', 'Next.js, Drizzle, PostgreSQL en Neon, Web Push y Zod.'], ['Calidad', '29 pruebas automatizadas y una ronda de QA de punta a punta en producción con los tres roles, por versión.'], ['Despliegue', 'Vercel con base serverless en Neon.']], d: 1, name: 'Urban Songbook', kind: 'Producto en uso', year: 2026,
     h: 'El repertorio de la banda se perdía entre mensajes de WhatsApp.',
     result: 'Con tres roles y permisos distintos: líder, editor y miembro.',
@@ -198,7 +211,7 @@ const PROJECTS = [
     who: 'Diseñé el producto, el modelo de datos y la transposición de acordes. Antes de cada versión hago una ronda de pruebas de punta a punta.',
     stack: 'Next.js, Drizzle, PostgreSQL, Web Push',
     links: [['Leer el caso', '/projects/urban-songbook', 1]] },
-  { key: 'factura', fig: ['0', 'facturas duplicadas'],
+  { key: 'factura', what: 'Facturación electrónica sin duplicados', fig: ['0', 'facturas duplicadas'],
     trail: [['Investigación', 'Estudié los servicios WSAA y WSFEv1 de AFIP y sus reglas de numeración.'], ['Diseño', 'Flujo pedido, cola, control de duplicados, AFIP y CAE, con registro de cada llamada.'], ['Desarrollo', 'NestJS, BullMQ, Redis y PostgreSQL.'], ['Calidad', 'Pruebas automatizadas de numeración, mapeo e integración con AFIP, más una prueba de seguridad.'], ['Despliegue', 'Docker Compose con AFIP y la empresa simulados; demo pública con Swagger.']], d: 2, name: 'Facturación electrónica ARCA', kind: 'Backend', year: 2026,
     h: 'Un reintento podía facturar dos veces la misma venta.',
     result: 'Un pedido, una factura, siempre. Cada factura se rastrea hasta la autorización de AFIP.',
@@ -207,7 +220,7 @@ const PROJECTS = [
     who: 'Estudié los servicios de AFIP, diseñé el flujo y programé el backend: colas con reintentos, control de duplicados y registro de cada llamada.',
     stack: 'NestJS, BullMQ, Redis, PostgreSQL',
     links: [['Probar la API', 'https://nestjs-facturacion-electronica-demo.vercel.app/api/docs', 1], ['Leer el caso', '/projects/facturacion-arca'], ['Código', 'https://github.com/RicardoNigrelli/nestjs-facturacion-electronica-demo']] },
-  { key: 'aldaba', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
+  { key: 'aldaba', what: 'Asistente de voz en el celular', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
     h: 'Resolver lo cotidiano en el celular obliga a dejar lo que estás haciendo y teclear.',
     result: 'Instalada en mi celular personal desde noviembre de 2026; sus servicios propios corren en la nube.',
     p: 'Tareas, recordatorios, alarmas o una búsqueda rápida pedían desbloquear el teléfono, buscar la app y escribir, aunque tuvieras las manos ocupadas.',
@@ -215,7 +228,7 @@ const PROJECTS = [
     trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
     stack: 'Kotlin, Android, Gemini Live API, Docker',
     links: [['Ver la página del proyecto', '/aldaba', 1]] },
-  { key: 'tribux', fig: ['5', 'personas en la prueba de usabilidad'],
+  { key: 'tribux', what: 'App para descubrir recitales', fig: ['5', 'personas en la prueba de usabilidad'],
     trail: [['Investigación', 'Reporte UX, persona y definición del MVP.'], ['Diseño', 'Bocetos a mano, wireframes sobre grilla y pantallas finales en Figma.'], ['Validación', 'Prueba de usabilidad con 5 personas sobre tres tareas, con métricas de eficacia, eficiencia y satisfacción.']], d: 4, name: 'TribuXmusic', kind: 'Diseño UI', year: 2025,
     h: 'Los jóvenes se pierden recitales porque la agenda está dispersa.',
     result: 'La prueba mostró dos fallas antes de programar: la confirmación de reserva y el detalle del evento.',
@@ -224,7 +237,7 @@ const PROJECTS = [
     who: 'Investigación, definición del MVP, wireframes, pantallas finales y prueba de usabilidad.',
     stack: 'Figma, investigación UX, pruebas de usabilidad',
     links: [['Ver en Figma', 'https://www.figma.com/design/wdTj3Sr9jJchEHiP1HwW69/Proyecto-UI---Ricardo-Nigrelli?node-id=0-1&t=bmpK6egcdPWVxEO6-1', 1], ['Leer el caso', '/projects/ui-design-project']] },
-  { key: 'citas', fig: ['5', 'problemas de seguridad identificados'],
+  { key: 'citas', what: 'Seguridad en apps de citas', fig: ['5', 'problemas de seguridad identificados'],
     trail: [['Investigación', 'Entrevistas, análisis de la competencia, personas y recorridos.'], ['Diseño', 'Prototipo de funciones de seguridad en Figma.'], ['Validación', 'Prueba del prototipo con usuarias.']], d: 5, name: 'UX Citas Seguras', kind: 'Investigación UX', year: 2024,
     h: 'Las apps de citas no ayudan a cuidarse antes de un primer encuentro.',
     result: 'Surgieron de entrevistas; para resolverlos prototipé tres funciones nuevas en Figma.',
@@ -233,7 +246,7 @@ const PROJECTS = [
     who: 'Proyecto final del curso de UX/UI de Talento Tech: investigación, diseño y prototipo.',
     stack: 'Figma, entrevistas, prototipado',
     links: [['Ver la presentación', 'https://docs.google.com/presentation/d/1por20vgzmDIxu-0HylNDiSlD3v0UgIRO/edit', 1], ['Leer el caso', '/projects/ux-citas-seguras']] },
-  { key: 'boda', fig: ['2', 'semanas de diseño a publicación'],
+  { key: 'boda', what: 'Web de evento con confirmación', fig: ['2', 'semanas de diseño a publicación'],
     trail: [['Diseño', 'Sitio pensado primero para el celular.'], ['Desarrollo', 'Next.js, Tailwind CSS y Framer Motion, con confirmación de asistencia.'], ['Despliegue', 'Publicado con dominio propio.']], d: 6, name: 'Falsa Boda', kind: 'Sitio de evento', year: 2024,
     h: 'Los invitados necesitaban confirmar asistencia en un minuto, desde el celular.',
     result: 'Sitio publicado con toda la información del evento y la confirmación integrada.',
@@ -242,7 +255,7 @@ const PROJECTS = [
     who: 'Diseño y desarrollo completos.',
     stack: 'Next.js, Tailwind CSS, Framer Motion',
     links: [['Ver el sitio', 'https://falsaboda.urbanbuenosaires.org/', 1], ['Leer el caso', '/projects/falsa-boda']] },
-  { key: 'subs', fig: ['24', 'horas, hecho en solitario'],
+  { key: 'subs', what: 'Subtítulos y traducción en vivo', fig: ['24', 'horas, hecho en solitario'],
     trail: [['Investigación', 'Medí los límites de la Gemini Live API antes de la hackathon.'], ['Diseño', 'Vista del público en el celular y panel de producción para varias salas.'], ['Desarrollo', 'Python, aiohttp y WebSockets: un proceso por sala y un hub central.'], ['Calidad', 'Reportes de QA por etapa y mediciones reproducibles desde el README.'], ['Despliegue', 'Empaquetado con Docker; modo replay sin clave ni costo.']], d: 3, name: 'Subtítulos en vivo', kind: 'Hackathon de 24 horas', year: 2026,
     h: 'En una conferencia con varias salas, no todos entienden el idioma de cada charla.',
     result: 'Dos charlas simultáneas de 11 minutos, transcriptas y traducidas sin huecos.',
@@ -512,7 +525,7 @@ const groundMat = TEMA === 'real' ? new THREE.MeshStandardMaterial({ map: texFro
   : TEMA === 'dibujo' ? new THREE.MeshStandardMaterial({ map: texFrom(speckCanvas('#EEE6D3', 8, 512), [40, 14]), roughness: 1 })
   : new THREE.MeshStandardMaterial({ map: gridTex, roughness: 1, envMapIntensity: 0.3 });
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(480, 160), groundMat);
-ground.rotation.x = -Math.PI / 2; ground.position.set(10, 0, -16); ground.receiveShadow = true; scene.add(ground);
+ground.rotation.x = -Math.PI / 2; ground.position.set(66, 0, 0); ground.receiveShadow = true; scene.add(ground);
 const pulseGeo = new THREE.SphereGeometry(0.09, 16, 12);
 const pulseMat = new THREE.MeshStandardMaterial({ color: ACCENT, emissive: ACCENT, emissiveIntensity: T.bloom ? 2.2 : 0.6, roughness: 0.5 });
 M.accent.color.copy(ACCENT);
@@ -1093,15 +1106,17 @@ if (TEMA === 'plano') {
 }
 
 /* =================== orden de exhibición: las maquetas se ubican según el orden del panel =================== */
-const COLS = 2, COL_GAP = 20, ROW_GAP = 11.5, ROWS = Math.ceil(PF.PROJECTS.length / COLS);
-PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.set((i % COLS) * COL_GAP, 0, -(ROWS - 1 - Math.floor(i / COLS)) * ROW_GAP); });
-const GRID_C = V3g((COLS - 1) * COL_GAP / 2, 1, -(ROWS - 1) * ROW_GAP / 2);
-function V3g(x, y, z) { return new THREE.Vector3(x, y, z); }
-// nombre de cada proyecto sobre su maqueta, visible en la vista general
+PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.set(i * SPACING, 0, 0); });
+// portada: una celda por proyecto, cada una con su propia cámara
+const tilesEl = document.getElementById('tiles'), vignetteEl = document.getElementById('vignette') || document.createElement('div');
 PF.PROJECTS.forEach((P, i) => {
-  const a = document.createElement('a'); a.className = 'lbl name'; a.href = '#p' + i; a.textContent = P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA');
-  const o = new CSS2DObject(a); o.userData = { proj: 'overview' }; labels.push(o); o.position.set(0, 0.4, 5.1); D[P.d].G.add(o);
+  const a = document.createElement('a'); a.className = 'tile'; a.href = '#p' + i;
+  a.innerHTML = '<span class="tile-shot"></span><span class="tile-cap"><b>' + P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA') + '</b><span>' + P.what + '</span></span>';
+  tilesEl.appendChild(a);
 });
+const tileCam = new THREE.PerspectiveCamera(camera.fov, 1, 0.3, 400);
+const PANEL_BG = new THREE.Color('#FAF7F1'), STUDIO_BG = new THREE.Color('#E8E0D3'), studioMat = new THREE.MeshStandardMaterial({ color: STUDIO_BG, roughness: 0.95, metalness: 0 });
+let gridDirty = true;
 const dIndex = i => PF.PROJECTS[i].d;
 
 /* =================== cámara =================== */
@@ -1113,8 +1128,8 @@ function fitDist(width) {
   return Math.max(width / (2 * tanV * (regionW / innerHeight)), (width * 0.62) / (2 * tanV * (regionH / innerHeight))) * 1.06;
 }
 function shotOf(stop, mode) {
-  if (stop <= 0) return { look: GRID_C.clone().add(V3(0, 0, 1.2)), dir: V3(0, 0.84, 0.54), zoom: isStacked() ? 2.75 : 3.45 };   // portada: todo el tablero
-  if (stop >= PF.N + 1) return { look: GRID_C.clone().add(V3(0, 0, 1.2)), dir: V3(0.06, 0.84, 0.54), zoom: isStacked() ? 2.75 : 3.45 };  // cierre: el tablero completo
+  if (stop <= 0) { const d = D[dIndex(0)], sh = d.shots.s; return { look: V3(...sh.look).add(d.G.position), dir: V3(...sh.dir), zoom: sh.zoom }; }   // detrás de la grilla, listo para el primer proyecto
+  if (stop >= PF.N + 1) { const d = D[dIndex(PF.N - 1)], sh = d.shots.s; return { look: V3(...sh.look).add(d.G.position), dir: V3(...sh.dir), zoom: sh.zoom }; }
   const d = D[dIndex(stop - 1)], sh = d.shots[mode];
   return { look: V3(...sh.look).add(d.G.position), dir: V3(...sh.dir), zoom: sh.zoom };
 }
@@ -1143,7 +1158,7 @@ function buildComposer() {
   if (T.bloom) composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), T.bloom, 0.4, 0.96));
   composer.addPass(new OutputPass());
 }
-function resize() { renderer.setSize(innerWidth, innerHeight, false); labelRenderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); buildComposer(); renderer.shadowMap.needsUpdate = true; }
+function resize() { gridDirty = true; renderer.setSize(innerWidth, innerHeight, false); labelRenderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); buildComposer(); renderer.shadowMap.needsUpdate = true; }
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); }); resize();
 D.forEach(d => d.setMode('s'));
 
@@ -1158,16 +1173,19 @@ function frame() {
   const k = PF.k, dk = k >= 0 ? dIndex(k) : -1, mode = k >= 0 ? PF.mode : 's', overview = k < 0;
   D.forEach((d, i) => d.setMode(i === dk ? mode : overview || PF.PROJECTS.findIndex(p => p.d === i) < k ? 's' : 'p'));
   if (!reduce && dk >= 0) D[dk].update(dt);
-  const showNames = PF.frac < 0.35 || PF.frac > PF.N + 0.65;
-  for (const o of labels) o.visible = o.userData.proj === 'overview' ? showNames : o.userData.proj === dk && (!o.userData.mode || o.userData.mode === mode);
+  for (const o of labels) o.visible = o.userData.proj === dk && (!o.userData.mode || o.userData.mode === mode);
+  const gridOn = PF.frac < 0.5 || PF.frac > PF.N + 0.5;
+  tilesEl.classList.toggle('off', !gridOn); vignetteEl.style.opacity = gridOn ? '0' : ''; labelsEl.style.visibility = gridOn ? 'hidden' : '';
   const t = cameraTarget(), kk = reduce ? 1 : 1 - Math.pow(0.002, dt), drift = reduce || LOW ? 0 : 1;
   const dir = t.dir.clone().applyAxisAngle(V3(0, 1, 0), drift * (Math.sin(time * 0.15) * 0.025 + pointer.x * 0.06)); dir.y += drift * pointer.y * -0.035;
   cur.pos.lerp(t.look.clone().addScaledVector(dir.normalize(), t.dist), kk); cur.look.lerp(t.look, kk);
   cur.sx += (-panelFrac() / 2 - cur.sx) * kk; cur.sy += ((isStacked() ? 0.27 : 0) - cur.sy) * kk;
   // solo se dibujan las maquetas cercanas a la cámara
-  D.forEach(d => d.G.visible = overview || (Math.abs(d.G.position.z - cur.look.z) < 7 && Math.abs(d.G.position.x - cur.look.x) < 34));   // en un proyecto, solo su fila: la de adelante taparía la toma
+  if (gridOn) { if (gridDirty) renderTiles(); return; }
+  gridDirty = true;
+  D.forEach(d => d.G.visible = Math.abs(d.G.position.x - cur.look.x) < 30);
   // la zona de sombras se agranda en la vista general
-  const sb = cur.pos.distanceTo(cur.look) > 60 ? 52 : 13;
+  const sb = 13;
   if (sun.shadow.camera.right !== sb) { Object.assign(sun.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, far: sb > 13 ? 140 : 60 }); sun.shadow.camera.updateProjectionMatrix(); renderer.shadowMap.needsUpdate = true; }
   const camDist = cur.pos.distanceTo(cur.look); scene.fog.near = camDist * 2.2; scene.fog.far = camDist * 4.5;
   const moved = cur.pos.distanceToSquared(lastCamPos) > 1e-5; lastCamPos.copy(cur.pos);
@@ -1181,6 +1199,46 @@ function frame() {
   if (composer) composer.render(); else renderer.render(scene, camera);
   labelRenderer.render(scene, camera);
 }
+// la grilla de la portada: cada maqueta en su celda, dibujada una vez (la escena está quieta)
+function renderTiles() {
+  gridDirty = false;
+  if (isStacked()) { const top = document.querySelector('#panel .top').getBoundingClientRect().bottom + 4, bot = document.getElementById('panel').getBoundingClientRect().top; tilesEl.style.top = top + 'px'; tilesEl.style.height = Math.max(120, bot - top) + 'px'; }
+  else { tilesEl.style.top = ''; tilesEl.style.height = ''; }
+  const H = innerHeight, cells = tilesEl.querySelectorAll('.tile-shot');
+  const oc = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha(), oMat = ground.material, oBg = scene.background, oFog = scene.fog.color.clone();
+  renderer.setClearColor(PANEL_BG, 1); renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, H); renderer.clear();
+  ground.material = studioMat; scene.background = STUDIO_BG; scene.fog.color.copy(STUDIO_BG);
+  renderer.setScissorTest(true);
+  const tanV = Math.tan(THREE.MathUtils.degToRad(tileCam.fov / 2));
+  cells.forEach((c, i) => {
+    const r = c.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
+    const d = D[dIndex(i)];
+    D.forEach(x => x.G.visible = x === d);
+    // la maqueta entera, desde el ángulo propio de su toma de solución
+    const sd = V3(...d.shots.s.dir).normalize(), dir = V3(sd.x, Math.max(sd.y, 0.5), sd.z).normalize(), asp = r.width / r.height;
+    // encuadre medido: se ajusta la distancia hasta que la caja de la maqueta entra con margen
+    const box = d.box || (d.box = new THREE.Box3().setFromObject(d.G, true)), look = box.getCenter(new THREE.Vector3()), corners = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(V3(x, y, z));
+    let dist = 20;
+    tileCam.aspect = asp; tileCam.clearViewOffset();
+    tileCam.updateProjectionMatrix();
+    for (let it = 0; it < 4; it++) {
+      tileCam.position.copy(look).addScaledVector(dir, dist); tileCam.lookAt(look); tileCam.updateMatrixWorld();
+      let m = 0; for (const c of corners) { const q = c.clone().project(tileCam); m = Math.max(m, Math.abs(q.x), Math.abs(q.y)); }
+      dist *= m / 0.94;
+    }
+    tileCam.position.copy(look).addScaledVector(dir, dist); tileCam.lookAt(look);
+    scene.fog.near = dist * 2.2; scene.fog.far = dist * 4.5;
+    sun.target.position.copy(look); sun.position.copy(look).add(SUN_OFF); sun.target.updateMatrixWorld();
+    if (rim) { rim.target.position.copy(look); rim.position.copy(look).add(RIM_OFF); rim.target.updateMatrixWorld(); }
+    renderer.shadowMap.needsUpdate = true;
+    renderer.setViewport(r.left, H - r.bottom, r.width, r.height); renderer.setScissor(r.left, H - r.bottom, r.width, r.height);
+    renderer.render(scene, tileCam);
+  });
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, H);
+  renderer.setClearColor(oc, oa); ground.material = oMat; scene.background = oBg; scene.fog.color.copy(oFog);
+}
+addEventListener('resize', () => { gridDirty = true; });
 window.__three = { renderer };
 frame();
 </script>
