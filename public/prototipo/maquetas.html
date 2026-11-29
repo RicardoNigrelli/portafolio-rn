@@ -296,8 +296,8 @@
 </style>
 <script type="importmap">
 { "imports": {
-  "three": "https://unpkg.com/three@0.160.0/build/three.module.min.js",
-  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  "three": "/vendor/three/build/three.module.min.js",
+  "three/addons/": "/vendor/three/jsm/"
 }}
 </script>
 </head>
@@ -354,7 +354,7 @@
 
 <script>
 /* =================== contenido y navegación (no dependen del 3D) =================== */
-const GAL_MODE = new URLSearchParams(location.search).get('portada') === 'galeria';
+const GAL_MODE = new URLSearchParams(location.search).get('portada') !== 'recorrido';
 const PROJECTS = [
   { key: 'proyecta', pc: 'Una sola persona y una sola computadora sostenían toda la proyección: si la computadora fallaba, la sala se quedaba sin letras.', sc: 'Cualquier operador proyecta desde su celular, y cada sala tiene su propio control.', thumb: '/images/projects/urban-proyecta.png', what: 'Sistema de proyección para servicios en vivo', fig: ['3', 'operadores en producción'],
     trail: [['Investigación', 'Relevé cómo se proyectaba en un servicio real y dónde se trababa.'], ['Diseño', 'Panel de operador con canciones, placas y vista previa de lo que sale en pantalla.'], ['Desarrollo', 'Next.js, Express, Prisma y PostgreSQL; Socket.IO con salas aisladas.'], ['Despliegue', 'Demo pública con el frontend en Vercel y el backend como contenedor Docker, con su base PostgreSQL incluida.'], ['En uso', 'Desde mayo de 2026, con tres operadores.']], d: 0, name: 'Urban Proyecta', kind: 'Producto en uso', year: 2026,
@@ -459,7 +459,7 @@ PROJECTS.forEach((P, i) => {
   stage.insertBefore(v, contactView);
   const a = document.createElement('a'); a.href = '#p' + i; a.textContent = P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA'); a.dataset.i = i; indexNav.appendChild(a);
 });
-if (new URLSearchParams(location.search).get('portada') === 'galeria') track.style.display = 'none';
+if (new URLSearchParams(location.search).get('portada') !== 'recorrido') track.style.display = 'none';
 track.innerHTML = '<section class="first" id="inicio"></section>' + PROJECTS.map((_, i) => `<section class="duo" id="p${i}"><i></i></section>`).join('') + '<section id="contacto"></section>';
 const stops = [...track.querySelectorAll('section')];
 
@@ -1350,7 +1350,7 @@ if (TEMA === 'plano') {
 PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.set(i * SPACING, 0, 0); });
 // portada: una celda por proyecto, cada una con su propia cámara
 const CAPS = new URLSearchParams(location.search).get('grilla') === 'capturas';
-const GAL = new URLSearchParams(location.search).get('portada') === 'galeria';
+const GAL = new URLSearchParams(location.search).get('portada') !== 'recorrido';
 const STATUS = { proyecta: 'Producto en uso, 2026', songbook: 'Producto en uso, 2026', aldaba: 'En uso personal, 2026', tribux: 'Concepto de diseño UI, 2025',
   citas: 'Proyecto final de curso, 2024', factura: 'Demo de API backend, 2026', boda: 'Sitio de evento, 2024', subs: 'Hackathon de 24 horas, 2026' };
 const STAGE = {
