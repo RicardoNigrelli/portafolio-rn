@@ -122,6 +122,10 @@
   .tile:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
   main section{height:84vh;height:84svh;scroll-snap-align:start}
   main section.first{height:100vh;height:100svh}
+  main section.duo{position:relative;height:168vh;height:168svh}
+  main section.duo i{position:absolute;left:0;top:84vh;top:84svh;width:1px;height:1px;scroll-snap-align:start}
+  .switch .next{margin-left:auto;align-self:center;font:500 .84rem var(--sans);color:var(--accent);background:none;border:0;padding:0;cursor:pointer;display:none}
+  .view[data-mode="p"] .switch .next{display:inline}
 
   @media (max-height:760px) and (min-width:761px){ .who,.trail{display:none} .proj h2{font-size:clamp(1.6rem,2.3vw,2.6rem)} }
 
@@ -282,20 +286,19 @@ PROJECTS.forEach((P, i) => {
     <h2>${esc(P.h)}</h2>
     <p class="fig"><strong>${esc(P.fig[0])}</strong><span>${esc(P.fig[1])}</span></p>
     <p class="result">${esc(P.result)}</p>
-    <div class="switch" role="group" aria-label="Ver el problema o la solución"><button type="button" class="p" data-i="${i}" data-m="p" aria-pressed="false">Problema</button><button type="button" class="s" data-i="${i}" data-m="s" aria-pressed="true">Solución</button></div>
+    <div class="switch" role="group" aria-label="Ver el problema o la solución"><button type="button" class="p" data-i="${i}" data-m="p" aria-pressed="false">Problema</button><button type="button" class="s" data-i="${i}" data-m="s" aria-pressed="true">Solución</button><button type="button" class="next" data-sol="${i}">Bajá para ver la solución ↓</button></div>
     <p class="say" data-say></p>
     <dl class="trail" aria-label="Qué hice en cada etapa">${P.trail.map(([k, t]) => `<dt>${esc(k)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>
     <div class="links">${P.links.map(([t, h, pri]) => `<a ${pri ? 'class="btn"' : ''} href="${h}">${esc(t)}</a>`).join('')}</div>`;
   stage.insertBefore(v, contactView);
   const a = document.createElement('a'); a.href = '#p' + i; a.textContent = P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA'); a.dataset.i = i; indexNav.appendChild(a);
 });
-track.innerHTML = '<section class="first" id="inicio"></section>' + PROJECTS.map((_, i) => `<section id="p${i}"></section>`).join('') + '<section id="contacto"></section>';
+track.innerHTML = '<section class="first" id="inicio"></section>' + PROJECTS.map((_, i) => `<section class="duo" id="p${i}"><i></i></section>`).join('') + '<section id="contacto"></section>';
 const stops = [...track.querySelectorAll('section')];
 
 // estado compartido con la escena 3D
 const PF = window.PF = { stop: 0, frac: 0, k: -1, mode: 's', N, PROJECTS };
 const touched = new Set();
-let autoTimer = null;
 function setMode(i, m, user) {
   const v = document.getElementById('v-' + PROJECTS[i].key);
   v.dataset.mode = m; v.querySelector('[data-say]').textContent = PROJECTS[i][m];
@@ -306,17 +309,23 @@ function setMode(i, m, user) {
 }
 PROJECTS.forEach((_, i) => setMode(i, 's'));
 document.addEventListener('click', e => {
-  const b = e.target.closest('.switch button'); if (b) { clearTimeout(autoTimer); setMode(+b.dataset.i, b.dataset.m, true); return; }
+  const sol = e.target.closest('[data-sol]'); if (sol) { stops[+sol.dataset.sol + 1].querySelector('i').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); return; }
+  const b = e.target.closest('.switch button'); if (b) { setMode(+b.dataset.i, b.dataset.m, true); return; }
   const n = e.target.closest('[data-nav]'); if (n) { const t = Math.max(0, Math.min(N + 1, PF.stop + +n.dataset.nav)); stops[t].scrollIntoView(); }
 });
+// cada parada tiene un tramo quieto: en los proyectos va del problema (inicio) a la solución (segundo punto de anclaje)
+const holdOf = el => el.classList.contains('duo') ? [el.offsetTop, el.offsetTop + el.querySelector('i').offsetTop] : [el.offsetTop, el.offsetTop];
 function stepFromScroll() {
-  const y = scrollY + innerHeight * 0.5;
+  const y = scrollY;
   for (let i = 0; i < stops.length - 1; i++) {
-    const a = stops[i].offsetTop + stops[i].offsetHeight * 0.5, b = stops[i + 1].offsetTop + stops[i + 1].offsetHeight * 0.5;
-    if (y < a) return i; if (y < b) return i + (y - a) / (b - a);
+    const [a0, a1] = holdOf(stops[i]), [b0] = holdOf(stops[i + 1]);
+    if (y < a0) return i; if (y <= a1) return i; if (y < b0) return i + (y - a1) / (b0 - a1);
   }
   return stops.length - 1;
 }
+// dentro del proyecto: la primera mitad del tramo muestra el problema, la segunda la solución
+function phaseOf(k) { const el = stops[k + 1], [a0, a1] = holdOf(el); return scrollY < (a0 + a1) / 2 ? 'p' : 's'; }
+let lastPhase = '';
 const views = [...stage.querySelectorAll('.view')], idx = [...indexNav.querySelectorAll('a')];
 const progress = document.createElement('span'); progress.className = 'progress'; progress.setAttribute('aria-hidden', 'true'); indexNav.prepend(progress);
 let lastStop = -1;
@@ -324,7 +333,11 @@ function onScroll() {
   const s = stepFromScroll(); const stop = Math.round(s);
   PF.frac = s; PF.stop = stop;
   indexNav.style.setProperty('--p', Math.min(1, s / (N + 1)).toFixed(3));
-  if (stop === lastStop) return; lastStop = stop;
+  if (stop === lastStop) {
+    if (PF.k >= 0) { const ph = phaseOf(PF.k); if (ph !== lastPhase) { lastPhase = ph; setMode(PF.k, ph); } }
+    return;
+  }
+  lastStop = stop;
   const k = stop >= 1 && stop <= N ? stop - 1 : -1; PF.k = k;
   const id = k >= 0 ? 'v-' + PROJECTS[k].key : stop === 0 ? 'v-hero' : 'v-contact';
   views.forEach(v => v.classList.toggle('on', v.id === id));
@@ -333,11 +346,9 @@ function onScroll() {
   document.querySelector('#start .go').firstChild.textContent = id === 'v-contact' ? 'Volver a los proyectos ' : 'Recorrer los proyectos ';
   document.querySelector('#start .go span').textContent = id === 'v-contact' ? '↑' : '↓';
   idx.forEach(a => { const i = +a.dataset.i; a.classList.toggle('on', i === k); a.classList.toggle('done', k >= 0 ? i < k : stop > N); if (i === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  clearTimeout(autoTimer);
   if (k >= 0) {
-    // al llegar: muestra el "antes" un momento y pasa solo a la solución, salvo que la persona ya haya elegido
-    if (!touched.has(k) && !reduceMotion) { setMode(k, 'p'); autoTimer = setTimeout(() => setMode(k, 's'), 2600); }
-    PF.mode = document.getElementById(id).dataset.mode;
+    // el paso del problema a la solución lo decide el scroll, no un temporizador
+    lastPhase = phaseOf(k); setMode(k, lastPhase);
   }
   fitView(document.getElementById(id));
 }
