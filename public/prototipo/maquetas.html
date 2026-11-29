@@ -116,9 +116,9 @@
   .tile{position:relative;display:flex;flex-direction:column;min-height:0;color:var(--ink);text-decoration:none}
   .tile-shot{flex:1;min-height:0}
   #tiles.caps{background:var(--panel)}
-  #tiles.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto;align-content:start;gap:0 2rem;padding:2rem 2.2rem 1rem;background:var(--panel);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-  .g-head{grid-column:1/-1;display:flex;align-items:baseline;gap:.6rem;margin:0 0 1.2rem;font-size:.95rem;font-weight:600;color:var(--ink)} .g-head span{color:var(--muted);font-weight:500}
-  .gcard{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;align-content:start}   /* los renglones se alinean entre las tarjetas de una fila */
+  #tiles.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:var(--stage,10rem) auto auto auto auto auto;align-content:start;gap:0 2rem;padding:3.6rem 2.2rem 0;background:transparent;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-snap-type:y mandatory;scroll-padding-top:3.6rem}
+  .g-head{position:absolute;top:1.4rem;left:2.2rem;display:flex;align-items:baseline;gap:.6rem;margin:0;font-size:.95rem;font-weight:600;color:var(--ink)} .g-head span{color:var(--muted);font-weight:500}
+  .gcard{scroll-snap-align:start;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;align-content:start}   /* los renglones se alinean entre las tarjetas de una fila */
   .gcard h3{margin:.9rem 0 0;font-size:1.4rem;font-weight:700;letter-spacing:-.015em;line-height:1.15}
   .g-what{margin:.15rem 0 0;font-size:.88rem;color:var(--muted)}
   .g-ps{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:5.2rem 1fr;gap:.35rem .9rem;margin:.9rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);font-size:.9rem;line-height:1.4}
@@ -127,15 +127,18 @@
   .g-act a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   .g-act a:first-child{color:var(--accent)}
   .g-act a:hover{text-decoration-thickness:2px}
-  .g-stage{position:relative;height:10rem;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem 1.2rem}
+  .g-stage{position:relative;height:auto;min-height:0;overflow:hidden;transition:background-color .35s ease;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem 1.2rem}
   .g-logo{display:block;height:1.35rem;width:auto;align-self:flex-start}
-  .g-tag{position:absolute;top:2.75rem;left:1.2rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+  .g-tag{margin:.3rem 0 auto;line-height:1;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
   .g-word{font-weight:700;letter-spacing:-.01em}
+  .g-stage>*{transition:opacity .3s ease}
+  .g-stage.live{background:transparent !important;filter:none !important;outline:1px solid var(--line);outline-offset:-1px}
+  .g-stage.live>*{opacity:0}
   .g-proyecta .g-stage{background:#121212;color:#fff} .g-proyecta .g-tag{color:#3FB8AF}
   .g-screens{display:flex;gap:.5rem;align-self:flex-end;width:100%}
   .g-screens i{flex:1;font:600 .62rem var(--sans);font-style:normal;color:#fff;background:#000;border:1px solid #2C2C2C;border-bottom:3px solid #1F8A82;padding:1.1rem .4rem;text-align:center;text-transform:uppercase;letter-spacing:.06em}
   .g-songbook .g-stage{background:#0B0B0B;color:#fff} .g-songbook .g-tag{color:#5FD3E0}
-  .g-chart{display:flex;flex-direction:column;font:500 .95rem/1.15 var(--sans);color:#F2F2F2;align-self:flex-end;width:100%}
+  .g-chart{display:flex;flex-direction:column;font:500 1.15rem/1.2 var(--sans);color:#F2F2F2;align-self:flex-end;width:100%}
   .g-chart b{font:700 .78rem 'JetBrains Mono', monospace;color:#5FD3E0;white-space:pre}
   .g-factura .g-stage{background:#DCE3EA;color:#14202B}
   .g-factura .g-word{position:absolute;left:1.2rem;top:1rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#4A5A6A}
@@ -207,7 +210,7 @@
     #panel.at-end .start{display:flex}
     body.caps-mode #panel.at-hero .top{background:linear-gradient(var(--panel) 70%, transparent)}
     #tiles{left:0;bottom:auto;height:var(--tiles-h,43svh)}
-    #tiles.gal{grid-template-columns:1fr;padding:1rem 1.1rem 2rem;gap:0} .g-act{padding-bottom:2rem} .g-stage{height:9rem}
+    #tiles.gal{grid-template-columns:1fr;padding:1rem 1.1rem 2rem;gap:0;grid-auto-rows:9rem auto auto auto auto auto;scroll-snap-type:none;background:var(--panel)} .g-head{position:static;grid-column:1/-1;margin-bottom:1rem} .g-act{padding-bottom:2rem}
     #tiles{gap:.5rem .6rem;padding:.4rem 1.1rem .7rem} .tile-cap{padding-top:.15rem} .tile-cap b{font-size:.8rem} .tile-cap span{display:none}
     #vignette{display:none} #labels{display:none}
   }
@@ -1189,7 +1192,7 @@ const CAPS = new URLSearchParams(location.search).get('grilla') === 'capturas';
 const GAL = new URLSearchParams(location.search).get('portada') === 'galeria';
 const STAGE = {
   proyecta: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Proyecta</span><span class="g-screens"><i>Glorioso día</i><i>Glorioso día</i><i>Glorioso día</i></span>',
-  songbook: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Songbook</span><span class="g-chart"><b>E        A</b>Grande es tu nombre<b>C#m    B</b>en toda la tierra</span>',
+  songbook: '<img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Songbook</span><span class="g-chart"><b>E        A</b>Grande es tu nombre</span>',
   factura: '<span class="g-word">Facturación ARCA</span><span class="g-inv"><b>Factura B</b><span>0001-00000042</span><i></i><i></i><i class="s"></i><span class="g-cae">CAE aprobado</span></span><span class="g-inv g-inv-dup"><b>Factura B</b><span>0001-00000042</span><i></i><i></i><i class="s"></i><em>Duplicado rechazado</em></span>',
   aldaba: '<span class="g-face"><i></i><i></i></span><span class="g-time">2:21</span><span class="g-word">Aldaba</span>',
   tribux: '<span class="g-word">TRIBUX<br>MUSIC</span><span class="g-gig">Festival de Rock<small>Sábado 21 h</small></span>',
@@ -1217,6 +1220,50 @@ PF.PROJECTS.forEach((P, i) => {
 const tileCam = new THREE.PerspectiveCamera(camera.fov, 1, 0.3, 400);
 const PANEL_BG = new THREE.Color('#FAF7F1'), STUDIO_BG = new THREE.Color('#E8E0D3'), studioMat = new THREE.MeshStandardMaterial({ color: STUDIO_BG, roughness: 0.95, metalness: 0 });
 let gridDirty = true, hoverTile = -1, hoverT = 0, settleTile = -1;
+let galHover = -1, galWas = false, galT = 0;
+const galStages = GAL ? [...tilesEl.querySelectorAll('.g-stage')] : [];
+function layoutGal() {   // dos filas exactas por pantalla: el escenario toma lo que dejan los textos
+  if (!GAL || isStacked()) { tilesEl.style.removeProperty('--stage'); return; }
+  const cards = [...tilesEl.querySelectorAll('.gcard')], cs = getComputedStyle(tilesEl);
+  const avail = tilesEl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  const text = Math.max(...cards.map(c => c.getBoundingClientRect().height - c.querySelector('.g-stage').getBoundingClientRect().height));
+  tilesEl.style.setProperty('--stage', Math.max(120, Math.floor(avail / 2 - text)) + 'px');
+}
+if (GAL) {
+  tilesEl.querySelectorAll('.gcard').forEach((c, i) => {
+    const on = () => { if (isStacked() || reduce) return; galHover = i; galT = 0; galStages.forEach((s, j) => s.classList.toggle('live', j === i)); };
+    const off = () => { if (galHover === i) { galHover = -1; galStages[i].classList.remove('live'); } };
+    c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off);
+    c.addEventListener('focusin', on); c.addEventListener('focusout', off);
+  });
+  addEventListener('resize', () => setTimeout(layoutGal, 200));
+  document.fonts && document.fonts.ready.then(layoutGal);
+  setTimeout(layoutGal, 300);
+}
+function renderGal(i, spin) {   // dibuja la maqueta dentro del escenario de la tarjeta
+  const H = innerHeight, r = galStages[i].getBoundingClientRect(), d = D[dIndex(i)];
+  const oc = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha(), oMat = ground.material, oBg = scene.background, oFog = scene.fog.color.clone();
+  renderer.setClearColor(PANEL_BG, 1); renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, H); renderer.clear();
+  if (r.bottom > 0 && r.top < H && r.width > 4) {
+    ground.material = studioMat; scene.background = STUDIO_BG; scene.fog.color.copy(STUDIO_BG);
+    D.forEach(x => x.G.visible = x === d);
+    const tanV = Math.tan(THREE.MathUtils.degToRad(tileCam.fov / 2)), sh = d.shots.s, look = V3(...sh.look).add(d.G.position), asp = r.width / r.height;
+    const dir = V3(...sh.dir).normalize().applyAxisAngle(V3(0, 1, 0), spin);
+    const dist = sh.zoom * Math.max(16.5 / (2 * tanV * asp), 16.5 * 0.5 / (2 * tanV)) * 1.1;
+    tileCam.aspect = asp; tileCam.clearViewOffset(); tileCam.updateProjectionMatrix();
+    tileCam.position.copy(look).addScaledVector(dir, dist); tileCam.lookAt(look);
+    scene.fog.near = dist * 2.2; scene.fog.far = dist * 4.5;
+    sun.target.position.copy(look); sun.position.copy(look).add(SUN_OFF); sun.target.updateMatrixWorld();
+    if (rim) { rim.target.position.copy(look); rim.position.copy(look).add(RIM_OFF); rim.target.updateMatrixWorld(); }
+    renderer.shadowMap.needsUpdate = true;
+    renderer.setScissorTest(true);
+    renderer.setViewport(r.left, H - r.bottom, r.width, r.height); renderer.setScissor(r.left, H - r.bottom, r.width, r.height);
+    renderer.render(scene, tileCam);
+  }
+  renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, H);
+  renderer.setClearColor(oc, oa); ground.material = oMat; scene.background = oBg; scene.fog.color.copy(oFog);
+}
+function clearToPanel() { const oc = renderer.getClearColor(new THREE.Color()), oa = renderer.getClearAlpha(); renderer.setClearColor(PANEL_BG, 1); renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight); renderer.clear(); renderer.setClearColor(oc, oa); }
 if (!GAL) tilesEl.querySelectorAll('.tile').forEach((a, i) => {
   const on = () => { if (hoverTile >= 0 && hoverTile !== i) settleTile = hoverTile; hoverTile = i; hoverT = 0; };
   const off = () => { if (hoverTile === i) { hoverTile = -1; settleTile = i; } };
@@ -1287,7 +1334,13 @@ function frame() {
   cur.sx += (-panelFrac() / 2 - cur.sx) * kk; cur.sy += ((isStacked() ? 0.27 : 0) - cur.sy) * kk;
   // solo se dibujan las maquetas cercanas a la cámara
   if (gridOn) {
-    if (CAPS || GAL) { if (gridDirty) { gridDirty = false; layoutTiles(); } return; }   // con capturas, la portada no dibuja 3D
+    if (GAL) {   // galería: el 3D solo aparece en la tarjeta bajo el mouse
+      if (gridDirty) { gridDirty = false; layoutTiles(); layoutGal(); clearToPanel(); }
+      if (galHover >= 0) { galT += dt; D[dIndex(galHover)].update(dt); renderGal(galHover, Math.sin(galT * 0.9) * 0.32); galWas = true; }
+      else if (galWas) { clearToPanel(); galWas = false; }
+      return;
+    }
+    if (CAPS) { if (gridDirty) { gridDirty = false; layoutTiles(); } return; }   // con capturas, la portada no dibuja 3D
     if (gridDirty) renderTiles();
     if (settleTile >= 0) { renderTiles(settleTile, 0); settleTile = -1; }   // al salir, vuelve a la toma quieta
     if (hoverTile >= 0 && !reduce) { hoverT += dt; const d = D[dIndex(hoverTile)]; d.update(dt); renderTiles(hoverTile, Math.sin(hoverT * 0.9) * 0.32); }
