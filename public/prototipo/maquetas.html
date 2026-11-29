@@ -159,12 +159,13 @@
   html.gal-mode #panel.at-hero .start{display:none} html.gal-mode #panel:not(.at-hero) .start{display:flex} html.gal-mode .index{display:none} html.gal-mode #panel:not(.at-hero) .start>span{display:none}
   html.gal-mode #panel.at-end .start>span{display:none}
   .g-head{position:absolute;top:1.4rem;left:2.2rem;display:flex;align-items:baseline;gap:.6rem;margin:0;font-size:.95rem;font-weight:600;color:var(--ink)} .g-head span{color:var(--muted);font-weight:500}
-  .gcard{scroll-snap-align:start;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;align-content:start}   /* los renglones se alinean entre las tarjetas de una fila */
+  .gcard{position:relative;cursor:pointer;scroll-snap-align:start;display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;min-width:0;align-content:start}   /* los renglones se alinean entre las tarjetas de una fila */
   .gcard h3{margin:1rem 0 0;font-size:1.55rem;letter-spacing:-.02em;font-weight:700;letter-spacing:-.015em;line-height:1.15}
   .g-what{margin:.15rem 0 0;font-size:.88rem;color:var(--muted)}
+  .g-st{display:block;margin-top:.2rem;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
   .g-ps{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-template-columns:5.2rem 1fr;gap:.35rem .9rem;margin:.9rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);font-size:.9rem;line-height:1.4}
   .g-ps dt,.g-ps dd{transition:opacity .35s ease,color .35s ease}
-  .g-ps[data-focus] dt,.g-ps[data-focus] dd{opacity:.35}
+  .g-ps[data-focus] dt,.g-ps[data-focus] dd{opacity:.6}
   .g-ps[data-focus="p"] dt:nth-of-type(1),.g-ps[data-focus="p"] dd:nth-of-type(1),.g-ps[data-focus="s"] dt:nth-of-type(2),.g-ps[data-focus="s"] dd:nth-of-type(2){opacity:1}
   .g-ps[data-focus="p"] dt:nth-of-type(1){color:var(--accent);font-weight:700}
   .g-ps[data-focus="s"] dt:nth-of-type(2){color:#2F6F4E;font-weight:700}
@@ -172,6 +173,7 @@
   .g-act{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.4rem 1.3rem;margin:.9rem 0 0;padding-bottom:2.6rem;font-size:.92rem;font-weight:600}
   .g-act a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
   .g-act a:first-child{color:var(--accent)}
+  .g-act a::after{content:'';position:absolute;inset:0;z-index:2}
   .g-act a:hover{text-decoration-thickness:2px}
   .g-stage{position:relative;height:auto;min-height:0;overflow:hidden;transition:background-color .35s ease;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem 1.2rem}
   .g-logo{display:block;height:1.35rem;width:auto;align-self:flex-start}
@@ -182,6 +184,13 @@
   .gcard:hover .g-shot{transform:rotateY(-10deg) rotateX(4deg) rotateZ(0deg) translateY(-6px)}
   .g-phone{position:absolute;right:12%;top:12%;width:22%;aspect-ratio:9/17;border-radius:1.1rem;background:#0b0b0b;border:6px solid #1d1d1d;overflow:hidden;transform:rotateY(-18deg) rotateX(6deg) rotateZ(4deg);box-shadow:0 26px 40px -12px rgb(0 0 0 / .7)}
   .g-phone img{width:100%;height:100%;object-fit:cover;display:block}
+  #tiles.gal .g-stage:not(.live){background:#1C1915 !important;color:#fff}
+  #tiles.gal .g-id, .g-factura .g-word{display:none}
+  .g-shot{right:auto !important;left:13%;top:14%;bottom:auto !important;width:74% !important;transform:rotateX(12deg) rotateZ(-1.5deg) !important;transform-origin:center top !important}
+  .gcard:hover .g-shot{transform:rotateX(6deg) rotateZ(0deg) translateY(-4px) !important}
+  .g-tribux .g-shot{filter:none !important}
+  .g-phone{right:auto !important;left:50%;top:8% !important;width:auto !important;height:84%;margin-left:0;translate:-50% 0;transform:rotateZ(-3deg) !important}
+  .g-factura .g-inv{box-shadow:0 18px 30px -12px rgb(0 0 0 / .55)}
   .g-proyecta .g-stage{background:#121212;color:#fff} .g-proyecta .g-tag{color:#3FB8AF}
   .g-songbook .g-stage{background:#0E1416;color:#fff} .g-songbook .g-tag{color:#5FD3E0}
   .g-aldaba .g-stage{background:#1A1712;color:#fff} .g-aldaba .g-tag{color:#C9B79C}
@@ -270,6 +279,10 @@
     #tiles.gal .gcard{display:flex;flex-direction:column} #tiles.gal .g-stage{height:9.5rem;flex:none} #tiles.gal .g-act{padding-bottom:0}
     .g-id{max-width:55%}
     html.gal-mode.in-proj .say{display:block;font-size:.95rem}
+    html.gal-mode.in-proj .proj>*{order:2} html.gal-mode.in-proj .proj>.meta, html.gal-mode.in-proj .proj>h2, html.gal-mode.in-proj .proj>.fig, html.gal-mode.in-proj .proj>.result{order:0}
+    html.gal-mode.in-proj .proj>.links{order:1;margin:.2rem 0 1rem}
+    html.gal-mode.in-proj .proj{padding-bottom:1.5rem}
+    html.gal-mode #tiles.gal{z-index:1} html.gal-mode:not(.in-proj) #panel{z-index:3} html.gal-mode .top{z-index:30}
     #tiles.gal.off{display:none}
     #tiles.gal .g-head{margin:0 0 -1.2rem}
     .g-intro{display:none}
@@ -302,8 +315,8 @@
       <p class="lead">Diseño, desarrollo y despliego soluciones adaptadas a cómo trabaja cada equipo: interfaz, servidor, datos e infraestructura en la nube.</p>
       <dl class="kpis">
         <div><dt>Más de 2 años</dt><dd>desarrollando software en producción; hoy semi senior en Lisicki Litvin</dd></div>
-        <div><dt>8</dt><dd>proyectos propios, del diseño al despliegue</dd></div>
-        <div><dt>8</dt><dd>certificaciones, entre ellas Google Cloud e IBM</dd></div>
+        <div><dt>8</dt><dd>proyectos propios: productos en uso, diseño e investigación</dd></div>
+        <div><dt>7</dt><dd>certificaciones, entre ellas Google Cloud e IBM</dd></div>
         <div><dt>Psicología</dt><dd>estudiante en la UAI, aplicada a la investigación UX</dd></div>
       </dl>
     </section>
@@ -1314,6 +1327,8 @@ PF.PROJECTS.forEach((P, i) => { D[P.d].G.position.set(i * SPACING, 0, 0); });
 // portada: una celda por proyecto, cada una con su propia cámara
 const CAPS = new URLSearchParams(location.search).get('grilla') === 'capturas';
 const GAL = new URLSearchParams(location.search).get('portada') === 'galeria';
+const STATUS = { proyecta: 'Producto en uso, 2026', songbook: 'Producto en uso, 2026', aldaba: 'En uso personal, 2026', tribux: 'Concepto de diseño UI, 2025',
+  citas: 'Investigación UX, 2024', factura: 'Demo de API backend, 2026', boda: 'Sitio de evento, 2024', subs: 'Hackathon de 24 horas, 2026' };
 const STAGE = {
   proyecta: '<span class="g-id"><img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Proyecta</span></span><img class="g-shot" src="/images/projects/urban-proyecta.png" alt="">',
   songbook: '<span class="g-id"><img class="g-logo" src="/prototipo/img/urban-logo.png" alt=""><span class="g-tag">Songbook</span></span><img class="g-shot" src="/images/projects/urban-songbook.png" alt="">',
@@ -1343,7 +1358,7 @@ PF.PROJECTS.forEach((P, i) => {
   if (GAL) {   // galería: identidad de cada proyecto, problema y solución, y el 3D a pedido
     const art = document.createElement('article'); art.className = 'gcard g-' + P.key;
     art.innerHTML = '<div class="g-stage" aria-hidden="true">' + STAGE[P.key] + '</div>'
-      + '<h3>' + P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA') + '</h3><p class="g-what">' + P.what + '</p>'
+      + '<h3>' + P.name.replace('Facturación electrónica ARCA', 'Facturación ARCA') + '</h3><p class="g-what">' + P.what + '<span class="g-st">' + STATUS[P.key] + '</span></p>'
       + '<dl class="g-ps"><dt>Problema</dt><dd>' + P.pc + '</dd><dt>Solución</dt><dd>' + P.sc + '</dd></dl>'
       + '<p class="g-act"><a href="#p' + i + '" data-open="' + i + '" aria-label="Ver más sobre ' + P.name + '">Ver más <span aria-hidden="true">→</span></a></p>';
     tilesEl.appendChild(art); return;
@@ -1355,7 +1370,8 @@ PF.PROJECTS.forEach((P, i) => {
 const tileCam = new THREE.PerspectiveCamera(camera.fov, 1, 0.3, 400);
 const PANEL_BG = new THREE.Color('#FAF7F1'), STUDIO_BG = new THREE.Color('#E8E0D3'), studioMat = new THREE.MeshStandardMaterial({ color: STUDIO_BG, roughness: 0.95, metalness: 0 });
 let gridDirty = true, hoverTile = -1, hoverT = 0, settleTile = -1;
-let galHover = -1, galWas = false, galT = 0;
+let galHover = -1, galWas = false, galT = 0, autoStory = false;
+const galOn = [], galOff = [];
 const galStages = GAL ? [...tilesEl.querySelectorAll('.g-stage')] : [];
 function layoutGal() {   // dos filas exactas por pantalla: el escenario toma lo que dejan los textos
   if (!GAL || isStacked()) { tilesEl.style.removeProperty('--stage'); return; }
@@ -1366,12 +1382,16 @@ function layoutGal() {   // dos filas exactas por pantalla: el escenario toma lo
 }
 if (GAL) {
   tilesEl.querySelectorAll('.gcard').forEach((c, i) => {
-    const on = () => { if (isStacked() || reduce) return; galHover = i; galT = performance.now(); galStages.forEach((s, j) => s.classList.toggle('live', j === i)); };
+    const on = (auto) => { if (isStacked() || reduce) return; if (auto !== true) autoStory = false; galHover = i; galT = performance.now(); galStages.forEach((s, j) => s.classList.toggle('live', j === i)); };
     const off = () => { if (galHover === i) { galHover = -1; galStages[i].classList.remove('live'); const cp = galStages[i].querySelector('.g-story'); if (cp) cp.remove(); const ps = galStages[i].closest('.gcard').querySelector('.g-ps'); if (ps) delete ps.dataset.focus; D[dIndex(i)].setMode('s'); } };
+    galOn[i] = on; galOff[i] = off;
     c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off);
     c.addEventListener('focusin', on); c.addEventListener('focusout', off);
   });
   addEventListener('resize', () => setTimeout(layoutGal, 200));
+  // así se descubre que las tarjetas se animan: la primera cuenta su historia sola, una vez
+  setTimeout(() => { if (galHover >= 0 || !galOn[0]) return; autoStory = true; galOn[0](true); setTimeout(() => { if (autoStory && galHover === 0) galOff[0](); autoStory = false; }, 7600); },
+    document.documentElement.classList.contains('intro') ? 2100 : 900);
   document.fonts && document.fonts.ready.then(layoutGal);
   setTimeout(layoutGal, 300);
 }
