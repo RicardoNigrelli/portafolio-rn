@@ -195,9 +195,9 @@ const PROJECTS = [
   { key: 'aldaba', fig: ['301', 'pruebas automatizadas'], d: 7, name: 'Aldaba', kind: 'Asistente de voz personal', year: 2026,
     h: 'Resolver lo cotidiano en el celular obliga a dejar lo que estás haciendo y teclear.',
     result: 'Instalada en mi celular personal desde noviembre de 2026; sus servicios propios corren en la nube.',
-    p: 'Tareas, recordatorios, alarmas, búsquedas o saber cuándo pasa el colectivo pedían desbloquear el teléfono, buscar la app y escribir, aunque tuvieras las manos ocupadas.',
-    s: 'Le hablás y responde con voz y subtítulos: crea avisos, anota tareas y hábitos, busca en internet, dice cuándo llega el transporte y, con la PC prendida, le encarga trabajos a Claude Code. Lo personal queda cifrado en el celular.',
-    trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias, transporte y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
+    p: 'Tareas, recordatorios, alarmas o una búsqueda rápida pedían desbloquear el teléfono, buscar la app y escribir, aunque tuvieras las manos ocupadas.',
+    s: 'Le hablás y responde con voz y subtítulos: crea avisos, anota tareas y hábitos, busca en internet y, con la PC prendida, le encarga trabajos a Claude Code. Lo personal queda cifrado en el celular.',
+    trail: [['Investigación', 'Medí latencias y límites de la Gemini Live API, y busqué alternativa cuando el nivel gratis bloqueó la búsqueda.'], ['Diseño', 'Una cara con estados y gestos, subtítulos que aparecen cuando suena cada palabra y un modo para el celular de todos los días.'], ['Desarrollo', 'Kotlin y Android; Gemini Live por WebSocket, más de 90 herramientas propias y activación por voz sin internet.'], ['Calidad', '301 pruebas automatizadas y guiones de punta a punta contra un Gemini simulado.'], ['Despliegue', 'Buscador, noticias y avisos propios en Docker sobre una VM en la nube; la app busca e instala sus propias actualizaciones.']],
     stack: 'Kotlin, Android, Gemini Live API, Docker',
     links: [['Ver la página del proyecto', '/aldaba', 1]] },
   { key: 'tribux', fig: ['5', 'personas en la prueba de usabilidad'],
@@ -995,49 +995,50 @@ D.push((() => {
     } };
 })());
 
-/* ---------- 8 · Aldaba: el asistente de voz en el celular ---------- */
+/* ---------- 8 · Aldaba: el asistente de voz en el celular, en la cocina ---------- */
 D.push((() => {
   const I = 7, G = new THREE.Group(); G.position.x = I * SPACING; scene.add(G);
-  G.add(plinth(16, 8.4, 'Aldaba: un asistente de voz en el celular', RM.parquet));
-  const wallBack = rbox(15.4, 4.2, 0.2, RM.plaster, 0.04); wallBack.position.set(0, Y0 + 2.1, -3.9); G.add(wallBack);
-  const rugA = rbox(7.5, 0.03, 4.2, RM.rug, 0.02); rugA.position.set(-0.6, Y0 + 0.02, -0.4); G.add(rugA);
-  // escritorio
-  const desk = rbox(5.2, 0.14, 2.2, M.wood, 0.05); desk.position.set(-0.6, Y0 + 1.5, -2.2); G.add(desk);
-  for (const [x, z] of [[-3.0, -3.1], [1.8, -3.1], [-3.0, -1.3], [1.8, -1.3]]) { const l = cyl(0.06, 1.44, M.dark, 10); l.position.set(x, Y0 + 0.72, z); G.add(l); }
-  const lampPole = cyl(0.025, 1.1, M.dark, 8); lampPole.position.set(1.4, Y0 + 2.1, -2.9); G.add(lampPole);
-  const lampHead = new THREE.Mesh(geo('lampHead', () => new THREE.ConeGeometry(0.22, 0.26, 18, 1, true)), M.dark); lampHead.position.set(1.4, Y0 + 2.62, -2.65); lampHead.rotation.x = 0.7; lampHead.castShadow = true; G.add(lampHead);
-  const mug = cyl(0.11, 0.2, RM.plaster, 14); mug.position.set(0.9, Y0 + 1.67, -1.7); G.add(mug);
-  // silla y persona
-  const chair = rbox(0.8, 0.12, 0.8, M.dark, 0.05); chair.position.set(-0.4, Y0 + 0.9, -0.5); G.add(chair);
-  const chairBack = rbox(0.8, 0.45, 0.08, M.dark, 0.05); chairBack.position.set(-0.4, Y0 + 1.2, -0.08); G.add(chairBack);
-  const chairPole = cyl(0.05, 0.8, M.steel, 8); chairPole.position.set(-0.4, Y0 + 0.45, -0.5); G.add(chairPole);
-  const user = person(true); user.position.set(-0.4, Y0 + 0.36, -0.55); user.scale.setScalar(1.25); user.rotation.y = Math.PI; G.add(user);
-  // estante con plantas
-  const shelf = rbox(2.6, 0.08, 0.6, M.wood, 0.03); shelf.position.set(4.4, Y0 + 1.9, -3.5); G.add(shelf);
-  for (const x of [3.6, 4.4, 5.2]) { const pot = cyl(0.16, 0.26, RM.plaster, 12, 0.12); pot.position.set(x, Y0 + 2.07, -3.5); G.add(pot); const lf = new THREE.Mesh(geo('leaf', () => new THREE.SphereGeometry(0.2, 10, 8)), RM.plant); lf.scale.set(1, 1.2, 1); lf.position.set(x, Y0 + 2.35, -3.5); G.add(lf); }
+  G.add(plinth(16, 8.4, 'Aldaba: un asistente de voz en el celular', RM.checker));
+  const wallK = rbox(15.4, 3.2, 0.2, RM.plaster, 0.04); wallK.position.set(0, Y0 + 1.6, -3.9); G.add(wallK);
+  // mesada con bacha, anafe y alacenas
+  const counter = rbox(7.6, 0.9, 1.0, M.white, 0.03); counter.position.set(-2.2, Y0 + 0.45, -3.25); G.add(counter);
+  const top = rbox(7.7, 0.08, 1.05, RM.stone, 0.02); top.position.set(-2.2, Y0 + 0.94, -3.25); G.add(top);
+  const sink = rbox(0.9, 0.06, 0.55, M.steel, 0.03); sink.position.set(-3.6, Y0 + 0.99, -3.25); G.add(sink);
+  const tap = cyl(0.03, 0.4, M.steel, 8); tap.position.set(-3.6, Y0 + 1.18, -3.6); G.add(tap);
+  const hob = rbox(0.9, 0.03, 0.6, M.dark, 0.02); hob.position.set(-0.8, Y0 + 0.99, -3.25); G.add(hob);
+  const pot = cyl(0.22, 0.26, M.steel, 18); pot.position.set(-0.95, Y0 + 1.14, -3.2); G.add(pot);
+  for (let i = 0; i < 4; i++) { const c = rbox(1.7, 0.8, 0.5, M.white, 0.03); c.position.set(-5.1 + i * 1.9, Y0 + 2.45, -3.55); G.add(c); }
+  const fridge = rbox(1.1, 2.4, 0.9, M.steel, 0.06); fridge.position.set(2.6, Y0 + 1.2, -3.3); G.add(fridge);
+  // mesa con banquetas
+  const table = rbox(2.4, 0.08, 1.2, M.wood, 0.04); table.position.set(-5.0, Y0 + 0.9, -0.9); G.add(table);
+  for (const [x, z] of [[-6.0, -1.3], [-4.0, -1.3], [-6.0, -0.5], [-4.0, -0.5]]) { const l = cyl(0.04, 0.86, M.dark, 8); l.position.set(x, Y0 + 0.43, z); G.add(l); }
+  for (const x of [-5.6, -4.4]) { const st = cyl(0.2, 0.6, M.dark, 14, 0.14); st.position.set(x, Y0 + 0.3, 0.0); G.add(st); }
+  const fruit = cyl(0.25, 0.1, RM.plaster, 18); fruit.position.set(-5.3, Y0 + 0.99, -0.9); G.add(fruit);
+  // la persona, cocinando con las manos ocupadas
+  const hero = person(); hero.position.set(-0.8, Y0, -2.35); hero.rotation.y = Math.PI; G.add(hero);
+  const spoon = cyl(0.015, 0.5, M.wood, 6); spoon.position.set(-0.85, Y0 + 1.32, -3.05); spoon.rotation.z = 0.35; G.add(spoon);
   const sol = new THREE.Group(), prob = new THREE.Group(); G.add(sol, prob);
-  // ahora: el celular parado en su base, con la pantalla real de la app
-  const stand = rbox(0.5, 0.06, 0.4, M.dark, 0.02); stand.position.set(0.1, Y0 + 1.6, -1.9); sol.add(stand);
-  const phone = new THREE.Group(); phone.position.set(0.1, Y0 + 1.63, -1.95); phone.rotation.x = -0.18; sol.add(phone);
-  const body = rbox(0.72, 1.28, 0.06, M.dark, 0.07); body.position.y = 0.64; phone.add(body);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 1.17), new THREE.MeshBasicMaterial({ map: imgTex('/prototipo/img/aldaba-pantalla.jpg'), toneMapped: false })); scr.position.set(0, 0.64, 0.032); phone.add(scr);
-  const ls = label('Le hablás: responde con voz y subtítulos', I, 's', 'good'); ls.position.set(0.6, Y0 + 3.05, -1.95); G.add(ls);
-  const ls2 = label('Los datos quedan en el aparato', I, 's'); ls2.position.set(1.9, Y0 + 1.95, -1.3); G.add(ls2);
-  // antes: el celular apagado sobre la mesa y notas sueltas
-  const flat = rbox(0.6, 0.06, 1.08, M.dark, 0.06); flat.position.set(0.3, Y0 + 1.6, -1.8); flat.rotation.y = 0.4; prob.add(flat);
-  const noteMats = [mat('#F6E58D'), mat('#F8C291'), mat('#FFFFFF')];
-  for (let i = 0; i < 7; i++) { const n = rbox(0.36, 0.01, 0.36, noteMats[i % 3], 0.005); n.position.set(-1.0 + (i % 4) * 0.42, Y0 + 1.58 + i * 0.002, -1.5 - Math.floor(i / 4) * 0.35); n.rotation.y = (i * 0.7) % 1 - 0.5; prob.add(n); }
-  const lp = label('Desbloquear, buscar la app y escribir', I, 'p', 'warn'); lp.position.set(0.1, Y0 + 2.6, -1.8); G.add(lp);
+  // el celular, a escala real, apoyado en la mesada al lado del anafe
+  const phone = new THREE.Group(); phone.position.set(0.35, Y0 + 1.1, -3.5); phone.rotation.x = -0.32; sol.add(phone);
+  const phoneDown = rbox(0.15, 0.015, 0.3, M.dark, 0.02); phoneDown.position.set(-4.6, Y0 + 0.95, -0.8); phoneDown.rotation.y = 0.5; prob.add(phoneDown);
+  const pb = rbox(0.15, 0.3, 0.015, M.dark, 0.02); phone.add(pb);
+  const ps = new THREE.Mesh(new THREE.PlaneGeometry(0.135, 0.27), new THREE.MeshBasicMaterial({ map: imgTex('/prototipo/img/aldaba-pantalla.jpg'), toneMapped: false })); ps.position.z = 0.009; phone.add(ps);
+  // recuadro con la pantalla real ampliada (solo en la solución)
+  const zoomEl = document.createElement('div'); zoomEl.className = 'lbl'; zoomEl.style.cssText = 'padding:4px;background:#15120E;border-radius:10px;line-height:0';
+  zoomEl.innerHTML = '<img src="/prototipo/img/aldaba-pantalla.jpg" alt="" style="width:92px;height:auto;border-radius:7px;display:block">';
+  const zoom = new CSS2DObject(zoomEl); zoom.userData = { proj: I, mode: 's' }; labels.push(zoom); zoom.position.set(0.7, Y0 + 2.05, -3.4); G.add(zoom);
+  const lp = label('Para poner un temporizador hay que soltar todo y teclear', I, 'p', 'warn'); lp.position.set(-0.8, Y0 + 2.25, -2.35); G.add(lp);
+  const ls = label('Lo pide en voz alta sin dejar de cocinar', I, 's', 'good'); ls.position.set(-0.8, Y0 + 2.25, -2.35); G.add(ls);
   const voiceMat = new THREE.MeshStandardMaterial({ color: ACCENT, emissive: ACCENT, emissiveIntensity: 0.8, roughness: 0.5 });
-  const from = new THREE.Vector3(-0.4, Y0 + 1.5, -0.6), to = new THREE.Vector3(0.1, Y0 + 2.2, -1.95);
+  const from = new THREE.Vector3(-0.75, Y0 + 1.42, -2.6), to = new THREE.Vector3(0.35, Y0 + 1.15, -3.45);
   let mode = '', t = 0, pulses = [];
   return { G, center: new THREE.Vector3(0, 1.5, 0), width: 16.5,
-    shots: { p: { look: [-0.2, 1.9, -1.6], dir: [0.3, 0.55, 0.78], zoom: 0.46 }, s: { look: [-0.1, 2.0, -1.7], dir: [0.38, 0.5, 0.78], zoom: 0.42 } },
+    shots: { p: { look: [-2.2, 1.5, -2.3], dir: [0.3, 0.36, 0.88], zoom: 0.44 }, s: { look: [-0.1, 1.7, -3.0], dir: [0.25, 0.3, 0.92], zoom: 0.33 } },
     setMode(m) { if (m === mode) return; mode = m; sol.visible = m === 's'; prob.visible = m === 'p'; pulses.forEach(q => G.remove(q.p)); pulses = []; t = 0; },
     update(dt) {
       if (mode !== 's') return;
-      t += dt; if (t > 1.6) { t = 0; const curve = new THREE.QuadraticBezierCurve3(from.clone(), from.clone().lerp(to, 0.5).setY(Y0 + 2.6), to.clone()); const p = new THREE.Mesh(pulseGeo, voiceMat); G.add(p); pulses.push({ p, curve, t: 0 }); }
-      for (let i = pulses.length - 1; i >= 0; i--) { const q = pulses[i]; q.t += dt / 0.9; const k = Math.min(q.t, 1); q.p.position.copy(q.curve.getPoint(k)); if (k >= 1) { G.remove(q.p); pulses.splice(i, 1); } }
+      t += dt; if (t > 1.5) { t = 0; const curve = new THREE.QuadraticBezierCurve3(from.clone(), from.clone().lerp(to, 0.5).setY(Y0 + 1.75), to.clone()); const p = new THREE.Mesh(pulseGeo, voiceMat); G.add(p); pulses.push({ p, curve, t: 0 }); }
+      for (let i = pulses.length - 1; i >= 0; i--) { const q = pulses[i]; q.t += dt / 0.6; const k = Math.min(q.t, 1); q.p.position.copy(q.curve.getPoint(k)); if (k >= 1) { G.remove(q.p); pulses.splice(i, 1); } }
     } };
 })());
 
