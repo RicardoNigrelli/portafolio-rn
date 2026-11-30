@@ -1459,13 +1459,31 @@ if (GAL) {
     const on = (auto) => { if (isStacked() || reduce) return; if (auto !== true) autoStory = false; galHover = i; galT = performance.now(); galStages.forEach((s, j) => s.classList.toggle('live', j === i)); };
     const off = () => { if (galHover === i) { galHover = -1; galStages[i].classList.remove('live'); const cp = galStages[i].querySelector('.g-story'); if (cp) cp.remove(); const ps = galStages[i].closest('.gcard').querySelector('.g-ps'); if (ps) delete ps.dataset.focus; D[dIndex(i)].setMode('s'); } };
     galOn[i] = on; galOff[i] = off;
-    c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off);
-    c.addEventListener('focusin', on); c.addEventListener('focusout', off);
+    c.addEventListener('pointerenter', () => { autoPause(i); on(); }); c.addEventListener('pointerleave', () => { off(); autoResume(); });
+    c.addEventListener('focusin', () => { autoPause(i); on(); }); c.addEventListener('focusout', () => { off(); autoResume(); });
   });
   addEventListener('resize', () => setTimeout(layoutGal, 200));
-  // así se descubre que las tarjetas se animan: la primera cuenta su historia sola, una vez
-  setTimeout(() => { if (galHover >= 0 || !galOn[0]) return; autoStory = true; galOn[0](true); setTimeout(() => { if (autoStory && galHover === 0) galOff[0](); autoStory = false; }, 7600); },
-    document.documentElement.classList.contains('intro') ? 2100 : 900);
+  // al entrar, las tarjetas cuentan su historia solas, una después de otra (una vuelta);
+  // solo las que están a la vista; el mouse del usuario pausa la secuencia
+  const AUTO_DUR = 6600, AUTO_GAP = 450, played = new Set(), seen = new Set();
+  let autoTimer = 0, autoCur = -1, autoUser = false, autoWait = false;
+  const io = new IntersectionObserver(es => { es.forEach(e => { const i = galStages.indexOf(e.target); if (e.intersectionRatio >= 0.6) seen.add(i); else seen.delete(i); }); if (autoWait) autoNext(); }, { root: tilesEl, threshold: [0, 0.6, 1] });
+  galStages.forEach(s => io.observe(s));
+  function autoNext() {
+    clearTimeout(autoTimer); autoWait = false;
+    if (reduce) return;
+    if (document.documentElement.classList.contains('in-proj')) { autoUser = false; if (galHover >= 0) galOff[galHover](); autoTimer = setTimeout(autoNext, 1500); return; }   // al volver de la ficha, retoma
+    if (isStacked()) { autoWait = true; return; }   // celular: retoma si la ventana se agranda (resize)
+    if (autoUser || galHover >= 0) { if (!autoUser) autoTimer = setTimeout(autoNext, 1500); return; }
+    const i = galStages.findIndex((s, j) => !played.has(j) && seen.has(j));
+    if (i < 0) { if (played.size < galStages.length) autoWait = true; return; }   // espera a que el scroll muestre la siguiente
+    played.add(i); autoCur = i; autoStory = true; galOn[i](true);
+    autoTimer = setTimeout(() => { if (autoStory && galHover === i) galOff[i](); autoStory = false; autoCur = -1; autoTimer = setTimeout(autoNext, AUTO_GAP); }, AUTO_DUR);
+  }
+  function autoPause(i) { if (autoCur >= 0 && galHover === autoCur) galOff[autoCur](); autoUser = true; clearTimeout(autoTimer); if (autoCur >= 0 && autoCur !== i) played.delete(autoCur); played.add(i); autoCur = -1; autoStory = false; }   // la que el usuario miró ya cuenta como vista
+  function autoResume() { if (!autoUser) return; autoUser = false; clearTimeout(autoTimer); autoTimer = setTimeout(autoNext, 2000); }
+  addEventListener('resize', () => { if (autoWait) setTimeout(autoNext, 300); });
+  setTimeout(autoNext, document.documentElement.classList.contains('intro') ? 2100 : 900);
   document.fonts && document.fonts.ready.then(layoutGal);
   setTimeout(layoutGal, 300);
 }
